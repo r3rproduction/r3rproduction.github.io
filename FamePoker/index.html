@@ -20,7 +20,7 @@
 <label>Courriel<br><input id="email" type="email" autocomplete="email" required style="width:100%;box-sizing:border-box;font-size:18px;padding:12px;border-radius:12px"></label>
 <label>Mot de passe<br><input id="password" type="password" autocomplete="current-password" required style="width:100%;box-sizing:border-box;font-size:18px;padding:12px;border-radius:12px"></label>
 <p style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" onclick="auth('register')">Inscription</button><button type="button" onclick="auth('login')">Connexion</button><a href="https://omegaai-fame.com/" style="align-self:center">Assistance OMEGA AI</a></p>
-<p id="auth-status" role="status">Session sécurisée par cookie HttpOnly côté serveur. Aucun mot de passe stocké en clair, aucun mot de passe conservé dans le navigateur.</p>
+<p id="auth-status" role="status">Même compte que tes autres applications : courriel et mot de passe habituels. Aucun mot de passe stocké en clair ni conservé dans le navigateur.</p>
 </section>
 <script>
 async function auth(mode){
@@ -30,13 +30,39 @@ async function auth(mode){
  const status=document.getElementById('auth-status');
  if(!email||!password){status.textContent='Entre ton courriel et ton mot de passe.';return;}
  status.textContent=mode==='register'?'Inscription sécurisée en cours…':'Connexion sécurisée en cours…';
+ const base='https://fame-server.thastevefame.workers.dev/api/accounts/';
+ let deviceId=localStorage.getItem('fame_poker_device');
+ if(!deviceId){deviceId='fp-'+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('fame_poker_device',deviceId);}
+ async function post(path,body){
+  const r=await fetch(base+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  let data={};try{data=await r.json();}catch(e){}
+  return {ok:r.ok,status:r.status,data};
+ }
  try{
-  const r=await fetch('https://fame-server.thastevefame.workers.dev/api/auth/'+mode,{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+  if(mode==='register'){
+   const reg=await post('create',{email,password});
+   if(!reg.ok){
+    passwordEl.value='';
+    status.textContent=reg.status===409?'Compte déjà existant avec ce courriel : presse Connexion avec ton mot de passe habituel.':(reg.data.message||'Inscription refusée. Vérifie ton courriel et un mot de passe de 8 caractères minimum.');
+    return;
+   }
+  }
+  const login=await post('login',{email,password,app:'fame-poker',device_id:deviceId,device_label:'Fame Poker'});
   passwordEl.value='';
-  if(!r.ok) throw new Error('auth');
-  status.textContent='Session sécurisée ouverte. Bienvenue dans Fame Poker argent fictif.';
- }catch(e){passwordEl.value='';status.textContent='Connexion serveur pas encore activée pour Fame Poker. Aucun mot de passe stocké. Utilise Assistance OMEGA AI.';}
+  if(!login.ok||!login.data.token){
+   status.textContent=login.status===409?'Compte déjà connecté sur un autre appareil pour Fame Poker. Ferme cette session ou réessaie.':(login.data.message||'Courriel ou mot de passe incorrect.');
+   return;
+  }
+  sessionStorage.setItem('fame_poker_session',login.data.token);
+  sessionStorage.setItem('fame_poker_email',login.data.email||email);
+  status.textContent='Session sécurisée ouverte pour '+(login.data.email||email)+'. Bienvenue dans Fame Poker argent fictif.';
+ }catch(e){passwordEl.value='';status.textContent='Serveur injoignable pour le moment. Aucun mot de passe stocké. Utilise Assistance OMEGA AI.';}
 }
+(function(){
+ const email=sessionStorage.getItem('fame_poker_email');
+ const status=document.getElementById('auth-status');
+ if(email&&sessionStorage.getItem('fame_poker_session')&&status)status.textContent='Session sécurisée ouverte pour '+email+'. Bienvenue dans Fame Poker argent fictif.';
+})();
 </script>
 </div></main><script>
 const ranks=['A','K','Q','J','10','9','8','7','6','5','4','3','2'],suits=['♠','♥','♦','♣'];
