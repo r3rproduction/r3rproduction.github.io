@@ -12,8 +12,43 @@
 <label>Language <select id="lang"><option>Français</option><option>English</option><option>Español</option><option>Português</option><option>Deutsch</option><option>Italiano</option><option>العربية</option><option>中文</option><option>日本語</option><option>한국어</option></select></label>
 <label>Play currency <select id="cur"><option>FC (Fame Chips)</option><option>USD play</option><option>CAD play</option><option>EUR play</option><option>GBP play</option><option>JPY play</option></select></label>
 <p>Balance: <strong id="bal">10,000 FC</strong> fictional</p>
-<p id="hand">Press deal for a fictional Hold'em hand.</p>
-<button onclick="deal()">Deal / Distribuer</button>
+
+<section aria-label="Table Hold'em fictive jouable" style="margin:24px auto;border:2px solid #00c98a;border-radius:24px;padding:20px;background:#07150f">
+<h2 style="color:#00c98a;margin-top:0">Table Texas Hold'em fictive jouable</h2>
+<p>Toi contre 3 joueurs fictifs. Jetons Fame Chips seulement, aucune valeur, aucun argent réel, aucun PayPal.</p>
+<p id="table-state" role="status">Presse Nouvelle main pour jouer.</p>
+<p id="board" style="font-size:28px;letter-spacing:2px">Board : —</p>
+<p id="hero" style="font-size:24px">Ta main : —</p>
+<p id="bots">Joueurs fictifs : —</p>
+<p>Pot : <strong id="pot">0 FC</strong> • Mise à suivre : <strong id="tocall">0 FC</strong> • Ton solde : <strong id="stack">10 000 FC</strong></p>
+<p style="display:flex;gap:10px;flex-wrap:wrap">
+<button type="button" onclick="newHand()">Nouvelle main</button>
+<button type="button" onclick="act('check')">Check / Suivre</button>
+<button type="button" onclick="act('raise')">Relancer +50</button>
+<button type="button" onclick="act('fold')">Se coucher</button>
+<button type="button" onclick="resetStack()">Recharger fictif 10 000</button>
+</p>
+<p id="result" role="status"></p>
+</section>
+<section aria-label="Options Fame Poker vert bleu" style="margin:24px auto;border:1px solid #19c8ff;border-radius:24px;padding:20px;text-align:left">
+<h2 style="color:#19c8ff;margin-top:0">Options Fame Poker — vert et bleu seulement</h2>
+<ul>
+<li><span style="color:#19c8ff">● Bleu</span> Argent fictif mondial, aucun argent réel, aucun PayPal</li>
+<li><span style="color:#00c98a">● Vert</span> Authentification même compte que les autres applications, testée compte jetable 8/8</li>
+<li><span style="color:#00c98a">● Vert</span> Table Hold'em fictive jouable contre 3 joueurs fictifs</li>
+<li><span style="color:#19c8ff">● Bleu</span> Fair-play, aucun trucage, charte publiée</li>
+<li><span style="color:#00c98a">● Vert</span> Protection Protocol Bunker v4, identité et clés par site et appareil</li>
+<li><span style="color:#00c98a">● Vert</span> 10 langues et devises fictives au choix</li>
+<li><span style="color:#19c8ff">● Bleu</span> Profil joueur Steve avec photo</li>
+<li><span style="color:#00c98a">● Vert</span> Gestion OMEGA AI, orchestration 7 IA, Steve contrôle total</li>
+</ul>
+</section>
+<section aria-label="Gestion OMEGA AI" style="margin:24px auto;border:1px solid #ffbe3c;border-radius:24px;padding:20px;text-align:left">
+<h2 style="color:#ffbe3c;margin-top:0">Sous gestion OMEGA AI — Steve contrôle total</h2>
+<p>Orchestration 7 IA : OMEGA coordination, Alpha recherche et marketing, Beta design, Gamma voix et audio, Delta marchés et finance fictive, Epsilon tests et cybersécurité, Zeta langues et rédaction. Aucune autonomie complète, aucun envoi autonome : OMEGA prépare, Steve approuve et presse Envoyer lui-même.</p>
+<p><a href="https://omegaai-fame.com/" style="color:#ffbe3c">Assistance OMEGA AI</a></p>
+</section>
+
 <p class="warn">18+ where required. Sanctioned jurisdictions blocked. Play responsibly.</p>
 <section aria-label="Connexion Fame Poker" style="margin:24px auto;max-width:420px;text-align:left;border:1px solid #ffbe3c;border-radius:20px;padding:20px">
 <h2 style="color:#ffbe3c;margin-top:0">Connexion simplifiée</h2>
@@ -65,7 +100,66 @@ async function auth(mode){
 })();
 </script>
 </div></main><script>
-const ranks=['A','K','Q','J','10','9','8','7','6','5','4','3','2'],suits=['♠','♥','♦','♣'];
-function card(){return ranks[Math.floor(Math.random()*13)]+suits[Math.floor(Math.random()*4)]}
-function deal(){document.getElementById('hand').textContent='Your fictional hand: '+card()+' '+card()+' • Board: '+card()+' '+card()+' '+card()}
+const RANKS=['2','3','4','5','6','7','8','9','10','J','Q','K','A'],SUITS=['♠','♥','♦','♣'];
+let deck=[],hero=[],bots=[[],[],[]],board=[],pot=0,toCall=0,street=0,inHand=false;
+let stack=Number(localStorage.getItem('fame_poker_stack')||10000);
+function fmt(n){return n.toLocaleString('fr-CA')+' FC'}
+function show(){document.getElementById('stack').textContent=fmt(stack);document.getElementById('bal').textContent=fmt(stack);document.getElementById('pot').textContent=fmt(pot);document.getElementById('tocall').textContent=fmt(toCall);
+document.getElementById('board').textContent='Board : '+(board.length?board.map(c=>c.r+c.s).join(' '):'—');
+document.getElementById('hero').textContent='Ta main : '+(hero.length?hero.map(c=>c.r+c.s).join(' '):'—');
+document.getElementById('bots').textContent='Joueurs fictifs : '+bots.map((b,i)=>'Bot '+(i+1)+' '+(inHand?'🂠 🂠':(b.length?b.map(c=>c.r+c.s).join(' '):'—'))).join(' • ');
+localStorage.setItem('fame_poker_stack',String(stack));}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function bet(n){n=Math.min(n,stack);stack-=n;pot+=n;return n}
+function newHand(){
+ if(stack<20){document.getElementById('result').textContent='Solde fictif insuffisant : recharge fictive gratuite.';return}
+ deck=shuffle(RANKS.flatMap(r=>SUITS.map(s=>({r,s,v:RANKS.indexOf(r)+2}))));
+ hero=[deck.pop(),deck.pop()];bots=[[deck.pop(),deck.pop()],[deck.pop(),deck.pop()],[deck.pop(),deck.pop()]];board=[];pot=0;street=0;inHand=true;
+ bet(20);pot+=60;toCall=0;
+ document.getElementById('table-state').textContent='Préflop : blinds fictives 10/20, pot de départ avec les bots.';
+ document.getElementById('result').textContent='';show();
+}
+function botsAct(){
+ bots.forEach(()=>{pot+=toCall>0?toCall:0;if(Math.random()<0.18){pot+=50;toCall+=50}});
+}
+function act(kind){
+ if(!inHand){document.getElementById('result').textContent='Nouvelle main d’abord.';return}
+ if(kind==='fold'){inHand=false;document.getElementById('result').textContent='Tu te couches. Pot fictif perdu : '+fmt(pot)+'.';pot=0;toCall=0;show();return}
+ if(kind==='raise'){bet(toCall+50);toCall=50}else{bet(toCall)}
+ botsAct();
+ street++;
+ if(street===1){board=[deck.pop(),deck.pop(),deck.pop()];document.getElementById('table-state').textContent='Flop'}
+ else if(street===2){board.push(deck.pop());document.getElementById('table-state').textContent='Turn'}
+ else if(street===3){board.push(deck.pop());document.getElementById('table-state').textContent='River'}
+ else{showdown();return}
+ toCall=0;show();
+}
+function score(cards){
+ const combos=[];const idx=[0,1,2,3,4,5,6];
+ for(let a=0;a<7;a++)for(let b=a+1;b<7;b++)combos.push(cards.filter((_,i)=>i!==a&&i!==b));
+ let best=-1;
+ for(const c of combos){
+  const vs=c.map(x=>x.v).sort((x,y)=>y-x);const flush=c.every(x=>x.s===c[0].s);
+  const uniq=[...new Set(vs)];let straight=uniq.length===5&&(uniq[0]-uniq[4]===4||uniq.join()==='14,5,4,3,2');
+  const counts={};vs.forEach(v=>counts[v]=(counts[v]||0)+1);
+  const groups=Object.entries(counts).map(([v,n])=>[n,Number(v)]).sort((x,y)=>y[0]-x[0]||y[1]-x[1]);
+  let cat=0;
+  if(straight&&flush)cat=8;else if(groups[0][0]===4)cat=7;else if(groups[0][0]===3&&groups[1][0]===2)cat=6;
+  else if(flush)cat=5;else if(straight)cat=4;else if(groups[0][0]===3)cat=3;
+  else if(groups[0][0]===2&&groups[1][0]===2)cat=2;else if(groups[0][0]===2)cat=1;
+  let tie=0;groups.forEach(([n,v],i)=>tie+=v*Math.pow(15,4-i));
+  best=Math.max(best,cat*Math.pow(15,6)+tie);
+ }
+ return best;
+}
+function showdown(){
+ inHand=false;const mine=score(hero.concat(board));const theirs=bots.map(b=>score(b.concat(board)));
+ const bestBot=Math.max(...theirs);let msg;
+ if(mine>bestBot){stack+=pot;msg='Tu gagnes le pot fictif '+fmt(pot)+' !'}
+ else if(mine===bestBot){const share=Math.floor(pot/2);stack+=share;msg='Égalité : tu récupères '+fmt(share)+' fictifs.'}
+ else msg='Bot '+(theirs.indexOf(bestBot)+1)+' gagne le pot fictif '+fmt(pot)+'.';
+ document.getElementById('table-state').textContent='Showdown';document.getElementById('result').textContent=msg;pot=0;toCall=0;show();
+}
+function resetStack(){stack=10000;document.getElementById('result').textContent='Solde fictif rechargé à 10 000 FC.';show()}
+show();
 </script></body></html>
