@@ -8,6 +8,12 @@ Fame Poker est protégé par le Protocol Bunker v4.
 - Aucun secret dans ce dépôt. Les secrets restent dans le coffre sécurisé et sont posés par Steve seulement.
 - Aucun déploiement sans dépôt créé, sélection Muse et carte d'approbation à l'écran.
 
+## Classement
+
+- **Entertainment — R3R Production** : Fame Poker est fusionné à R3R Production comme divertissement, argent fictif seulement.
+- Site : https://r3rproduction.github.io/FamePoker/
+- R3R Production : https://r3rproduction.github.io/
+
 ## Écosystème
 - 9 applications
 - 17 éléments : Samsung A07 + 16 sites
