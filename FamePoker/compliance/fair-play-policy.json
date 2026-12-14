@@ -1,0 +1,64 @@
+{
+  "app": "fame-poker",
+  "mode": "PAPER_ONLY",
+  "game": "texas_holdem",
+  "claims": {
+    "certified_rng": false,
+    "licensed_real_money": false,
+    "most_legitimate_on_market": false,
+    "operator_players_allowed": false,
+    "hidden_house_accounts_allowed": false
+  },
+  "rng": {
+    "independent_lab_certification_required": true,
+    "commit_before_deal": true,
+    "reveal_after_hand": true,
+    "one_seed_per_hand": true,
+    "public_or_client_entropy_supported": true,
+    "paper_prototype_only": true
+  },
+  "hand_history": {
+    "exportable": true,
+    "append_only_hash_chain": true,
+    "silent_rewrite_allowed": false,
+    "dispute_process_required": true
+  },
+  "integrity": {
+    "bots_allowed": false,
+    "real_time_assistance_allowed": false,
+    "collusion_allowed": false,
+    "multi_accounting_allowed": false,
+    "automatic_ban_from_score_only": false,
+    "human_review_and_appeal_required": true
+  },
+  "player_funds": {
+    "segregated_from_operations": true,
+    "integer_minor_units": true,
+    "daily_reconciliation_required": true,
+    "independent_financial_audit_required": true
+  },
+  "rake_and_fees": {
+    "published_before_play": true,
+    "no_flop_no_drop": true,
+    "gross_fees_net_before_confirmation": true,
+    "rates_approved": false,
+    "hidden_fees_allowed": false
+  },
+  "responsible_gaming": {
+    "age_verification_required": true,
+    "deposit_loss_session_limits_required": true,
+    "reality_checks_required": true,
+    "self_exclusion_required": true,
+    "targeting_minors_or_self_excluded_allowed": false
+  },
+  "required_before_real_money": [
+    "local_licence",
+    "paypal_written_preapproval_for_jurisdiction",
+    "independent_rng_and_platform_certification",
+    "kyc_aml_program",
+    "segregated_player_funds_proof",
+    "responsible_gaming_program",
+    "published_rules_rake_fees_and_complaint_process",
+    "steve_final_written_approval"
+  ]
+}

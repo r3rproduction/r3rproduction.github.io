@@ -1,0 +1,38 @@
+{
+  "app": "fame-poker",
+  "approved_real_money_jurisdictions": [],
+  "country_matrix": "matrice-pays-mondiale.json",
+  "deposits_enabled": false,
+  "fair_play_charter": "CHARTE-EQUITE-FAIR-PLAY.md",
+  "fair_play_policy": "fair-play-policy.json",
+  "fees": {
+    "deposit_fee_added": true,
+    "rates_approved": false,
+    "show_gross_fees_net_before_confirmation": true,
+    "withdrawal_fee_added": true
+  },
+  "freerolls_real_money": false,
+  "mode": "PAPER_ONLY",
+  "paypal_connected": false,
+  "quebec_real_money_authorized": false,
+  "real_money_enabled": false,
+  "required_gates": [
+    "legal_opinion_qc_ca",
+    "provincial_licence_or_agreement_each_jurisdiction",
+    "paypal_written_gambling_preapproval",
+    "kyc_aml_program",
+    "segregated_player_funds",
+    "rng_platform_security_certification",
+    "responsible_gaming_self_exclusion",
+    "published_terms_fees_rake_withdrawal_delays",
+    "steve_final_written_launch_approval",
+    "independent_fair_play_audit",
+    "verifiable_shuffle_commit_reveal",
+    "anti_collusion_bot_program",
+    "exportable_hand_history",
+    "transparent_rake_fees"
+  ],
+  "secrets_in_repo": false,
+  "withdrawals_enabled": false,
+  "worldwide_plan": "PLAN-MONDIAL-TOUS-PAYS.md"
+}

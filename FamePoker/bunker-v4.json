@@ -1,0 +1,12 @@
+{
+  "app": "fame-poker",
+  "protection": "protocol-bunker-v4",
+  "unique_coding": true,
+  "unique_identity_per_site_and_device": true,
+  "key_rotation": true,
+  "access_verification": true,
+  "portal_activation": true,
+  "auto_update": true,
+  "secrets_in_repo": false,
+  "deployment_requires": ["repository_created", "claude_app_selection", "approval_card_on_screen", "steve_session"]
+}

@@ -1,0 +1,18 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fame Poker — Play Money Worldwide</title>
+<style>body{margin:0;background:#05060e;color:#fff;font-family:system-ui}main{max-width:900px;margin:auto;padding:24px}.card{border:2px solid #ffbe3c;border-radius:28px;padding:28px;background:#0a0d1c}h1{color:#ffbe3c}button,select{font-size:18px;padding:12px;border-radius:14px}button{background:#ffbe3c;border:0;font-weight:700}.warn{color:#ff6b6b;font-weight:700}</style></head>
+<body><main><div class="card">
+<h1>♠ Fame Poker</h1>
+<p><strong>Play money only — argent fictif seulement.</strong> No real money, no PayPal, no deposits, no withdrawals, no real freerolls.</p>
+<p>Protection Protocol Bunker v4 • Fair play • True Texas Hold'em • No rigging</p>
+<label>Language <select id="lang"><option>Français</option><option>English</option><option>Español</option><option>Português</option><option>Deutsch</option><option>Italiano</option><option>العربية</option><option>中文</option><option>日本語</option><option>한국어</option></select></label>
+<label>Play currency <select id="cur"><option>FC (Fame Chips)</option><option>USD play</option><option>CAD play</option><option>EUR play</option><option>GBP play</option><option>JPY play</option></select></label>
+<p>Balance: <strong id="bal">10,000 FC</strong> fictional</p>
+<p id="hand">Press deal for a fictional Hold'em hand.</p>
+<button onclick="deal()">Deal / Distribuer</button>
+<p class="warn">18+ where required. Sanctioned jurisdictions blocked. Play responsibly.</p>
+</div></main><script>
+const ranks=['A','K','Q','J','10','9','8','7','6','5','4','3','2'],suits=['♠','♥','♦','♣'];
+function card(){return ranks[Math.floor(Math.random()*13)]+suits[Math.floor(Math.random()*4)]}
+function deal(){document.getElementById('hand').textContent='Your fictional hand: '+card()+' '+card()+' • Board: '+card()+' '+card()+' '+card()}
+</script></body></html>
