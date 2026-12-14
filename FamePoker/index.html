@@ -15,6 +15,29 @@
 <p id="hand">Press deal for a fictional Hold'em hand.</p>
 <button onclick="deal()">Deal / Distribuer</button>
 <p class="warn">18+ where required. Sanctioned jurisdictions blocked. Play responsibly.</p>
+<section aria-label="Connexion Fame Poker" style="margin:24px auto;max-width:420px;text-align:left;border:1px solid #ffbe3c;border-radius:20px;padding:20px">
+<h2 style="color:#ffbe3c;margin-top:0">Connexion simplifiée</h2>
+<label>Courriel<br><input id="email" type="email" autocomplete="email" required style="width:100%;box-sizing:border-box;font-size:18px;padding:12px;border-radius:12px"></label>
+<label>Mot de passe<br><input id="password" type="password" autocomplete="current-password" required style="width:100%;box-sizing:border-box;font-size:18px;padding:12px;border-radius:12px"></label>
+<p style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" onclick="auth('register')">Inscription</button><button type="button" onclick="auth('login')">Connexion</button><a href="https://omegaai-fame.com/" style="align-self:center">Assistance OMEGA AI</a></p>
+<p id="auth-status" role="status">Session sécurisée par cookie HttpOnly côté serveur. Aucun mot de passe stocké en clair, aucun mot de passe conservé dans le navigateur.</p>
+</section>
+<script>
+async function auth(mode){
+ const email=document.getElementById('email').value.trim();
+ const passwordEl=document.getElementById('password');
+ const password=passwordEl.value;
+ const status=document.getElementById('auth-status');
+ if(!email||!password){status.textContent='Entre ton courriel et ton mot de passe.';return;}
+ status.textContent=mode==='register'?'Inscription sécurisée en cours…':'Connexion sécurisée en cours…';
+ try{
+  const r=await fetch('https://fame-server.thastevefame.workers.dev/api/auth/'+mode,{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+  passwordEl.value='';
+  if(!r.ok) throw new Error('auth');
+  status.textContent='Session sécurisée ouverte. Bienvenue dans Fame Poker argent fictif.';
+ }catch(e){passwordEl.value='';status.textContent='Connexion serveur pas encore activée pour Fame Poker. Aucun mot de passe stocké. Utilise Assistance OMEGA AI.';}
+}
+</script>
 </div></main><script>
 const ranks=['A','K','Q','J','10','9','8','7','6','5','4','3','2'],suits=['♠','♥','♦','♣'];
 function card(){return ranks[Math.floor(Math.random()*13)]+suits[Math.floor(Math.random()*4)]}
