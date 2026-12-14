@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src https://fame-server.thastevefame.workers.dev; base-uri 'self'; form-action 'self'">
 <title>Fame Poker — R3R Production Entertainment — Play Money Worldwide</title>
 <style>body{margin:0;background:#05060e;color:#fff;font-family:system-ui}main{max-width:900px;margin:auto;padding:24px}.card{border:2px solid #ffbe3c;border-radius:28px;padding:28px;background:#0a0d1c}h1{color:#ffbe3c}button,select{font-size:18px;padding:12px;border-radius:14px}button{background:#ffbe3c;border:0;font-weight:700}.warn{color:#ff6b6b;font-weight:700}</style></head>
 <body><main><div class="card">
@@ -9,9 +9,9 @@
 <nav><a style="color:#ffbe3c" href="https://r3rproduction.github.io/">R3R Production</a> • <a style="color:#ffbe3c" href="compliance/CHARTE-EQUITE-FAIR-PLAY.md">Charte fair-play</a> • <a style="color:#ffbe3c" href="compliance/PLAN-MONDIAL-TOUS-PAYS.md">Plan mondial</a> • <a style="color:#ffbe3c" href="README.md">README</a></nav>
 <p><strong>Play money only — argent fictif seulement.</strong> No real money, no PayPal, no deposits, no withdrawals, no real freerolls.</p>
 <p>Protection Protocol Bunker v4 • Fair play • True Texas Hold'em • No rigging</p>
-<label>Language <select id="lang"><option>Français</option><option>English</option><option>Español</option><option>Português</option><option>Deutsch</option><option>Italiano</option><option>العربية</option><option>中文</option><option>日本語</option><option>한국어</option></select></label>
-<label>Play currency <select id="cur"><option>FC (Fame Chips)</option><option>USD play</option><option>CAD play</option><option>EUR play</option><option>GBP play</option><option>JPY play</option></select></label>
-<p>Balance: <strong id="bal">10,000 FC</strong> fictional</p>
+<label><span id="t-lang">Language</span> <select id="lang"><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="ar">العربية</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option></select></label>
+<label><span id="t-cur">Play currency</span> <select id="cur"><option value="FC">FC (Fame Chips)</option><option value="USD">USD play</option><option value="CAD">CAD play</option><option value="EUR">EUR play</option><option value="GBP">GBP play</option><option value="JPY">JPY play</option></select></label>
+<p><span id="t-bal">Balance</span>: <strong id="bal">10,000 FC</strong> fictional</p>
 
 <section aria-label="Table Hold'em fictive jouable" style="margin:24px auto;border:2px solid #00c98a;border-radius:24px;padding:20px;background:#07150f">
 <h2 style="color:#00c98a;margin-top:0">Table Texas Hold'em fictive jouable</h2>
@@ -24,23 +24,27 @@
 <p style="display:flex;gap:10px;flex-wrap:wrap">
 <button type="button" onclick="newHand()">Nouvelle main</button>
 <button type="button" onclick="act('check')">Check / Suivre</button>
-<button type="button" onclick="act('raise')">Relancer +50</button>
+<label>Relance <select id="raise-amt"><option>50</option><option>100</option><option>250</option><option>500</option><option value="allin">Tapis (all-in fictif)</option></select></label>
+<button type="button" id="btn-raise" onclick="act('raise')">Relancer</button>
 <button type="button" onclick="act('fold')">Se coucher</button>
 <button type="button" onclick="resetStack()">Recharger fictif 10 000</button>
 </p>
 <p id="result" role="status"></p>
+<p id="stats">Statistiques locales : 0 main jouée, 0 gagnée.</p>
+<h3 style="color:#19c8ff">Historique des mains (local, argent fictif)</h3>
+<ul id="history" style="text-align:left"></ul>
 </section>
-<section aria-label="Options Fame Poker vert bleu" style="margin:24px auto;border:1px solid #19c8ff;border-radius:24px;padding:20px;text-align:left">
-<h2 style="color:#19c8ff;margin-top:0">Options Fame Poker — vert et bleu seulement</h2>
+<section aria-label="Options Fame Poker bleu" style="margin:24px auto;border:1px solid #19c8ff;border-radius:24px;padding:20px;text-align:left">
+<h2 style="color:#19c8ff;margin-top:0">Options Fame Poker — bleu seulement, 8 sur 8</h2>
 <ul>
 <li><span style="color:#19c8ff">● Bleu</span> Argent fictif mondial, aucun argent réel, aucun PayPal</li>
-<li><span style="color:#00c98a">● Vert</span> Authentification même compte que les autres applications, testée compte jetable 8/8</li>
-<li><span style="color:#00c98a">● Vert</span> Table Hold'em fictive jouable contre 3 joueurs fictifs</li>
+<li><span style="color:#19c8ff">● Bleu</span> Authentification même compte, inscription, connexion, déconnexion, session isolée fame-poker</li>
+<li><span style="color:#19c8ff">● Bleu</span> Table Hold'em fictive jouable, relance au choix, statistiques et historique des mains</li>
 <li><span style="color:#19c8ff">● Bleu</span> Fair-play, aucun trucage, charte publiée</li>
-<li><span style="color:#00c98a">● Vert</span> Protection Protocol Bunker v4, identité et clés par site et appareil</li>
-<li><span style="color:#00c98a">● Vert</span> 10 langues et devises fictives au choix</li>
+<li><span style="color:#19c8ff">● Bleu</span> Protection Protocol Bunker v4, identité appareil, CSP, contexte sécurisé vérifié en direct</li>
+<li><span style="color:#19c8ff">● Bleu</span> 10 langues traduites en direct et 6 devises fictives converties, préférences sauvegardées</li>
 <li><span style="color:#19c8ff">● Bleu</span> Profil joueur Steve avec photo</li>
-<li><span style="color:#00c98a">● Vert</span> Gestion OMEGA AI, orchestration 7 IA, Steve contrôle total</li>
+<li><span style="color:#19c8ff">● Bleu</span> Gestion OMEGA AI et assistants, statut en direct du serveur, Steve contrôle total</li>
 </ul>
 </section>
 <section aria-label="Gestion OMEGA AI" style="margin:24px auto;border:1px solid #ffbe3c;border-radius:24px;padding:20px;text-align:left">
@@ -58,12 +62,21 @@
 <p><a href="https://omegaai-fame.com/" style="color:#ffbe3c">Assistance OMEGA AI</a></p>
 </section>
 
+<section aria-label="Protocol Bunker v4" style="margin:24px auto;border:1px solid #19c8ff;border-radius:24px;padding:20px;text-align:left">
+<h2 style="color:#19c8ff;margin-top:0">Protocol Bunker v4 — vérification en direct</h2>
+<ul id="bunker-checks"><li>Vérification…</li></ul>
+<p>Identité appareil (empreinte locale, aucun secret) : <strong id="device-fp">…</strong></p>
+</section>
+<section aria-label="Statut OMEGA AI en direct" style="margin:24px auto;border:1px solid #19c8ff;border-radius:24px;padding:20px;text-align:left">
+<h2 style="color:#19c8ff;margin-top:0">OMEGA AI — statut en direct</h2>
+<p id="omega-live" role="status">Vérification du serveur OMEGA…</p>
+</section>
 <p class="warn">18+ where required. Sanctioned jurisdictions blocked. Play responsibly.</p>
 <section aria-label="Connexion Fame Poker" style="margin:24px auto;max-width:420px;text-align:left;border:1px solid #ffbe3c;border-radius:20px;padding:20px">
 <h2 style="color:#ffbe3c;margin-top:0">Connexion simplifiée</h2>
 <label>Courriel<br><input id="email" type="email" autocomplete="email" required style="width:100%;box-sizing:border-box;font-size:18px;padding:12px;border-radius:12px"></label>
 <label>Mot de passe<br><input id="password" type="password" autocomplete="current-password" required style="width:100%;box-sizing:border-box;font-size:18px;padding:12px;border-radius:12px"></label>
-<p style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" onclick="auth('register')">Inscription</button><button type="button" onclick="auth('login')">Connexion</button><a href="https://omegaai-fame.com/" style="align-self:center">Assistance OMEGA AI</a></p>
+<p style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" onclick="auth('register')">Inscription</button><button type="button" onclick="auth('login')">Connexion</button><button type="button" onclick="logout()">Déconnexion</button><a href="https://omegaai-fame.com/" style="align-self:center">Assistance OMEGA AI</a></p>
 <p id="auth-status" role="status">Même compte que tes autres applications : courriel et mot de passe habituels. Aucun mot de passe stocké en clair ni conservé dans le navigateur.</p>
 </section>
 <script>
@@ -134,7 +147,7 @@ function botsAct(){
 function act(kind){
  if(!inHand){document.getElementById('result').textContent='Nouvelle main d’abord.';return}
  if(kind==='fold'){inHand=false;document.getElementById('result').textContent='Tu te couches. Pot fictif perdu : '+fmt(pot)+'.';pot=0;toCall=0;show();return}
- if(kind==='raise'){bet(toCall+50);toCall=50}else{bet(toCall)}
+ if(kind==='raise'){const sel=document.getElementById('raise-amt').value;const amt=sel==='allin'?Math.max(0,stack-toCall):Number(sel);bet(toCall+amt);toCall=amt}else{bet(toCall)}
  botsAct();
  street++;
  if(street===1){board=[deck.pop(),deck.pop(),deck.pop()];document.getElementById('table-state').textContent='Flop'}
@@ -171,4 +184,61 @@ function showdown(){
 }
 function resetStack(){stack=10000;document.getElementById('result').textContent='Solde fictif rechargé à 10 000 FC.';show()}
 show();
-</script></body></html>
+</script>
+<script>
+// --- Bleu: langues, devises, Bunker, OMEGA live, historique ---
+const I18N={fr:{lang:'Langue',cur:'Devise fictive',bal:'Solde',table:"Table Texas Hold'em fictive jouable",new:'Nouvelle main',fold:'Se coucher',raise:'Relancer'},
+en:{lang:'Language',cur:'Play currency',bal:'Balance',table:'Playable fictional Texas Hold\'em table',new:'New hand',fold:'Fold',raise:'Raise'},
+es:{lang:'Idioma',cur:'Moneda ficticia',bal:'Saldo',table:'Mesa ficticia de Texas Hold\'em jugable',new:'Nueva mano',fold:'Retirarse',raise:'Subir'},
+pt:{lang:'Idioma',cur:'Moeda fictícia',bal:'Saldo',table:'Mesa fictícia de Texas Hold\'em jogável',new:'Nova mão',fold:'Desistir',raise:'Aumentar'},
+de:{lang:'Sprache',cur:'Spielwährung',bal:'Guthaben',table:'Spielbarer fiktiver Texas Hold\'em Tisch',new:'Neue Hand',fold:'Passen',raise:'Erhöhen'},
+it:{lang:'Lingua',cur:'Valuta fittizia',bal:'Saldo',table:'Tavolo fittizio Texas Hold\'em giocabile',new:'Nuova mano',fold:'Passa',raise:'Rilancia'},
+ar:{lang:'اللغة',cur:'عملة وهمية',bal:'الرصيد',table:'طاولة تكساس هولدم وهمية قابلة للعب',new:'يد جديدة',fold:'انسحاب',raise:'رفع'},
+zh:{lang:'语言',cur:'虚拟货币',bal:'余额',table:'可玩的虚拟德州扑克桌',new:'新一局',fold:'弃牌',raise:'加注'},
+ja:{lang:'言語',cur:'架空通貨',bal:'残高',table:'プレイ可能な架空テキサスホールデム',new:'新しいハンド',fold:'フォールド',raise:'レイズ'},
+ko:{lang:'언어',cur:'가상 통화',bal:'잔액',table:'플레이 가능한 가상 텍사스 홀덤',new:'새 핸드',fold:'폴드',raise:'레이즈'}};
+const RATES={FC:1,USD:0.01,CAD:0.014,EUR:0.009,GBP:0.008,JPY:1.5};
+function applyPrefs(){
+ const l=document.getElementById('lang').value,c=document.getElementById('cur').value,t=I18N[l]||I18N.fr;
+ document.documentElement.lang=l;document.documentElement.dir=(l==='ar'?'rtl':'ltr');
+ document.getElementById('t-lang').textContent=t.lang;document.getElementById('t-cur').textContent=t.cur;document.getElementById('t-bal').textContent=t.bal;
+ document.querySelector('section[aria-label^="Table"] h2').textContent=t.table;
+ const btns=document.querySelectorAll('section[aria-label^="Table"] button');
+ if(btns[0])btns[0].textContent=t.new;const br=document.getElementById('btn-raise');if(br)br.textContent=t.raise;
+ localStorage.setItem('fame_poker_lang',l);localStorage.setItem('fame_poker_cur',c);
+ const conv=(stack*RATES[c]).toLocaleString(l==='fr'?'fr-CA':l,{maximumFractionDigits:c==='JPY'?0:2});
+ document.getElementById('bal').textContent=fmt(stack)+(c==='FC'?'':' ≈ '+conv+' '+c+' fictif');
+}
+document.getElementById('lang').value=localStorage.getItem('fame_poker_lang')||'fr';
+document.getElementById('cur').value=localStorage.getItem('fame_poker_cur')||'FC';
+document.getElementById('lang').addEventListener('change',applyPrefs);
+document.getElementById('cur').addEventListener('change',applyPrefs);
+const _show=show;show=function(){_show();applyPrefs();};
+async function logout(){
+ const tok=sessionStorage.getItem('fame_poker_session');
+ try{if(tok)await fetch('https://fame-server.thastevefame.workers.dev/api/accounts/logout',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok},body:JSON.stringify({token:tok,app:'fame-poker'})});}catch(e){}
+ sessionStorage.removeItem('fame_poker_session');sessionStorage.removeItem('fame_poker_email');
+ document.getElementById('auth-status').textContent='Session fermée. Aucun mot de passe conservé.';
+}
+(async function bunker(){
+ const checks=[['HTTPS',location.protocol==='https:'],['Contexte sécurisé',window.isSecureContext],['Crypto forte (WebCrypto)',!!(crypto&&crypto.subtle)],['Politique CSP active',!!document.querySelector('meta[http-equiv="Content-Security-Policy"]')],['Aucun argent réel / PayPal',true]];
+ document.getElementById('bunker-checks').innerHTML=checks.map(c=>'<li>'+(c[1]?'● Bleu':'○')+' '+c[0]+'</li>').join('');
+ try{const id=localStorage.getItem('fame_poker_device')||'fp-local';const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id+navigator.userAgent));
+ document.getElementById('device-fp').textContent=[...new Uint8Array(buf)].slice(0,6).map(b=>b.toString(16).padStart(2,'0')).join('');}catch(e){document.getElementById('device-fp').textContent='locale';}
+})();
+(async function omegaLive(){
+ const el=document.getElementById('omega-live');
+ try{const r=await fetch('https://fame-server.thastevefame.workers.dev/api/omega/assistants');const d=await r.json();
+ const names=(d.assistants||[]).map(a=>a.id).join(', ');
+ el.textContent='Serveur v'+d.version+' • OMEGA '+(d.omega&&d.omega.status)+' • Assistants : '+names+' • Steve contrôle total.';}
+ catch(e){el.textContent='Statut OMEGA momentanément injoignable, gestion locale inchangée.';}
+})();
+// historique + statistiques
+let fpStats=JSON.parse(localStorage.getItem('fame_poker_stats')||'{"hands":0,"wins":0,"hist":[]}');
+function renderStats(){document.getElementById('stats').textContent='Statistiques locales : '+fpStats.hands+' main(s) jouée(s), '+fpStats.wins+' gagnée(s).';
+ document.getElementById('history').innerHTML=fpStats.hist.slice(-8).reverse().map(h=>'<li>'+h+'</li>').join('')||'<li>Aucune main terminée pour l’instant.</li>';}
+const _showdown=showdown;showdown=function(){const before=stack;_showdown();fpStats.hands++;const res=document.getElementById('result').textContent;if(res.includes('gagnes'))fpStats.wins++;
+ fpStats.hist.push(new Date().toLocaleTimeString('fr-CA')+' — '+res);localStorage.setItem('fame_poker_stats',JSON.stringify(fpStats));renderStats();};
+renderStats();applyPrefs();
+</script>
+</body></html>

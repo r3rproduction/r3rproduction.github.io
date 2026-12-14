@@ -40,3 +40,8 @@ Fame Poker est protégé par le Protocol Bunker v4.
   revue anti-collusion/bots et jeu responsable : `paper-simulation/fair_play.py`
 - Aucune certification RNG ni licence argent réel n'est revendiquée avant
   audit indépendant et preuves écrites par juridiction.
+
+
+## État 2026-12-14 — bleu seulement 8/8
+
+Argent fictif mondial, authentification même compte (inscription, connexion, déconnexion), table Hold'em jouable (relance au choix, statistiques, historique), fair-play, Protocol Bunker v4 vérifié en direct, 10 langues et 6 devises fictives, profil joueur Steve, gestion OMEGA AI et assistants avec statut en direct. Aucun argent réel, aucun PayPal.

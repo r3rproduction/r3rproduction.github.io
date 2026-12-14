@@ -14,7 +14,7 @@
 <h2 style="color:#ffbe3c;margin-top:0">Connexion simplifiée</h2>
 <label>Courriel<br><input id="email" type="email" autocomplete="email" required style="width:100%;box-sizing:border-box;font-size:18px;padding:12px;border-radius:12px"></label>
 <label>Mot de passe<br><input id="password" type="password" autocomplete="current-password" required style="width:100%;box-sizing:border-box;font-size:18px;padding:12px;border-radius:12px"></label>
-<p style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" onclick="auth('register')">Inscription</button><button type="button" onclick="auth('login')">Connexion</button><a href="https://omegaai-fame.com/" style="align-self:center">Assistance OMEGA AI</a></p>
+<p style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" onclick="auth('register')">Inscription</button><button type="button" onclick="auth('login')">Connexion</button><button type="button" onclick="logout()">Déconnexion</button><a href="https://omegaai-fame.com/" style="align-self:center">Assistance OMEGA AI</a></p>
 <p id="auth-status" role="status">Même compte que tes autres applications : courriel et mot de passe habituels. Aucun mot de passe stocké en clair ni conservé dans le navigateur.</p>
 </section>
 <script>
@@ -59,4 +59,4 @@ async function auth(mode){
  if(email&&sessionStorage.getItem('fame_poker_session')&&status)status.textContent='Session sécurisée ouverte pour '+email+'. Bienvenue dans Fame Poker argent fictif.';
 })();
 </script>
-</div></main></body></html>
+</div></main><script>async function logout(){const tok=sessionStorage.getItem('fame_poker_session');try{if(tok)await fetch('https://fame-server.thastevefame.workers.dev/api/accounts/logout',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok},body:JSON.stringify({token:tok,app:'fame-poker'})});}catch(e){}sessionStorage.removeItem('fame_poker_session');sessionStorage.removeItem('fame_poker_email');document.getElementById('auth-status').textContent='Session fermée. Aucun mot de passe conservé.';}</script></body></html>
