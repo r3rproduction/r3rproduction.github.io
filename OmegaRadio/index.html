@@ -62,15 +62,6 @@ a{color:#e6c65c}
  .card{overflow-wrap:break-word}
  .playerwrap{max-width:100%}
 }
-
-/* Background smaller: centered, black around, no crop */
-html{background:#000}
-body{background-color:#000;background-size:min(56vmin,540px) auto;background-position:center center;background-repeat:no-repeat;background-attachment:fixed;box-shadow:inset 0 0 0 100vmax rgba(0,0,0,.38)}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background-color:#000;background-image:inherit;background-size:min(56vmin,540px) auto;background-position:center center;background-repeat:no-repeat}
-@media (max-width:900px){
- body{background-size:min(72vw,420px) auto;background-position:center center;background-attachment:fixed}
- body::before{background-size:min(72vw,420px) auto;background-position:center center}
-}
 </style>
 </head>
 <body>
@@ -86,7 +77,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background-color:#000;
 <div class="controls">
 <button id="sound">▶ Activer le son</button>
 </div>
-<p class="sub" id="regionstate">📻 Radio synchronisée : tous les utilisateurs écoutent la même chanson au même moment, horaire partagé déterministe, impossible de skipper. Lecture automatique Top 100 par région en élargissement par lots : Québec en rotation documentée vérifiée; Canada, France, USA et World registres en construction. YouTube embed officiel seulement, aucun titre inventé.</p>
+<p class="sub" id="regionstate">📻 Radio synchronisée : tous les utilisateurs écoutent la même chanson au même moment, horaire partagé déterministe, impossible de skipper. Lecture automatique Top 100 par région : 50 entrées en rotation — Québec 36 (19 autres artistes Top 100 + 17 Steve Fame/R3R), USA 7, Canada 1, France 4, World 2; élargissement par lots en cours. YouTube embed officiel seulement, aucun titre inventé.</p>
 </section>
 <aside>
 <h2>En rotation — mix OMEGA AI</h2>
@@ -151,25 +142,58 @@ function showSection(id){document.querySelectorAll('.region').forEach(e=>e.hidde
 <footer>Lecture via les intégrations officielles YouTube seulement. Aucun téléchargement, aucun réhébergement. © The Fame Corporation / R3R Production · <a href="https://omegaai-fame.com/">OMEGA AI</a> · <a href="https://stevefame.omegaai-fame.com/">Steve Fame</a></footer>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
-// Rotation OMEGA AI : playlists et titres Steve Fame / R3R Production documentés.
+// Rotation OMEGA AI : Top 100 par région, artistes documentés vérifiés, pas seulement Steve Fame. Québec 19 autres + Steve Fame/R3R, USA 7, Canada 1, France 4, World 2.
 const ROTATION=[
- {type:'playlist',id:'PL47W_bazhP_ZQWbqgSyJoGTjoQlNpjMG1',title:'“Military Bullets” Tha Mixtape 2025 — Steve Fame'},
- {type:'playlist',id:'PL47W_bazhP_ZVH1Zj1uYqsG9L5sYtoJBM',title:'Fire Mixtape — Steve Fame'},
- {type:'playlist',id:'PL47W_bazhP_bIBvE7TPiYrnMNlMjlxIvI',title:'Eminem & Fame Mixtape — Steve Fame'},
- {type:'playlist',id:'PL47W_bazhP_YZ5a9NagIW8dATFf5Djsez',title:'Black Album — Steve Fame'},
- {type:'playlist',id:'PLCQgjyyMN-xI',title:'La Wu Latina Pt.2 — Steve Fame'},
- {type:'playlist',id:'PL47W_bazhP_YEMjImJ0LXFvsxiNsKYDr4',title:'La Wu Latina 4 — Steve Fame'},
- {type:'playlist',id:'PLEo1OYfhvKiU',title:'La Wu Latina EP 2020 — Steve Fame'},
- {type:'playlist',id:'PLaU6D5wcBM-fyXMctAvGTUS1tmQ2Huod7',title:'Chicka Ep 2020 — Steve Fame'},
- {type:'video',id:'Lvii80aFKlU',title:'Special Album Classic — Steve Fame'},
- {type:'video',id:'CAyZCcKMM1s',title:'Tupac Shakur & Steve Fame (Best of Full Album)'},
- {type:'video',id:'W-JiskP9un0',title:'Nuovo Giorno (Full Album) — Steve Fame'},
- {type:'video',id:'DEWfNoWwLm8',title:'Remix of Stronger Kanye West by R3R Production 2024'},
- {type:'video',id:'u-VaASXxTEQ',title:'Hard it iz — Steve Fame'},
- {type:'video',id:'EUKdjoQon5E',title:'Come Thru Erick Sermon (Remix Whatz) — Steve Fame'},
- {type:'video',id:'6hL6YSJIIdQ',title:'Nuthin’ But A “G” Thang (REMIX WHATZ) — Steve Fame'},
- {type:'video',id:'sSYD5M53bXk',title:'Le Son (X version) — Steve Fame'},
- {type:'video',id:'pAjuyXbGRGQ',title:'U Want it Darker (cover) — Steve Fame'}
+ {type:'playlist',region:'Québec',id:'PL47W_bazhP_ZQWbqgSyJoGTjoQlNpjMG1',title:'“Military Bullets” Tha Mixtape 2025 — Steve Fame'},
+ {type:'playlist',region:'Québec',id:'PL47W_bazhP_ZVH1Zj1uYqsG9L5sYtoJBM',title:'Fire Mixtape — Steve Fame'},
+ {type:'playlist',region:'Québec',id:'PL47W_bazhP_bIBvE7TPiYrnMNlMjlxIvI',title:'Eminem & Fame Mixtape — Steve Fame'},
+ {type:'playlist',region:'Québec',id:'PL47W_bazhP_YZ5a9NagIW8dATFf5Djsez',title:'Black Album — Steve Fame'},
+ {type:'playlist',region:'Québec',id:'PLCQgjyyMN-xI',title:'La Wu Latina Pt.2 — Steve Fame'},
+ {type:'playlist',region:'Québec',id:'PL47W_bazhP_YEMjImJ0LXFvsxiNsKYDr4',title:'La Wu Latina 4 — Steve Fame'},
+ {type:'playlist',region:'Québec',id:'PLEo1OYfhvKiU',title:'La Wu Latina EP 2020 — Steve Fame'},
+ {type:'playlist',region:'Québec',id:'PLaU6D5wcBM-fyXMctAvGTUS1tmQ2Huod7',title:'Chicka Ep 2020 — Steve Fame'},
+ {type:'video',region:'Québec',id:'Lvii80aFKlU',title:'Special Album Classic — Steve Fame'},
+ {type:'video',region:'Québec',id:'CAyZCcKMM1s',title:'Tupac Shakur & Steve Fame (Best of Full Album)'},
+ {type:'video',region:'Québec',id:'W-JiskP9un0',title:'Nuovo Giorno (Full Album) — Steve Fame'},
+ {type:'video',region:'Québec',id:'DEWfNoWwLm8',title:'Remix of Stronger Kanye West by R3R Production 2024'},
+ {type:'video',region:'Québec',id:'u-VaASXxTEQ',title:'Hard it iz — Steve Fame'},
+ {type:'video',region:'Québec',id:'EUKdjoQon5E',title:'Come Thru Erick Sermon (Remix Whatz) — Steve Fame'},
+ {type:'video',region:'Québec',id:'6hL6YSJIIdQ',title:'Nuthin’ But A “G” Thang (REMIX WHATZ) — Steve Fame'},
+ {type:'video',region:'Québec',id:'sSYD5M53bXk',title:'Le Son (X version) — Steve Fame'},
+ {type:'video',region:'Québec',id:'2E-U08UmQjw',title:"Les avions de Mirabel — Claude Bégin (Québec Top 100)"},
+ {type:'video',region:'Québec',id:'F9mf8c5kEz4',title:"GOAT — Souldia (Québec Top 100)"},
+ {type:'video',region:'Québec',id:'ay22L0-8xxc',title:"WAKE UP — Backxwash (Québec Top 100)"},
+ {type:'video',region:'Québec',id:'H7iDt9gH0WY',title:"TRIPLE OG — Bless (Québec Top 100)"},
+ {type:'video',region:'Québec',id:'jNph5c1hYMs',title:"56K — Loud (Québec Top 100)"},
+ {type:'video',region:'Québec',id:'BQ5T16vigAc',title:"MY SOUL U KEEP — Monk.E (Québec Top 100)"},
+ {type:'video',region:'Québec',id:'2BTFNSqh8V4',title:"Ambiance Ndombolo — Pierre Kwenders (Québec Top 100)"},
+ {type:'video',region:'Québec',id:'3mxkUR4wYak',title:"Chrono — Shreez (Québec Top 100)"},
+ {type:'video',region:'Québec',id:'UXPKn8vL86Y',title:"Reste Vaillant — Webster (Québec Top 100)"},
+ {type:'video',region:'Québec',id:'c6PA1v9iXOs',title:"iii — FouKi (Québec Top 100)"},
+ {type:'video',region:'Québec',id:'ryddE70uwmY',title:"FYPM — White-B (Québec Top 100)"},
+ {type:'video',region:'Québec',id:'VmlXLCiGtjk',title:"Blacklights — Koriass (Québec Top 100)"},
+ {type:'video',region:'Québec',id:'N3twxN4lrww',title:"L'ITINÉRANT — Samian (Québec Top 100)"},
+ {type:'video',region:'Québec',id:'sCC2CkPwTsY',title:"Intro — S.P. Sans Pression (Québec Top 100)"},
+ {type:'video',region:'Québec',id:'8qfM7offtiA',title:"Femme Like U — K-Maro (Québec Top 100)"},
+ {type:'video',region:'Québec',id:'TCuDZdKL7Gs',title:"Ma peau — Sarahmée (Québec Top 100)"},
+ {type:'video',region:'Québec',id:'BmixNQ_CDcQ',title:"Superficial — Zach Zoya (Québec Top 100)"},
+ {type:'video',region:'Québec',id:'zxR1DeKnwlw',title:"Loin feat. Souldia — Imposs (Québec Top 100)"},
+ {type:'video',region:'Québec',id:'ciD7cycxUAk',title:"Des mouchoirs et des violons — Lost (Québec Top 100)"},
+ {type:'video',region:'USA',id:'YVkUvmDQ3HY',title:"Without Me — Eminem (USA)"},
+ {type:'video',region:'USA',id:'fWCZse1iwE0',title:"Gin And Juice — Snoop Dogg (USA)"},
+ {type:'video',region:'USA',id:'PBwAxmrE194',title:"C.R.E.A.M. — Wu-Tang Clan (USA)"},
+ {type:'video',region:'USA',id:'5qm8PH4xAss',title:"In Da Club — 50 Cent (USA)"},
+ {type:'video',region:'USA',id:'vk6014HuxcE',title:"Empire State Of Mind — Jay-Z (USA)"},
+ {type:'video',region:'USA',id:'4JipHEz53sU',title:"Super Bass — Nicki Minaj (USA)"},
+ {type:'video',region:'USA',id:'tvTRZJ-4EyI',title:"HUMBLE. — Kendrick Lamar (USA)"},
+ {type:'video',region:'Canada',id:'xpVfcZ0ZcFM',title:"God's Plan — Drake (Canada)"},
+ {type:'video',region:'France',id:'Stet_4bnclk',title:"DKR — Booba (France)"},
+ {type:'video',region:'France',id:'qmtWgkxMlRw',title:"Tchikita — Jul (France)"},
+ {type:'video',region:'France',id:'0uLp-tejcSo',title:"Goutte d'eau — Ninho (France)"},
+ {type:'video',region:'France',id:'BtyHYIpykN0',title:"Au DD — PNL (France)"},
+ {type:'video',region:'World',id:'9ClYy0MxsU0',title:"VOSSI BOP — Stormzy (World)"},
+ {type:'video',region:'World',id:'oP7KHC129RQ',title:"Obsessed With You — Central Cee (World)"},
+ {type:'video',region:'Québec',id:'pAjuyXbGRGQ',title:'U Want it Darker (cover) — Steve Fame'}
 ];
 // Radio synchronisée : horaire déterministe partagé, même chanson pour tous, aucun skip.
 const SLOT=ROTATION.map(t=>t.type==='playlist'?1800:300); // secondes par case horaire
