@@ -26,7 +26,7 @@ ol{margin:0;padding-left:22px;line-height:1.55;color:#cdd7f5}
 li.active{color:#ffd166;font-weight:700}
 footer{padding:16px 18px;color:#8fa0c9;font-size:.9rem;text-align:center}
 a{color:#7dd3fc}
-</style>
+.cards{max-width:1600px;margin:auto;padding:0 16px 20px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}.card{background:#0b1020;border:1px solid #e11d2e;border-radius:14px;padding:18px}.card h3{margin:0 0 8px}.score{font-size:2.6rem;font-weight:800;color:#ffd166}.score span{font-size:1rem;color:#aeb9d9}.card p{color:#7dd3fc}</style>
 </head>
 <body>
 <header>
@@ -48,6 +48,37 @@ a{color:#7dd3fc}
 <h2>En rotation — mix OMEGA AI</h2>
 <ol id="list"></ol>
 </aside>
+
+<section class="cards" id="cartes">
+<h2 class="fr">Cartes complètes des rappeurs — OMEGA AI</h2>
+<h2 class="en" hidden>Complete rapper cards — OMEGA AI</h2>
+<div class="controls"><button class="alt" onclick="setLang('fr')">Français</button><button class="alt" onclick="setLang('en')">English</button></div>
+<p class="fr">Notes subjectives OMEGA AI, faits documentés seulement. Mêmes notes en français et en anglais.</p>
+<p class="en" hidden>Subjective OMEGA AI ratings, documented facts only. Same ratings in French and English.</p>
+<div class="grid"><article class="card"><h3>Eminem</h3><div class="score">960<span>/1000</span></div><p class="fr">12 albums studio · tête 920</p><p class="en" hidden>12 studio albums · top 920</p></article>
+<article class="card"><h3>Wu-Tang Clan</h3><div class="score">960<span>/1000</span></div><p class="fr"></p><p class="en" hidden></p></article>
+<article class="card"><h3>Snoop Dogg</h3><div class="score">942<span>/1000</span></div><p class="fr">22 albums studio · Doggystyle 942</p><p class="en" hidden>22 studio albums · Doggystyle 942</p></article>
+<article class="card"><h3>Souldia</h3><div class="score">928<span>/1000</span></div><p class="fr">Registre rappeurs Québec</p><p class="en" hidden>Quebec rappers registry</p></article>
+<article class="card"><h3>S.P. Sans Pression</h3><div class="score">842<span>/1000</span></div><p class="fr">Registre rappeurs Québec</p><p class="en" hidden>Quebec rappers registry</p></article>
+<article class="card"><h3>Steve Fame</h3><div class="score">828<span>/1000</span></div><p class="fr">44 albums + 45e producteur · Québec</p><p class="en" hidden>44 albums + 45th producer album · Quebec</p></article>
+<article class="card"><h3>50 Cent</h3><div class="score">758.6<span>/1000</span></div><p class="fr">5 albums studio · Get Rich or Die Tryin' 942</p><p class="en" hidden>5 studio albums · Get Rich or Die Tryin' 942</p></article>
+<article class="card"><h3>Shoddy</h3><div class="score">734<span>/1000</span></div><p class="fr">Registre rappeurs Québec</p><p class="en" hidden>Quebec rappers registry</p></article>
+<article class="card"><h3>L'Gros</h3><div class="score">638<span>/1000</span></div><p class="fr">Registre rappeurs Québec</p><p class="en" hidden>Quebec rappers registry</p></article>
+<article class="card"><h3>Fortiz B</h3><div class="score">620<span>/1000</span></div><p class="fr">Registre rappeurs Québec · 502e</p><p class="en" hidden>Quebec rappers registry · #502</p></article>
+<article class="card"><h3>Qdee</h3><div class="score">580<span>/1000</span></div><p class="fr">Registre rappeurs Québec · 501e</p><p class="en" hidden>Quebec rappers registry · #501</p></article>
+<article class="card"><h3>Chucky 450</h3><div class="score">560<span>/1000</span></div><p class="fr">Registre rappeurs Québec</p><p class="en" hidden>Quebec rappers registry</p></article>
+<article class="card"><h3>Pat K7</h3><div class="score">540<span>/1000</span></div><p class="fr">Registre rappeurs Québec</p><p class="en" hidden>Quebec rappers registry</p></article>
+<article class="card"><h3>Survivor</h3><div class="score">420<span>/1000</span></div><p class="fr">Registre rappeurs Québec</p><p class="en" hidden>Quebec rappers registry</p></article>
+<article class="card"><h3>Djkronik</h3><div class="score">420<span>/1000</span></div><p class="fr">Registre rappeurs Québec</p><p class="en" hidden>Quebec rappers registry</p></article>
+<article class="card"><h3>Number Juan</h3><div class="score">420<span>/1000</span></div><p class="fr">Registre rappeurs Québec</p><p class="en" hidden>Quebec rappers registry</p></article>
+<article class="card"><h3>Meunier</h3><div class="score">420<span>/1000</span></div><p class="fr">Registre rappeurs Québec</p><p class="en" hidden>Quebec rappers registry</p></article>
+<article class="card"><h3>Tony Sawyer</h3><div class="score">420<span>/1000</span></div><p class="fr">Registre rappeurs Québec</p><p class="en" hidden>Quebec rappers registry</p></article>
+<article class="card"><h3>Dj Storm</h3><div class="score">420<span>/1000</span></div><p class="fr">Registre rappeurs Québec</p><p class="en" hidden>Quebec rappers registry</p></article>
+<article class="card"><h3>DeeJay Lynx</h3><div class="score">420<span>/1000</span></div><p class="fr">Registre rappeurs Québec</p><p class="en" hidden>Quebec rappers registry</p></article>
+<article class="card"><h3>Jamal Jackson</h3><div class="score">410<span>/1000</span></div><p class="fr">Registre rappeurs Québec</p><p class="en" hidden>Quebec rappers registry</p></article>
+</div>
+</section>
+<script>function setLang(l){document.querySelectorAll('.fr').forEach(e=>e.hidden=l!=='fr');document.querySelectorAll('.en').forEach(e=>e.hidden=l!=='en');document.documentElement.lang=l;}</script>
 </main>
 <footer>Lecture via les intégrations officielles YouTube seulement. Aucun téléchargement, aucun réhébergement. © The Fame Corporation / R3R Production · <a href="https://omegaai-fame.com/">OMEGA AI</a> · <a href="https://stevefame.omegaai-fame.com/">Steve Fame</a></footer>
 <script src="https://www.youtube.com/iframe_api"></script>
