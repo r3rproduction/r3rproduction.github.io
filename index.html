@@ -63,13 +63,13 @@ a{color:#e6c65c}
  .playerwrap{max-width:100%}
 }
 
-/* Background stuck to bottom of page: shrunk, horizontally centered, black background */
+/* Background raised a little from bottom: shrunk, centered, black background */
 html{background:#000}
-body{background-color:#000;background-size:min(50vmin,480px) auto;background-position:center bottom;background-repeat:no-repeat;background-attachment:fixed}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background-color:#000;background-image:inherit;background-size:min(50vmin,480px) auto;background-position:center bottom;background-repeat:no-repeat}
+body{background-color:#000;background-size:min(50vmin,480px) auto;background-position:center calc(100% - 56px);background-repeat:no-repeat;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background-color:#000;background-image:inherit;background-size:min(50vmin,480px) auto;background-position:center calc(100% - 56px);background-repeat:no-repeat}
 @media (max-width:900px){
- body{background-size:min(66vw,380px) auto;background-position:center bottom;background-attachment:fixed}
- body::before{background-size:min(66vw,380px) auto;background-position:center bottom}
+ body{background-size:min(66vw,380px) auto;background-position:center calc(100% - 56px);background-attachment:fixed}
+ body::before{background-size:min(66vw,380px) auto;background-position:center calc(100% - 56px)}
 }
 </style>
 </head>
