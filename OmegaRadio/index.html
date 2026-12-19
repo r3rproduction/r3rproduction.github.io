@@ -94,10 +94,10 @@ body::before{position:absolute;inset:auto;left:0;right:0;top:var(--bg-top,1380px
 <div class="controls">
 <button id="sound">▶ Activer le son</button>
 </div>
-<p class="sub" id="regionstate">📻 Radio synchronisée : tous les utilisateurs écoutent la même chanson au même moment, horaire partagé déterministe, impossible de skipper. Lecture automatique Top 100 par région : 50 entrées en rotation — Québec 36 (19 autres artistes Top 100 + 17 Steve Fame/R3R), USA 7, Canada 1, France 4, World 2; élargissement par lots en cours. YouTube embed officiel seulement, aucun titre inventé.</p>
+<p class="sub" id="regionstate">📻 Radio synchronisée : tous les utilisateurs écoutent la même chanson au même moment, impossible de skipper. Playlist complète de 24 h sans répétition : 248 entrées — Québec 106, USA 75, France 29, World 22, Canada 16. Aucune chanson ne repasse deux fois dans le même 24 heures. Seulement les 25 prochaines chansons sont affichées. YouTube embed officiel seulement, aucun titre inventé.</p>
 </section>
 <aside>
-<h2>En rotation — mix OMEGA AI</h2>
+<h2>25 prochaines chansons — playlist 24 h sans répétition</h2>
 <ol id="list"></ol>
 </aside>
 
@@ -210,26 +210,228 @@ const ROTATION=[
  {type:'video',region:'France',id:'BtyHYIpykN0',title:"Au DD — PNL (France)"},
  {type:'video',region:'World',id:'9ClYy0MxsU0',title:"VOSSI BOP — Stormzy (World)"},
  {type:'video',region:'World',id:'oP7KHC129RQ',title:"Obsessed With You — Central Cee (World)"},
- {type:'video',region:'Québec',id:'pAjuyXbGRGQ',title:'U Want it Darker (cover) — Steve Fame'}
+ {type:'video',region:'Québec',id:'pAjuyXbGRGQ',title:'U Want it Darker (cover) — Steve Fame'},
+ {type:'video',region:"Québec",id:"WfhyKDDnEIM",title:"UNC / عمو — Narcy (Québec)"},
+ {type:'video',region:"Québec",id:"NvcZ3ublwp8",title:"Résumé — Tizzo (Québec)"},
+ {type:'video',region:"Québec",id:"a5BbIv52X_s",title:"Voyaje — Vox Sambou (Québec)"},
+ {type:'video',region:"Québec",id:"T5Swbe-KruA",title:"Aweille donc — Sir Pathétik (Québec)"},
+ {type:'video',region:"Québec",id:"w3PXnlL-d2k",title:"Les Gentils — Maybe Watson (Québec)"},
+ {type:'video',region:"Québec",id:"xcAurCmGb50",title:"Dieu est un Yankee — D-Track (Québec)"},
+ {type:'video',region:"Québec",id:"xdVQu-8v_Rg",title:"Quiconque meurt, meurt à douleur — Manu Militari (Québec)"},
+ {type:'video',region:"Québec",id:"rjsE8bIcaJA",title:"Ma pref — Rymz (Québec)"},
+ {type:'video',region:"Québec",id:"kvzHuXA9FSY",title:"Ça fait mal — KNLO (Québec)"},
+ {type:'video',region:"Québec",id:"rNDKYN8cRnQ",title:"Ra Ra — Naya Ali (Québec)"},
+ {type:'video',region:"Québec",id:"R3beeZmP-Bc",title:"Partout — Eman (Québec)"},
+ {type:'video',region:"Québec",id:"Cuy4J9H2TEk",title:"4 Freestyle — Yes Mccan (Québec)"},
+ {type:'video',region:"Québec",id:"YvppoQOYGug",title:"L'accent Grave — Yvon Krevé (Québec)"},
+ {type:'video',region:"Québec",id:"E7AWpy7jfUg",title:"Lucioles — Ogden (Québec)"},
+ {type:'video',region:"Québec",id:"xFdvzH24LP8",title:"Work With What You Got — Socalled (Québec)"},
+ {type:'video',region:"Québec",id:"PU0B_hH0ruE",title:"Lundi — Vlooper (Québec)"},
+ {type:'video',region:"Québec",id:"LdmMhAvAoqo",title:"La 25ième — Annakin Slayd (Québec)"},
+ {type:'video',region:"Québec",id:"vYW2uKCiZzU",title:"Voyager — Farfadet (Québec)"},
+ {type:'video',region:"Québec",id:"NDpib9byekc",title:"B.S. — Osti One (Québec)"},
+ {type:'video',region:"Québec",id:"w7IWVgnMpCQ",title:"Scuse — Obia le Chef (Québec)"},
+ {type:'video',region:"Québec",id:"vfDAYJx6M6E",title:"Le mémoire de Loco Locass — Biz (Québec)"},
+ {type:'video',region:"Québec",id:"JeF5ozW--wE",title:"My Sampler — Loe Pesci (Québec)"},
+ {type:'video',region:"Québec",id:"VxQUCI0qg8o",title:"Playground — Slik Jack (Québec)"},
+ {type:'video',region:"Québec",id:"MFdvNFXPKa0",title:"Révolte vers — Dramatik (Québec)"},
+ {type:'video',region:"Québec",id:"pkZtfP50300",title:"My life — Brown (Québec)"},
+ {type:'video',region:"Québec",id:"aYb6CcyDNbI",title:"Home Run — 20some (Québec)"},
+ {type:'video',region:"Québec",id:"fuZepQ3O9DA",title:"Zafèyayo — J.Kyll (Québec)"},
+ {type:'video',region:"Québec",id:"CTxQj5fUv-k",title:"F.L.Q (2K9) — Karma Atchykah (Québec)"},
+ {type:'video',region:"Québec",id:"lnpne6I5u9M",title:"Pour la vie — MB (Québec)"},
+ {type:'video',region:"Québec",id:"3XUOWMvhswU",title:"Le but — Batlam (Québec)"},
+ {type:'video',region:"Québec",id:"kZTg_1qhFok",title:"La rue m'appelle encore — Connaisseur Ticaso (Québec)"},
+ {type:'video',region:"Québec",id:"LIjn80KFyzk",title:"L'homme de Bois — Anodajay (Québec)"},
+ {type:'video',region:"Québec",id:"WPPbE_do1gw",title:"Impatiente — Marie-Gold (Québec)"},
+ {type:'video',region:"Québec",id:"f4unjhIb_f4",title:"Contrôle — Lary Kidd (Québec)"},
+ {type:'video',region:"Québec",id:"jJbm0IeE7jU",title:"Bonzaion — Chafiik (Québec)"},
+ {type:'video',region:"Québec",id:"Aqt3abWYAr0",title:"Soul pleureur — Disoul (Québec)"},
+ {type:'video',region:"Québec",id:"LWMWWViqIKw",title:"AMERICANO — Mike Shabb (Québec)"},
+ {type:'video',region:"Québec",id:"yJRx9GkDDqw",title:"Did It B4 — Nate Husser (Québec)"},
+ {type:'video',region:"Québec",id:"fDHMq0qLS0Y",title:"Around Us — Joe Rocca (Québec)"},
+ {type:'video',region:"Québec",id:"8b4EyhDHHUo",title:"Bloc Boy — Jay Jay (Québec)"},
+ {type:'video',region:"Québec",id:"W1At9p645DQ",title:"Traumatisme crânien — Shoddy (Québec)"},
+ {type:'video',region:"Québec",id:"p3RmAHKQo00",title:"Oh lala — Parazar (Québec)"},
+ {type:'video',region:"Québec",id:"OTTF8XO4gpg",title:"Post mortem — Bkay (Québec)"},
+ {type:'video',region:"Québec",id:"UtOagJCjktw",title:"Rainy Days — D-Shade (Québec)"},
+ {type:'video',region:"Québec",id:"XiEDoA3Ofwc",title:"Haute Voltige — J7 (Québec)"},
+ {type:'video',region:"Québec",id:"939u4KE78tU",title:"Good Together — Shay Lia (Québec)"},
+ {type:'video',region:"Québec",id:"ehBnIKi1Cxc",title:"Mango — Sika Valmé (Québec)"},
+ {type:'video',region:"Québec",id:"nYNSScGRVGo",title:"Boss Up — Meryem Saci (Québec)"},
+ {type:'video',region:"Québec",id:"uWDkQCcxwCY",title:"Saint-Laurent — Rowjay (Québec)"},
+ {type:'video',region:"Québec",id:"50Rr0q0Nzk4",title:"Mona Lise — Calamine (Québec)"},
+ {type:'video',region:"Québec",id:"thxIze7ncGM",title:"Candlelight — LeMind (Québec)"},
+ {type:'video',region:"Québec",id:"BNKsVK_Ifmk",title:"World Is You — Lou Piensa (Québec)"},
+ {type:'video',region:"Québec",id:"QKv6M1A5XCg",title:"Distance — Shawn Jobin (Québec)"},
+ {type:'video',region:"Québec",id:"1X78hrZ5Duk",title:"Conscious Rapper — Raccoon (Québec)"},
+ {type:'video',region:"Québec",id:"ed6NudUpKkM",title:"Monde de fou — T-Mo (Québec)"},
+ {type:'video',region:"Québec",id:"19Pn3gjCvEw",title:"Les Voisins Capotent — L'Gros (Québec)"},
+ {type:'video',region:"Québec",id:"8bXO3zHNwOI",title:"Love & Hate — La Carabine (Québec)"},
+ {type:'video',region:"Québec",id:"0wJxiYMU76k",title:"J'pas une star 4 — Le Ice (Québec)"},
+ {type:'video',region:"Québec",id:"Pk6tbhDTDT4",title:"Expos Fitted — Magnum 357 (Québec)"},
+ {type:'video',region:"Québec",id:"Qd2LW7zYyPY",title:"Nights Like This — Planet Giza (Québec)"},
+ {type:'video',region:"Québec",id:"nynPo2HWFJ0",title:"Clip avec Baz — Rednext Level (Québec)"},
+ {type:'video',region:"Québec",id:"VFQlj0W4Leg",title:"Vintage à l'os — Seba et Horg (Québec)"},
+ {type:'video',region:"Québec",id:"DFlceU0NYn4",title:"Vider le klip — VT (Québec)"},
+ {type:'video',region:"Québec",id:"djHEjK2AVmA",title:"La Purge — Zinera (Québec)"},
+ {type:'video',region:"Québec",id:"qOpMxkLWti8",title:"Slice The Pie — Vincent Pryce (Québec)"},
+ {type:'video',region:"Québec",id:"BgSMQdO08_k",title:"Twilight Love — Cadiem (Québec)"},
+ {type:'video',region:"Québec",id:"Ljvu-7daxP8",title:"Boy's Krazy — Kris the $pirit (Québec)"},
+ {type:'video',region:"Québec",id:"qosgdyoSoaU",title:"On en profite — Gasper Rec (Québec)"},
+ {type:'video',region:"Québec",id:"JVyZuMU5NhE",title:"C'est notre style — Larock L'Instigatt (Québec)"},
+ {type:'video',region:"Québec",id:"cfkq7wC6oM0",title:"#PasMortEncore — Die-On (Québec)"},
+ {type:'video',region:"USA",id:"dogqDbcbVo0",title:"Halftime — Nas (USA)"},
+ {type:'video',region:"USA",id:"2IH8tNQAzSs",title:"Lollipop — Lil Wayne (USA)"},
+ {type:'video',region:"USA",id:"vUTI4bPdlgE",title:"ATM — J. Cole (USA)"},
+ {type:'video',region:"USA",id:"6ONRf7h3Mdk",title:"SICKO MODE — Travis Scott (USA)"},
+ {type:'video',region:"USA",id:"PEGccV-NOm8",title:"Bodak Yellow — Cardi B (USA)"},
+ {type:'video',region:"USA",id:"leJNDpm_G10",title:"Hot — Young Thug (USA)"},
+ {type:'video',region:"USA",id:"9mLIVaHp4A4",title:"Neighbor — Juicy J (USA)"},
+ {type:'video',region:"USA",id:"RgKAFK5djSk",title:"See You Again — Wiz Khalifa (USA)"},
+ {type:'video',region:"USA",id:"ApXoWvfEYVU",title:"Sunflower — Post Malone (USA)"},
+ {type:'video',region:"USA",id:"LjxulQ1bEWg",title:"Taste — Tyga (USA)"},
+ {type:'video',region:"USA",id:"4LfJnj66HVQ",title:"Gucci Gang — Lil Pump (USA)"},
+ {type:'video',region:"USA",id:"S-sJp1FfG7Q",title:"Bad and Boujee — Migos (USA)"},
+ {type:'video',region:"USA",id:"BF8TE5qsOCs",title:"B.I.T.C.H. — Megan Thee Stallion (USA)"},
+ {type:'video',region:"USA",id:"8WYHDfJDPDc",title:"Dilemma — Nelly (USA)"},
+ {type:'video',region:"USA",id:"PWgvGjAhvIw",title:"Hey Ya! — OutKast (USA)"},
+ {type:'video',region:"USA",id:"l0U7SxXHkPY",title:"Life Is Good — Future (USA)"},
+ {type:'video',region:"USA",id:"1plPyJdXKIY",title:"Regulate — Warren G (USA)"},
+ {type:'video',region:"USA",id:"_VDGysJGNoI",title:"The Bigger Picture — Lil Baby (USA)"},
+ {type:'video',region:"USA",id:"oKOtzIo-uYw",title:"Killing Me Softly — Fugees (USA)"},
+ {type:'video',region:"USA",id:"8UFIYGkROII",title:"Crank That — Soulja Boy (USA)"},
+ {type:'video',region:"USA",id:"T6QKqFPRZSA",title:"Doo Wop (That Thing) — Lauryn Hill (USA)"},
+ {type:'video',region:"USA",id:"WrsFXgQk5UI",title:"XO Tour Llif3 — Lil Uzi Vert (USA)"},
+ {type:'video',region:"USA",id:"cjIvu7e6Wq8",title:"Work It — Missy Elliott (USA)"},
+ {type:'video',region:"USA",id:"h4UqMyldS7Q",title:"It Was A Good Day — Ice Cube (USA)"},
+ {type:'video',region:"USA",id:"ob3ktDxAjWI",title:"Peso — A$AP Rocky (USA)"},
+ {type:'video',region:"USA",id:"pZG7IK99OvI",title:"Stand Up — Ludacris (USA)"},
+ {type:'video',region:"USA",id:"W7FfCJb8JZQ",title:"Break Ya Neck — Busta Rhymes (USA)"},
+ {type:'video',region:"USA",id:"Kgdr2uytpDI",title:"Whatever You Like — T.I. (USA)"},
+ {type:'video',region:"USA",id:"JU9TouRnO84",title:"Hustlin' — Rick Ross (USA)"},
+ {type:'video',region:"USA",id:"phr1pOFK1V8",title:"Bounce Back — Big Sean (USA)"},
+ {type:'video',region:"USA",id:"_JZom_gVfuw",title:"Juicy — The Notorious B.I.G. (USA)"},
+ {type:'video',region:"USA",id:"vimZj8HW0Kg",title:"Mama Said Knock You Out — LL Cool J (USA)"},
+ {type:'video',region:"USA",id:"l-O5IHVhWj0",title:"It's Tricky — Run-DMC (USA)"},
+ {type:'video',region:"USA",id:"mmo3HFa2vjg",title:"Fight The Power — Public Enemy (USA)"},
+ {type:'video',region:"USA",id:"z5rRZdiu1UE",title:"Sabotage — Beastie Boys (USA)"},
+ {type:'video',region:"USA",id:"thIVtEOtlWM",title:"Party Up (Up In Here) — DMX (USA)"},
+ {type:'video',region:"USA",id:"ajmI1P3r1w4",title:"Lean Back — Terror Squad (USA)"},
+ {type:'video',region:"USA",id:"S46cLQKgtPE",title:"Why — Jadakiss (USA)"},
+ {type:'video',region:"USA",id:"t6q9Vc1ZtQI",title:"Breathe — Fabolous (USA)"},
+ {type:'video',region:"USA",id:"0tcDXJfAFVw",title:"Always On Time — Ja Rule (USA)"},
+ {type:'video',region:"USA",id:"Wt88GMJmVk0",title:"Let Me Blow Ya Mind — Eve (USA)"},
+ {type:'video',region:"USA",id:"m4_9TFeMfJE",title:"Paint The Town Red — Doja Cat (USA)"},
+ {type:'video',region:"USA",id:"yF-NC3eRsqc",title:"Munch (Feelin' U) — Ice Spice (USA)"},
+ {type:'video',region:"USA",id:"zP6eqCOM7tk",title:"TGIF — GloRilla (USA)"},
+ {type:'video',region:"USA",id:"gczBgNB-p1w",title:"Soul Survivor — Jeezy (USA)"},
+ {type:'video',region:"USA",id:"H6Q4s_ZdvAQ",title:"Lemonade — Gucci Mane (USA)"},
+ {type:'video',region:"USA",id:"e2QKlmMT8II",title:"I'm Different — 2 Chainz (USA)"},
+ {type:'video',region:"USA",id:"DawrlSwHUiM",title:"Numbers On The Boards — Pusha T (USA)"},
+ {type:'video',region:"USA",id:"OjHX7jf-znA",title:"The Light — Common (USA)"},
+ {type:'video',region:"USA",id:"VYOjWnS4cMY",title:"This Is America — Childish Gambino (USA)"},
+ {type:'video',region:"USA",id:"r7qovpFAGrQ",title:"Old Town Road — Lil Nas X (USA)"},
+ {type:'video',region:"USA",id:"fPO76Jlnz6c",title:"Gangsta's Paradise — Coolio (USA)"},
+ {type:'video',region:"USA",id:"i_kF4zLNKio",title:"Trap Queen — Fetty Wap (USA)"},
+ {type:'video',region:"USA",id:"b8m9zhNAgKs",title:"Black Beatles — Rae Sremmurd (USA)"},
+ {type:'video',region:"USA",id:"UNZqm3dxd2w",title:"The Box — Roddy Ricch (USA)"},
+ {type:'video',region:"USA",id:"mzB1VGEGcSU",title:"Lucid Dreams — Juice WRLD (USA)"},
+ {type:'video',region:"USA",id:"oorVWW9ywG0",title:"Dior — Pop Smoke (USA)"},
+ {type:'video',region:"USA",id:"HmAsUQEFYGI",title:"EARFQUAKE — Tyler, The Creator (USA)"},
+ {type:'video',region:"USA",id:"JzSUgOmP66Q",title:"Tunnel Vision — Kodak Black (USA)"},
+ {type:'video',region:"USA",id:"KvuQNNVrbtM",title:"Suge — DaBaby (USA)"},
+ {type:'video',region:"USA",id:"V6ZsXKE8QmQ",title:"fukumean — Gunna (USA)"},
+ {type:'video',region:"USA",id:"oCveByMXd_0",title:"Magnolia — Playboi Carti (USA)"},
+ {type:'video',region:"USA",id:"74hZN9i2eEA",title:"Outside Today — YoungBoy Never Broke Again (USA)"},
+ {type:'video',region:"USA",id:"w2IhccXakkE",title:"RAPSTAR — Polo G (USA)"},
+ {type:'video',region:"USA",id:"GKFzPv9vnB8",title:"House Party — Meek Mill (USA)"},
+ {type:'video',region:"USA",id:"GX8Hg6kWQYI",title:"Moonlight — XXXTENTACION (USA)"},
+ {type:'video',region:"USA",id:"f8cHxydDb7o",title:"U.N.I.T.Y. — Queen Latifah (USA)"},
+ {type:'video',region:"USA",id:"vCadcBR95oU",title:"Push It — Salt-N-Pepa (USA)"},
+ {type:'video',region:"France",id:"NaQz6Mzk-vE",title:"Romanée-Conti — SCH (France)"},
+ {type:'video',region:"France",id:"YltjliK0ZeA",title:"On Verra — Nekfeu (France)"},
+ {type:'video',region:"France",id:"2bjk26RwjyU",title:"Basique — OrelSan (France)"},
+ {type:'video',region:"France",id:"VsGkZEC2cVs",title:"À qui la faute? — Kery James (France)"},
+ {type:'video',region:"France",id:"f5j3r7DYdSw",title:"Problèmes — PLK (France)"},
+ {type:'video',region:"France",id:"kutk2XHEZNU",title:"Désaccordé — Vald (France)"},
+ {type:'video',region:"France",id:"Qq7Q6CLCfvs",title:"Meuda — Tiakola (France)"},
+ {type:'video',region:"France",id:"qyXDYhM5aDw",title:"Gustavo Gaviria — Lacrim (France)"},
+ {type:'video',region:"France",id:"mh2H9Pa3ero",title:"Rosa — Gradur (France)"},
+ {type:'video',region:"France",id:"IBi7YK2KtOk",title:"Loyauté — Rohff (France)"},
+ {type:'video',region:"France",id:"k1niwMJLFP4",title:"Clown — Soprano (France)"},
+ {type:'video',region:"France",id:"rMltoD1jCGI",title:"Bella — Gims (France)"},
+ {type:'video',region:"France",id:"INuD2D7R8bk",title:"Petit frère — IAM (France)"},
+ {type:'video',region:"France",id:"Y4uOM7s38XA",title:"Ma Benz — Suprême NTM (France)"},
+ {type:'video',region:"France",id:"oJ5PfRQB93o",title:"Freeze Raël — Freeze Corleone (France)"},
+ {type:'video',region:"France",id:"G8hhrv7L-7w",title:"Billets verts — Maes (France)"},
+ {type:'video',region:"France",id:"3r9vJI5OiV8",title:"La kiffance — Naps (France)"},
+ {type:'video',region:"France",id:"tul6zYBp9tA",title:"Réseaux — Niska (France)"},
+ {type:'video',region:"France",id:"pEBFJI-g9AA",title:"RAPPEL — Gazo (France)"},
+ {type:'video',region:"France",id:"vFuMyLxKjm0",title:"63 — Kaaris (France)"},
+ {type:'video',region:"France",id:"u02dukVZtaU",title:"Binta — Alonzo (France)"},
+ {type:'video',region:"France",id:"W-gmIG41dGA",title:"Khapta — Heuss l'Enfoiré (France)"},
+ {type:'video',region:"France",id:"RHb5LKnnxLg",title:"Ramenez la coupe à la maison — Vegedream (France)"},
+ {type:'video',region:"France",id:"8AF-Sm8d8yk",title:"Dommage — Bigflo & Oli (France)"},
+ {type:'video',region:"France",id:"WcX37NouKxw",title:"Bolide allemand — SDM (France)"},
+ {type:'video',region:"Canada",id:"D9Q3ojqDsRg",title:"Jerry Sprunger — Tory Lanez (Canada)"},
+ {type:'video',region:"Canada",id:"gItvP-KzD8o",title:"Re-Up — Belly (Canada)"},
+ {type:'video',region:"Canada",id:"iTno21crSsY",title:"Not Nice — PARTYNEXTDOOR (Canada)"},
+ {type:'video',region:"Canada",id:"f9gfqGoPGaU",title:"Myself — NAV (Canada)"},
+ {type:'video',region:"Canada",id:"bzefB3CtjnI",title:"Get You Good — Roy Woods (Canada)"},
+ {type:'video',region:"Canada",id:"i8xcbeX-URw",title:"Canada Goose — Pressa (Canada)"},
+ {type:'video',region:"Canada",id:"kGScxakv49Q",title:"Killamonjaro — KILLY (Canada)"},
+ {type:'video',region:"Canada",id:"MV7n6CyJqaA",title:"Thirteen — Haviah Mighty (Canada)"},
+ {type:'video',region:"Canada",id:"FUrQuB2oUa4",title:"Stylin — Shad (Canada)"},
+ {type:'video',region:"Canada",id:"NGhyL8zg3_I",title:"Inner Ninja — Classified (Canada)"},
+ {type:'video',region:"Canada",id:"Ro7yHf_pU14",title:"Dangerous — Kardinal Offishall (Canada)"},
+ {type:'video',region:"Canada",id:"WTJSt4wP2ME",title:"Wavin' Flag (Coca-Cola Celebration Mix) — K'naan (Canada)"},
+ {type:'video',region:"Canada",id:"N2Y2vQ-1m7M",title:"Lalala — bbno$ (Canada)"},
+ {type:'video',region:"Canada",id:"UNVtM9P-yLM",title:"Everywhere We Go — SonReal (Canada)"},
+ {type:'video',region:"Canada",id:"CsPS0lN-ulY",title:"Let Your Backbone Slide — Maestro Fresh Wes (Canada)"},
+ {type:'video',region:"World",id:"iVWsP3IadBk",title:"Starlight — Dave (World)"},
+ {type:'video',region:"World",id:"MQOG5BkY2Bc",title:"Shutdown — Skepta (World)"},
+ {type:'video',region:"World",id:"3rk6_Ax0mQo",title:"Did You See — J Hus (World)"},
+ {type:'video',region:"World",id:"r_Q40kOt9X0",title:"Ladbroke Grove — AJ Tracey (World)"},
+ {type:'video',region:"World",id:"K7xzmkpwNoA",title:"Gorilla — Little Simz (World)"},
+ {type:'video',region:"World",id:"GGhKPm18E48",title:"Macarena — Damso (World)"},
+ {type:'video',region:"World",id:"526x6M5LfQM",title:"Codéine 19 — Hamza (World)"},
+ {type:'video',region:"World",id:"0-zeLnvZ8cY",title:"Pablo — Sfera Ebbasta (World)"},
+ {type:'video',region:"World",id:"z3UCQj8EFGk",title:"Cara Italia — Ghali (World)"},
+ {type:'video',region:"World",id:"Fo3DAhiNKQo",title:"Roller — Apache 207 (World)"},
+ {type:'video',region:"World",id:"SuONgUZLUoY",title:"Berlin lebt immer noch — Capital Bra (World)"},
+ {type:'video',region:"World",id:"sdJT4nc6Qcs",title:"Energie — Ronnie Flex (World)"},
+ {type:'video',region:"World",id:"pKx9-9pDQDw",title:"Pelele — Morad (World)"},
+ {type:'video',region:"World",id:"4uu46tZw7X4",title:"Juice Back Remix — Nasty C (World)"},
+ {type:'video',region:"World",id:"eB7Ayp1kOc8",title:"Declan Rice — Odumodublvck (World)"},
+ {type:'video',region:"World",id:"ZPcG9PCfagM",title:"Máquina do Tempo — Matuê (World)"},
+ {type:'video',region:"World",id:"UuV2BmJ1p_I",title:"Any Song — Zico (World)"},
+ {type:'video',region:"World",id:"1zUq_5ia1sI",title:"Queendom — Awich (World)"},
+ {type:'video',region:"World",id:"aB16fJpoj-I",title:"Cosby Sweater — Hilltop Hoods (World)"},
+ {type:'video',region:"World",id:"cIc1ReYSK2A",title:"Quartier — Didi B (World)"}
 ];
-// Radio synchronisée : horaire déterministe partagé, même chanson pour tous, aucun skip.
+// Radio synchronisée 24 h sans répétition : 248 entrées, cases de 5 min (blocs playlist 30 min), cycle exact 86 400 s.
+// Ordre mélangé fixe identique chaque jour : chaque entrée repasse exactement 24 h plus tard, jamais deux fois dans le même 24 heures.
 const SLOT=ROTATION.map(t=>t.type==='playlist'?1800:300); // secondes par case horaire
-const CYCLE=SLOT.reduce((a,b)=>a+b,0);
+const CYCLE=SLOT.reduce((a,b)=>a+b,0); // 86400 = 24 h exactes
 function seededOrder(seed){const a=ROTATION.map((_,i)=>i);let x=seed||1;
  const rnd=()=>{x=(x*1103515245+12345)%2147483648;return x/2147483648;};
  for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function schedule(){
  const now=Math.floor(Date.now()/1000);
  const cycleStart=Math.floor(now/CYCLE)*CYCLE;
- const order=seededOrder(cycleStart);
+ const order=ORDER;
  let t=now-cycleStart;
  for(let k=0;k<order.length;k++){const d=SLOT[order[k]];
   if(t<d)return{idx:order[k],offset:t,remaining:d-t};
   t-=d;}
- return{idx:order[0],offset:0,remaining:SLOT[order[0]]};}
+ return{idx:order[0],offset:0,remaining:SLOT[order[0]],pos:0};}
+const ORDER=seededOrder(20261219);
 let player=null,ready=false,currentIdx=-1;
 const list=document.getElementById('list');
-ROTATION.forEach((t,i)=>{const li=document.createElement('li');li.textContent=t.title;li.id='li'+i;list.appendChild(li);});
+// Affichage : seulement les 25 prochaines chansons à partir de celle en cours.
+function renderList(pos){list.innerHTML='';for(let n=0;n<25;n++){const idx=ORDER[(pos+n)%ORDER.length];const li=document.createElement('li');li.textContent=ROTATION[idx].title;li.id='li'+n;if(n===0)li.classList.add('active');list.appendChild(li);}anchorBackground();}
+renderList(schedule().pos);
 // Colle le haut du background entre les entrées 22 et 23 de la playlist.
 function anchorBackground(){const li=document.getElementById('li21');if(!li)return;const y=li.getBoundingClientRect().bottom+window.scrollY;document.documentElement.style.setProperty('--bg-top',Math.round(y)+'px');}
 anchorBackground();window.addEventListener('resize',anchorBackground);window.addEventListener('load',anchorBackground);
@@ -237,7 +439,7 @@ anchorBackground();window.addEventListener('resize',anchorBackground);window.add
 function syncLoad(){
  if(!ready)return;
  const sc=schedule();currentIdx=sc.idx;
- ROTATION.forEach((_,i)=>document.getElementById('li'+i).classList.toggle('active',i===sc.idx));
+ renderList(sc.pos);
  document.getElementById('now').textContent='📻 En direct, même chanson pour tous : '+ROTATION[sc.idx].title;
  const t=ROTATION[sc.idx];
  if(t.type==='playlist'){player.loadPlaylist({list:t.id,listType:'playlist',index:0,startSeconds:sc.offset});}
@@ -248,11 +450,11 @@ function onYouTubeIframeAPIReady(){
  player=new YT.Player('player',{width:'100%',height:'100%',
   playerVars:{autoplay:1,mute:1,playsinline:1,rel:0,controls:0,disablekb:1,fs:0},
   events:{onReady:e=>{ready=true;e.target.mute();syncLoad();e.target.playVideo();},
-   onStateChange:e=>{if(e.data===YT.PlayerState.ENDED)setTimeout(syncLoad,1000);if(e.data===YT.PlayerState.PAUSED||e.data===YT.PlayerState.CUED)setTimeout(()=>{try{player.playVideo();}catch(err){}},1000);},
+   onStateChange:e=>{if(e.data===YT.PlayerState.ENDED){/* fin de chanson : on attend la prochaine case, aucune répétition */}if(e.data===YT.PlayerState.PAUSED||e.data===YT.PlayerState.CUED)setTimeout(()=>{try{player.playVideo();}catch(err){}},1000);},
    onError:()=>setTimeout(syncLoad,3000)}});
 }
 // Resynchronisation : quand la case horaire change, tout le monde bascule ensemble. Aucun skip possible.
-setInterval(()=>{if(!ready)return;if(schedule().idx!==currentIdx){syncLoad();return;}try{const st=player.getPlayerState();if(st!==YT.PlayerState.PLAYING&&st!==YT.PlayerState.BUFFERING)player.playVideo();}catch(e){}},5000);
+setInterval(()=>{if(!ready)return;if(schedule().idx!==currentIdx){syncLoad();return;}try{const st=player.getPlayerState();if(st!==YT.PlayerState.PLAYING&&st!==YT.PlayerState.BUFFERING&&st!==YT.PlayerState.ENDED)player.playVideo();}catch(e){}},5000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ready){try{player.playVideo();}catch(e){}}});
 document.getElementById('sound').onclick=e=>{if(player){player.unMute();player.setVolume(100);player.playVideo();e.target.textContent='🔊 Son activé';}};
 </script>
