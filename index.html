@@ -79,6 +79,14 @@ body::before{position:absolute;inset:auto;left:0;right:0;top:var(--bg-top,1380px
  body{background-position:center var(--bg-top,1380px)}
  body::before{height:min(66vw,380px);background-position:center top}
 }
+
+/* Background collé tout en bas de la page, centrée, même taille, aucun espace noir dessous */
+body{background-attachment:scroll!important;background-position:center bottom!important;background-repeat:no-repeat!important}
+body::before{display:none!important}
+@media(max-width:900px){body{background-size:min(66vw,380px) auto!important;background-position:center bottom!important}}
+.bunker-bottom{text-align:center;padding:14px 16px 10px;background:rgba(0,0,0,.82);color:#d4af37;font-weight:700}
+.bg-bottom-space{height:min(50vmin,480px)}
+@media(max-width:900px){.bg-bottom-space{height:min(66vw,380px)}}
 </style>
 </head>
 <body>
@@ -159,7 +167,7 @@ function showSection(id){document.querySelectorAll('.region').forEach(e=>e.hidde
 </script>
 </main>
 <footer>Lecture via les intégrations officielles YouTube seulement. Aucun téléchargement, aucun réhébergement. © The Fame Corporation / R3R Production · <a href="https://omegaai-fame.com/">OMEGA AI</a> · <a href="https://stevefame.omegaai-fame.com/">Steve Fame</a></footer>
-<div style="text-align:center;padding:14px 16px 22px;background:rgba(0,0,0,.82);color:#d4af37;font-weight:700">Protocol Bunker v4</div>
+<div class="bunker-bottom">Protocol Bunker v4</div><div class="bg-bottom-space" aria-hidden="true"></div>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
 // Rotation OMEGA AI : Top 100 par région, artistes documentés vérifiés, pas seulement Steve Fame. Québec 19 autres + Steve Fame/R3R, USA 7, Canada 1, France 4, World 2.
