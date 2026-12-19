@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omega Radio — OMEGA AI Rap Channel 24/24</title>
+<meta name="description" content="Omega Radio : OMEGA AI mixe les meilleures chansons rap en continu, 24/24, 365/365, via YouTube. Steve Fame / R3R Production, Québec.">
+<link rel="icon" type="image/png" href="https://omegaai-fame.com/assets/icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#05070d;color:#eef2ff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{display:flex;align-items:center;gap:14px;padding:14px 18px;background:linear-gradient(90deg,#0b1020,#141b33);border-bottom:2px solid #e11d2e}
+header img{width:56px;height:56px;object-fit:contain}
+h1{margin:0;font-size:clamp(1.4rem,4vw,2.4rem);letter-spacing:.04em}
+h1 .live{color:#ff2e3e} .sub{color:#aeb9d9;font-size:.95rem}
+main{display:grid;grid-template-columns:1fr 340px;gap:16px;padding:16px;max-width:1600px;margin:auto}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.playerwrap{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;border:1px solid #2a355c}
+#player{position:absolute;inset:0;width:100%;height:100%}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+button{background:#e11d2e;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-size:1rem;font-weight:700;cursor:pointer}
+button.alt{background:#1c2747;color:#eef2ff;border:1px solid #3a4a7d}
+.now{margin-top:12px;font-size:1.05rem;color:#ffd166;min-height:1.4em}
+aside{background:#0b1020;border:1px solid #2a355c;border-radius:14px;padding:14px}
+aside h2{margin:0 0 10px;font-size:1.1rem}
+ol{margin:0;padding-left:22px;line-height:1.55;color:#cdd7f5}
+li.active{color:#ffd166;font-weight:700}
+footer{padding:16px 18px;color:#8fa0c9;font-size:.9rem;text-align:center}
+a{color:#7dd3fc}
+.cards{max-width:1600px;margin:auto;padding:0 16px 20px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}.card{background:#0b1020;border:1px solid #e11d2e;border-radius:14px;padding:18px}.card h3{margin:0 0 8px}.score{font-size:2.6rem;font-weight:800;color:#ffd166}.score span{font-size:1rem;color:#aeb9d9}.card p{color:#7dd3fc}</style>
+</head>
+<body>
+<header>
+<img src="https://omegaai-fame.com/assets/icon-192.png" alt="OMEGA AI">
+<div><h1>OMEGA RADIO <span class="live">● 24/24</span></h1>
+<div class="sub">OMEGA AI Rap Channel — les meilleures chansons rap en continu, 365/365, via YouTube · Steve Fame / R3R Production · Québec</div></div>
+</header>
+<main>
+<section>
+<div class="playerwrap"><div id="player"></div></div>
+<div class="now" id="now">Chargement de la radio…</div>
+<div class="controls">
+<button id="sound">▶ Activer le son</button>
+<button class="alt" id="next">⏭ Suivant</button>
+<button class="alt" id="shuffle">🔀 Mélanger</button>
+</div>
+</section>
+<aside>
+<h2>En rotation — mix OMEGA AI</h2>
+<ol id="list"></ol>
+</aside>
+
+<section class="cards" id="cartes">
+<h2 class="fr">Cartes complètes des rappeurs — OMEGA AI</h2>
+<h2 class="en" hidden>Complete rapper cards — OMEGA AI</h2>
+<div class="controls"><button class="alt" onclick="setLang('fr')">Français</button><button class="alt" onclick="setLang('en')">English</button></div>
+<p class="fr">Notes subjectives OMEGA AI, faits documentés seulement. Mêmes notes en français et en anglais.</p>
+<p class="en" hidden>Subjective OMEGA AI ratings, documented facts only. Same ratings in French and English.</p>
+<div class="grid"><article class="card"><h3>Eminem</h3><div class="score">960<span>/1000</span></div><p class="fr">12 albums studio · tête 920</p><p class="en" hidden>12 studio albums · top 920</p></article>
+<article class="card"><h3>Wu-Tang Clan</h3><div class="score">960<span>/1000</span></div><p class="fr"></p><p class="en" hidden></p></article>
+<article class="card"><h3>Snoop Dogg</h3><div class="score">942<span>/1000</span></div><p class="fr">22 albums studio · Doggystyle 942</p><p class="en" hidden>22 studio albums · Doggystyle 942</p></article>
+<article class="card"><h3>Souldia</h3><div class="score">928<span>/1000</span></div><p class="fr">Registre rappeurs Québec</p><p class="en" hidden>Quebec rappers registry</p></article>
+<article class="card"><h3>S.P. Sans Pression</h3><div class="score">842<span>/1000</span></div><p class="fr">Registre rappeurs Québec</p><p class="en" hidden>Quebec rappers registry</p></article>
+<article class="card"><h3>Steve Fame</h3><div class="score">828<span>/1000</span></div><p class="fr">44 albums + 45e producteur · Québec</p><p class="en" hidden>44 albums + 45th producer album · Quebec</p></article>
+<article class="card"><h3>50 Cent</h3><div class="score">758.6<span>/1000</span></div><p class="fr">5 albums studio · Get Rich or Die Tryin' 942</p><p class="en" hidden>5 studio albums · Get Rich or Die Tryin' 942</p></article>
+<article class="card"><h3>Shoddy</h3><div class="score">734<span>/1000</span></div><p class="fr">Registre rappeurs Québec</p><p class="en" hidden>Quebec rappers registry</p></article>
+<article class="card"><h3>L'Gros</h3><div class="score">638<span>/1000</span></div><p class="fr">Registre rappeurs Québec</p><p class="en" hidden>Quebec rappers registry</p></article>
+<article class="card"><h3>Fortiz B</h3><div class="score">620<span>/1000</span></div><p class="fr">Registre rappeurs Québec · 502e</p><p class="en" hidden>Quebec rappers registry · #502</p></article>
+<article class="card"><h3>Qdee</h3><div class="score">580<span>/1000</span></div><p class="fr">Registre rappeurs Québec · 501e</p><p class="en" hidden>Quebec rappers registry · #501</p></article>
+<article class="card"><h3>Chucky 450</h3><div class="score">560<span>/1000</span></div><p class="fr">Registre rappeurs Québec</p><p class="en" hidden>Quebec rappers registry</p></article>
+<article class="card"><h3>Pat K7</h3><div class="score">540<span>/1000</span></div><p class="fr">Registre rappeurs Québec</p><p class="en" hidden>Quebec rappers registry</p></article>
+<article class="card"><h3>Survivor</h3><div class="score">420<span>/1000</span></div><p class="fr">Registre rappeurs Québec</p><p class="en" hidden>Quebec rappers registry</p></article>
+<article class="card"><h3>Djkronik</h3><div class="score">420<span>/1000</span></div><p class="fr">Registre rappeurs Québec</p><p class="en" hidden>Quebec rappers registry</p></article>
+<article class="card"><h3>Number Juan</h3><div class="score">420<span>/1000</span></div><p class="fr">Registre rappeurs Québec</p><p class="en" hidden>Quebec rappers registry</p></article>
+<article class="card"><h3>Meunier</h3><div class="score">420<span>/1000</span></div><p class="fr">Registre rappeurs Québec</p><p class="en" hidden>Quebec rappers registry</p></article>
+<article class="card"><h3>Tony Sawyer</h3><div class="score">420<span>/1000</span></div><p class="fr">Registre rappeurs Québec</p><p class="en" hidden>Quebec rappers registry</p></article>
+<article class="card"><h3>Dj Storm</h3><div class="score">420<span>/1000</span></div><p class="fr">Registre rappeurs Québec</p><p class="en" hidden>Quebec rappers registry</p></article>
+<article class="card"><h3>DeeJay Lynx</h3><div class="score">420<span>/1000</span></div><p class="fr">Registre rappeurs Québec</p><p class="en" hidden>Quebec rappers registry</p></article>
+<article class="card"><h3>Jamal Jackson</h3><div class="score">410<span>/1000</span></div><p class="fr">Registre rappeurs Québec</p><p class="en" hidden>Quebec rappers registry</p></article>
+</div>
+</section>
+<script>function setLang(l){document.querySelectorAll('.fr').forEach(e=>e.hidden=l!=='fr');document.querySelectorAll('.en').forEach(e=>e.hidden=l!=='en');document.documentElement.lang=l;}</script>
+</main>
+<footer>Lecture via les intégrations officielles YouTube seulement. Aucun téléchargement, aucun réhébergement. © The Fame Corporation / R3R Production · <a href="https://omegaai-fame.com/">OMEGA AI</a> · <a href="https://stevefame.omegaai-fame.com/">Steve Fame</a></footer>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+// Rotation OMEGA AI : playlists et titres Steve Fame / R3R Production documentés.
+const ROTATION=[
+ {type:'playlist',id:'PL47W_bazhP_ZQWbqgSyJoGTjoQlNpjMG1',title:'“Military Bullets” Tha Mixtape 2025 — Steve Fame'},
+ {type:'playlist',id:'PL47W_bazhP_ZVH1Zj1uYqsG9L5sYtoJBM',title:'Fire Mixtape — Steve Fame'},
+ {type:'playlist',id:'PL47W_bazhP_bIBvE7TPiYrnMNlMjlxIvI',title:'Eminem & Fame Mixtape — Steve Fame'},
+ {type:'playlist',id:'PL47W_bazhP_YZ5a9NagIW8dATFf5Djsez',title:'Black Album — Steve Fame'},
+ {type:'playlist',id:'PLCQgjyyMN-xI',title:'La Wu Latina Pt.2 — Steve Fame'},
+ {type:'playlist',id:'PL47W_bazhP_YEMjImJ0LXFvsxiNsKYDr4',title:'La Wu Latina 4 — Steve Fame'},
+ {type:'playlist',id:'PLEo1OYfhvKiU',title:'La Wu Latina EP 2020 — Steve Fame'},
+ {type:'playlist',id:'PLaU6D5wcBM-fyXMctAvGTUS1tmQ2Huod7',title:'Chicka Ep 2020 — Steve Fame'},
+ {type:'video',id:'Lvii80aFKlU',title:'Special Album Classic — Steve Fame'},
+ {type:'video',id:'CAyZCcKMM1s',title:'Tupac Shakur & Steve Fame (Best of Full Album)'},
+ {type:'video',id:'W-JiskP9un0',title:'Nuovo Giorno (Full Album) — Steve Fame'},
+ {type:'video',id:'DEWfNoWwLm8',title:'Remix of Stronger Kanye West by R3R Production 2024'},
+ {type:'video',id:'u-VaASXxTEQ',title:'Hard it iz — Steve Fame'},
+ {type:'video',id:'EUKdjoQon5E',title:'Come Thru Erick Sermon (Remix Whatz) — Steve Fame'},
+ {type:'video',id:'6hL6YSJIIdQ',title:'Nuthin’ But A “G” Thang (REMIX WHATZ) — Steve Fame'},
+ {type:'video',id:'sSYD5M53bXk',title:'Le Son (X version) — Steve Fame'},
+ {type:'video',id:'pAjuyXbGRGQ',title:'U Want it Darker (cover) — Steve Fame'}
+];
+let order=ROTATION.map((_,i)=>i), pos=0, player=null, ready=false;
+function shuffleOrder(){for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}pos=0;}
+shuffleOrder();
+const list=document.getElementById('list');
+ROTATION.forEach((t,i)=>{const li=document.createElement('li');li.textContent=t.title;li.id='li'+i;list.appendChild(li);});
+function mark(){ROTATION.forEach((_,i)=>document.getElementById('li'+i).classList.toggle('active',i===order[pos]));
+ document.getElementById('now').textContent='▶ En cours : '+ROTATION[order[pos]].title;}
+function loadCurrent(){if(!ready)return;const t=ROTATION[order[pos]];mark();
+ if(t.type==='playlist'){player.loadPlaylist({list:t.id,listType:'playlist',index:0});}
+ else{player.loadVideoById(t.id);}}
+function next(){pos=(pos+1)%order.length;loadCurrent();}
+function onYouTubeIframeAPIReady(){
+ player=new YT.Player('player',{width:'100%',height:'100%',
+  playerVars:{autoplay:1,mute:1,playsinline:1,rel:0},
+  events:{onReady:e=>{ready=true;e.target.mute();loadCurrent();},
+   onStateChange:e=>{if(e.data===YT.PlayerState.ENDED)next();},
+   onError:()=>setTimeout(next,1500)}});
+}
+document.getElementById('sound').onclick=e=>{if(player){player.unMute();player.setVolume(100);player.playVideo();e.target.textContent='🔊 Son activé';}};
+document.getElementById('next').onclick=next;
+document.getElementById('shuffle').onclick=()=>{shuffleOrder();loadCurrent();};
+mark();
+</script>
+</body>
+</html>
