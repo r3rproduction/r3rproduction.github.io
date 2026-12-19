@@ -40,17 +40,8 @@ a{color:#7dd3fc}
 <div class="now" id="now">Chargement de la radio…</div>
 <div class="controls">
 <button id="sound">▶ Activer le son</button>
-<button class="alt" id="next">⏭ Suivant</button>
-<button class="alt" id="shuffle">🔀 Mélanger</button>
 </div>
-<div class="controls" aria-label="Lecture Top 100 par région">
-<button class="alt" onclick="playRegion('quebec')">▶ Top 100 Québec</button>
-<button class="alt" onclick="playRegion('canada')">▶ Top 100 Canada</button>
-<button class="alt" onclick="playRegion('france')">▶ Top 100 France</button>
-<button class="alt" onclick="playRegion('usa')">▶ Top 100 USA</button>
-<button class="alt" onclick="playRegion('world')">▶ Top 100 World</button>
-</div>
-<p class="sub" id="regionstate">Lecture automatique aléatoire Top 100 par région : Québec en lecture (rotation documentée vérifiée, élargissement en cours vers les 100 artistes notés); Canada, France, USA et World : registres en construction, lecture Québec continue en attendant les titres vérifiés de chaque région. YouTube embed officiel seulement, aucun titre inventé.</p>
+<p class="sub" id="regionstate">📻 Radio synchronisée : tous les utilisateurs écoutent la même chanson au même moment, horaire partagé déterministe, impossible de skipper. Lecture automatique Top 100 par région en élargissement par lots : Québec en rotation documentée vérifiée; Canada, France, USA et World registres en construction. YouTube embed officiel seulement, aucun titre inventé.</p>
 </section>
 <aside>
 <h2>En rotation — mix OMEGA AI</h2>
@@ -135,34 +126,43 @@ const ROTATION=[
  {type:'video',id:'sSYD5M53bXk',title:'Le Son (X version) — Steve Fame'},
  {type:'video',id:'pAjuyXbGRGQ',title:'U Want it Darker (cover) — Steve Fame'}
 ];
-let order=ROTATION.map((_,i)=>i), pos=0, player=null, ready=false;
-function shuffleOrder(){for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}pos=0;}
-shuffleOrder();
+// Radio synchronisée : horaire déterministe partagé, même chanson pour tous, aucun skip.
+const SLOT=ROTATION.map(t=>t.type==='playlist'?1800:300); // secondes par case horaire
+const CYCLE=SLOT.reduce((a,b)=>a+b,0);
+function seededOrder(seed){const a=ROTATION.map((_,i)=>i);let x=seed||1;
+ const rnd=()=>{x=(x*1103515245+12345)%2147483648;return x/2147483648;};
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function schedule(){
+ const now=Math.floor(Date.now()/1000);
+ const cycleStart=Math.floor(now/CYCLE)*CYCLE;
+ const order=seededOrder(cycleStart);
+ let t=now-cycleStart;
+ for(let k=0;k<order.length;k++){const d=SLOT[order[k]];
+  if(t<d)return{idx:order[k],offset:t,remaining:d-t};}
+  t-=d;}
+ return{idx:order[0],offset:0,remaining:SLOT[order[0]]};}
+let player=null,ready=false,currentIdx=-1;
 const list=document.getElementById('list');
 ROTATION.forEach((t,i)=>{const li=document.createElement('li');li.textContent=t.title;li.id='li'+i;list.appendChild(li);});
-function mark(){ROTATION.forEach((_,i)=>document.getElementById('li'+i).classList.toggle('active',i===order[pos]));
- document.getElementById('now').textContent='▶ En cours : '+ROTATION[order[pos]].title;}
-function loadCurrent(){if(!ready)return;const t=ROTATION[order[pos]];mark();
- if(t.type==='playlist'){player.loadPlaylist({list:t.id,listType:'playlist',index:0});}
- else{player.loadVideoById(t.id);}}
-function next(){pos=(pos+1)%order.length;loadCurrent();}
+function syncLoad(){
+ if(!ready)return;
+ const sc=schedule();currentIdx=sc.idx;
+ ROTATION.forEach((_,i)=>document.getElementById('li'+i).classList.toggle('active',i===sc.idx));
+ document.getElementById('now').textContent='📻 En direct, même chanson pour tous : '+ROTATION[sc.idx].title;
+ const t=ROTATION[sc.idx];
+ if(t.type==='playlist'){player.loadPlaylist({list:t.id,listType:'playlist',index:0,startSeconds:sc.offset});}
+ else{player.loadVideoById({videoId:t.id,startSeconds:Math.min(sc.offset,240)});}
+}
 function onYouTubeIframeAPIReady(){
  player=new YT.Player('player',{width:'100%',height:'100%',
-  playerVars:{autoplay:1,mute:1,playsinline:1,rel:0},
-  events:{onReady:e=>{ready=true;e.target.mute();loadCurrent();},
-   onStateChange:e=>{if(e.data===YT.PlayerState.ENDED)next();},
-   onError:()=>setTimeout(next,1500)}});
+  playerVars:{autoplay:1,mute:1,playsinline:1,rel:0,controls:0,disablekb:1,fs:0},
+  events:{onReady:e=>{ready=true;e.target.mute();syncLoad();},
+   onStateChange:e=>{if(e.data===YT.PlayerState.ENDED)setTimeout(syncLoad,1000);},
+   onError:()=>setTimeout(syncLoad,3000)}});
 }
+// Resynchronisation : quand la case horaire change, tout le monde bascule ensemble. Aucun skip possible.
+setInterval(()=>{if(ready&&schedule().idx!==currentIdx)syncLoad();},5000);
 document.getElementById('sound').onclick=e=>{if(player){player.unMute();player.setVolume(100);player.playVideo();e.target.textContent='🔊 Son activé';}};
-document.getElementById('next').onclick=next;
-document.getElementById('shuffle').onclick=()=>{shuffleOrder();loadCurrent();};
-mark();
-function playRegion(r){
- const st=document.getElementById('regionstate');
- if(r==='quebec'){st.textContent='▶ Top 100 Québec : lecture automatique aléatoire en cours, rotation documentée vérifiée, élargissement en cours vers les 100 artistes notés.';shuffleOrder();loadCurrent();}
- else{const names={canada:'Canada',france:'France',usa:'USA',world:'World'};
-  st.textContent='Top 100 '+names[r]+' : registre en construction, aucun titre vérifié en rotation pour cette région pour l\'instant; lecture Québec continue. Élargissement par lots, aucun titre inventé.';shuffleOrder();loadCurrent();}
-}
 </script>
 </body>
 </html>
