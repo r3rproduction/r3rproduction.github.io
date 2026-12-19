@@ -62,6 +62,15 @@ a{color:#e6c65c}
  .card{overflow-wrap:break-word}
  .playerwrap{max-width:100%}
 }
+
+/* Background smaller: centered, black around, no crop */
+html{background:#000}
+body{background-color:#000;background-size:min(56vmin,540px) auto;background-position:center center;background-repeat:no-repeat;background-attachment:fixed;box-shadow:inset 0 0 0 100vmax rgba(0,0,0,.38)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background-color:#000;background-image:inherit;background-size:min(56vmin,540px) auto;background-position:center center;background-repeat:no-repeat}
+@media (max-width:900px){
+ body{background-size:min(72vw,420px) auto;background-position:center center;background-attachment:fixed}
+ body::before{background-size:min(72vw,420px) auto;background-position:center center}
+}
 </style>
 </head>
 <body>
