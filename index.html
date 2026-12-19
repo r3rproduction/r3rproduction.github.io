@@ -62,6 +62,15 @@ a{color:#e6c65c}
  .card{overflow-wrap:break-word}
  .playerwrap{max-width:100%}
 }
+
+/* Background stuck to bottom of page: smaller, horizontally centered, black background */
+html{background:#000}
+body{background-color:#000;background-size:min(64vmin,620px) auto;background-position:center bottom;background-repeat:no-repeat;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background-color:#000;background-image:inherit;background-size:min(64vmin,620px) auto;background-position:center bottom;background-repeat:no-repeat}
+@media (max-width:900px){
+ body{background-size:min(82vw,480px) auto;background-position:center bottom;background-attachment:fixed}
+ body::before{background-size:min(82vw,480px) auto;background-position:center bottom}
+}
 </style>
 </head>
 <body>
