@@ -47,6 +47,21 @@ a{color:#e6c65c}
 /* Home: cards hidden until menu section chosen */
 .cards .menu{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.94);padding:10px;border:1px solid #c9a227;border-radius:14px}
 @media (max-width:900px){.cards .menu{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.cards .menu button{flex:0 0 auto}}
+
+/* Mobile recenter: full background centered, panels inside screen */
+@media (max-width:900px){
+ html,body{overflow-x:hidden;max-width:100%}
+ body{background-size:contain;background-position:center center;background-attachment:fixed}
+ body::before{content:"";position:fixed;inset:0;z-index:-1;background-color:#000;background-image:inherit;background-size:contain;background-position:center center;background-repeat:no-repeat}
+ header{flex-wrap:wrap;padding:12px}
+ header img{width:44px;height:44px}
+ main{grid-template-columns:minmax(0,1fr);width:100%;max-width:100%}
+ main>*{min-width:0;max-width:100%}
+ .cards{width:100%;max-width:100%}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .card{overflow-wrap:break-word}
+ .playerwrap{max-width:100%}
+}
 </style>
 </head>
 <body>
@@ -159,7 +174,7 @@ function schedule(){
  const order=seededOrder(cycleStart);
  let t=now-cycleStart;
  for(let k=0;k<order.length;k++){const d=SLOT[order[k]];
-  if(t<d)return{idx:order[k],offset:t,remaining:d-t};}
+  if(t<d)return{idx:order[k],offset:t,remaining:d-t};
   t-=d;}
  return{idx:order[0],offset:0,remaining:SLOT[order[0]]};}
 let player=null,ready=false,currentIdx=-1;
