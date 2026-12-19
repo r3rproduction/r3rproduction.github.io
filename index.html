@@ -71,6 +71,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background-color:#000;
  body{background-size:min(66vw,380px) auto;background-position:center calc(100% - 56px);background-attachment:fixed}
  body::before{background-size:min(66vw,380px) auto;background-position:center calc(100% - 56px)}
 }
+
+/* Background top anchored between playlist entries 22 and 23, centered, size unchanged */
+body{background-attachment:scroll;background-position:center var(--bg-top,1380px)}
+body::before{position:absolute;inset:auto;left:0;right:0;top:var(--bg-top,1380px);height:min(50vmin,480px);background-position:center top}
+@media (max-width:900px){
+ body{background-position:center var(--bg-top,1380px)}
+ body::before{height:min(66vw,380px);background-position:center top}
+}
 </style>
 </head>
 <body>
@@ -222,6 +230,10 @@ function schedule(){
 let player=null,ready=false,currentIdx=-1;
 const list=document.getElementById('list');
 ROTATION.forEach((t,i)=>{const li=document.createElement('li');li.textContent=t.title;li.id='li'+i;list.appendChild(li);});
+// Colle le haut du background entre les entrées 22 et 23 de la playlist.
+function anchorBackground(){const li=document.getElementById('li21');if(!li)return;const y=li.getBoundingClientRect().bottom+window.scrollY;document.documentElement.style.setProperty('--bg-top',Math.round(y)+'px');}
+anchorBackground();window.addEventListener('resize',anchorBackground);window.addEventListener('load',anchorBackground);
+
 function syncLoad(){
  if(!ready)return;
  const sc=schedule();currentIdx=sc.idx;
