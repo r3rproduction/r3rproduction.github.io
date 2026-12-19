@@ -419,26 +419,29 @@ function seededOrder(seed){const a=ROTATION.map((_,i)=>i);let x=seed||1;
  const rnd=()=>{x=(x*1103515245+12345)%2147483648;return x/2147483648;};
  for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 const ORDER=seededOrder(20261219);
+// Démarrage du cycle : 18 h 00 pile America/Toronto, chaque jour. Lancement 2026-12-19 18:00 EST = 23:00 UTC.
+const LAUNCH=1797721200;
 function schedule(){
  const now=Math.floor(Date.now()/1000);
- const cycleStart=Math.floor(now/CYCLE)*CYCLE;
- const order=ORDER;
- let t=now-cycleStart;
- for(let k=0;k<order.length;k++){const d=SLOT[order[k]];
-  if(t<d)return{idx:order[k],offset:t,remaining:d-t,pos:k};
+ if(now<LAUNCH)return{idx:ORDER[0],offset:0,remaining:LAUNCH-now,pos:0,countdown:LAUNCH-now};
+ let t=(now-LAUNCH)%CYCLE;
+ for(let k=0;k<ORDER.length;k++){const d=SLOT[ORDER[k]];
+  if(t<d)return{idx:ORDER[k],offset:t,remaining:d-t,pos:k,countdown:0};
   t-=d;}
- return{idx:order[0],offset:0,remaining:SLOT[order[0]],pos:0};}
+ return{idx:ORDER[0],offset:0,remaining:SLOT[ORDER[0]],pos:0,countdown:0};}
 let player=null,ready=false,currentIdx=-1;
 const list=document.getElementById('list');
 // Affichage : seulement les 25 prochaines chansons à partir de celle en cours.
 function renderList(pos){list.innerHTML='';for(let n=0;n<25;n++){const idx=ORDER[(pos+n)%ORDER.length];const li=document.createElement('li');li.textContent=ROTATION[idx].title;li.id='li'+n;if(n===0)li.classList.add('active');list.appendChild(li);}anchorBackground();}
-renderList(schedule().pos);document.getElementById('now').textContent='📻 En direct, même chanson pour tous : '+ROTATION[schedule().idx].title;
+renderList(schedule().pos);
+function renderNow(){const sc=schedule();if(sc.countdown>0){const h=Math.floor(sc.countdown/3600),m=Math.floor(sc.countdown%3600/60),sec=sc.countdown%60;document.getElementById('now').textContent='📻 Démarrage à 18 h pile dans '+h+' h '+String(m).padStart(2,'0')+' min '+String(sec).padStart(2,'0')+' s — première chanson : '+ROTATION[sc.idx].title;}else{document.getElementById('now').textContent='📻 En direct, même chanson pour tous : '+ROTATION[sc.idx].title;}}
+renderNow();setInterval(()=>{const before=currentIdx;renderNow();const sc=schedule();if(sc.countdown===0&&ready&&sc.idx!==currentIdx)syncLoad();},1000);
 // Colle le haut du background entre les entrées 22 et 23 de la playlist.
 function anchorBackground(){const li=document.getElementById('li21');if(!li)return;const y=li.getBoundingClientRect().bottom+window.scrollY;document.documentElement.style.setProperty('--bg-top',Math.round(y)+'px');}
 anchorBackground();window.addEventListener('resize',anchorBackground);window.addEventListener('load',anchorBackground);
 
 function syncLoad(){
- if(!ready)return;
+ if(!ready||schedule().countdown>0)return;
  const sc=schedule();currentIdx=sc.idx;
  renderList(sc.pos);
  document.getElementById('now').textContent='📻 En direct, même chanson pour tous : '+ROTATION[sc.idx].title;
@@ -459,10 +462,10 @@ setInterval(()=>{if(!ready)return;if(schedule().idx!==currentIdx){syncLoad();ret
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ready){try{player.playVideo();}catch(e){}}});
 
 // Secours : si l'API YouTube tarde, embed direct muet de la chanson synchronisée.
-setTimeout(()=>{if(ready)return;const sc=schedule();const t=ROTATION[sc.idx];
+setTimeout(()=>{if(ready||schedule().countdown>0)return;const sc=schedule();const t=ROTATION[sc.idx];
  const src=t.type==='playlist'?('https://www.youtube.com/embed/videoseries?list='+t.id+'&autoplay=1&mute=1&playsinline=1&rel=0&controls=0')
  :('https://www.youtube.com/embed/'+t.id+'?autoplay=1&mute=1&playsinline=1&rel=0&controls=0&start='+Math.min(sc.offset,240));
- document.getElementById('player').innerHTML='<iframe width="100%" height="100%" src="'+src+'" title="Omega Radio" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';},6000);
+ document.getElementById('player').innerHTML='<iframe width="100%" height="100%" src="'+src+'" title="Omega Radio" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';},6000);setInterval(()=>{if(!ready&&schedule().countdown===0&&!document.querySelector('#player iframe')){const sc=schedule();const t=ROTATION[sc.idx];const src=t.type==='playlist'?('https://www.youtube.com/embed/videoseries?list='+t.id+'&autoplay=1&mute=1&playsinline=1&rel=0&controls=0'):('https://www.youtube.com/embed/'+t.id+'?autoplay=1&mute=1&playsinline=1&rel=0&controls=0&start='+Math.min(sc.offset,240));document.getElementById('player').innerHTML='<iframe width="100%" height="100%" src="'+src+'" title="Omega Radio" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';}},5000);
 document.getElementById('sound').onclick=e=>{if(player&&ready){player.unMute();player.setVolume(100);player.playVideo();e.target.textContent='🔊 Son activé';}else{const sc=schedule();const t=ROTATION[sc.idx];const src=t.type==='playlist'?('https://www.youtube.com/embed/videoseries?list='+t.id+'&autoplay=1&playsinline=1&rel=0&controls=0'):('https://www.youtube.com/embed/'+t.id+'?autoplay=1&playsinline=1&rel=0&controls=0&start='+Math.min(sc.offset,240));document.getElementById('player').innerHTML='<iframe width="100%" height="100%" src="'+src+'" title="Omega Radio" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';e.target.textContent='🔊 Son activé';}};
 </script>
 </body>
