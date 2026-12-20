@@ -100,7 +100,7 @@ body::before{display:none!important}
 <main>
 <section>
 <div class="playerwrap"><div id="player"></div></div>
-<div class="now" id="now">Chargement de la radio…</div>
+<div class="now" id="now">Chargement de la radio…</div><div class="sub" id="compteurs">Chansons jouées : … · Visiteurs : … · Visites : …</div>
 <div class="controls">
 <button id="sound">▶ Activer le son</button> <button id="install">⬇ Télécharger l'application</button><div class="sub" id="installhint" hidden>Chrome : menu ⋮ → Installer l'application. Lecture YouTube en ligne seulement.</div>
 </div>
@@ -633,6 +633,15 @@ document.getElementById('sound').onclick=e=>{if(player&&ready){player.unMute();p
 let deferredInstall=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;});
 document.getElementById('install').onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;}else{document.getElementById('installhint').hidden=false;}};
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+</script>
+<script>
+(function(){function uid(k,st){let v=st.getItem(k);if(!v){v=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random());st.setItem(k,v);}return v;}
+const sid=uid('omegaRadioSession',sessionStorage),vid=uid('omegaRadioVisitor',localStorage);
+function show(d){const el=document.getElementById('compteurs');const en=document.documentElement.lang==='en';
+el.textContent=en?('Songs played: '+d.chansons_total+' · Visitors: '+d.visiteurs_uniques+' · Visits: '+d.visites+' · since Dec 19, 2026 6:00 PM Toronto')
+:('Chansons jouées : '+d.chansons_total+' · Visiteurs : '+d.visiteurs_uniques+' · Visites : '+d.visites+' · depuis le 19 décembre 2026, 18 h Toronto');}
+fetch('https://radio.omegaai-fame.com/api/visite',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sid,visitor_id:vid})}).then(r=>r.json()).then(show).catch(()=>{});
+setInterval(()=>fetch('https://radio.omegaai-fame.com/api/compteurs').then(r=>r.json()).then(show).catch(()=>{}),30000);})();
 </script>
 </body>
 </html>
