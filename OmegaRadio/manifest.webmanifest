@@ -1,17 +1,1 @@
-{
-  "name": "Omega Radio",
-  "short_name": "Omega Radio",
-  "start_url": "/OmegaRadio/",
-  "scope": "/OmegaRadio/",
-  "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#000000",
-  "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
-  ]
-}
+{"background_color":"#000000","display":"standalone","icons":[{"purpose":"any","sizes":"192x192","src":"https://radio.omegaai-fame.com/icon-192.png","type":"image/png"},{"purpose":"any","sizes":"512x512","src":"https://radio.omegaai-fame.com/icon-512.png","type":"image/png"},{"purpose":"maskable","sizes":"512x512","src":"https://radio.omegaai-fame.com/icon-maskable-512.png","type":"image/png"}],"id":".","name":"Omega Radio","scope":".","short_name":"Omega Radio","start_url":".","theme_color":"#000000"}
