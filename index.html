@@ -1115,7 +1115,9 @@ function omegaScratch(vol){try{
  const ctx=omegaAudioCtx,t0=ctx.currentTime+0.02,peak=vol||0.5;
  const comp=ctx.createDynamicsCompressor();
  comp.threshold.value=-12;comp.ratio.value=12;comp.attack.value=0.002;comp.release.value=0.12;
- // Signature unique DJ Omega (decrite par OMEGA AI) : cuts alternes rapides,
+ // Signature unique DJ Omega (decrite par OMEGA AI), inspiree des grands DJ scratch
+ // (DJ Rectangle, DJ Premier, DJ Cut Killer) sans imiter ni copier leurs routines :
+ // cuts alternes rapides,
  // echo-flanger, reverberation profonde, scratches en arpeggio. Aucune imitation.
  const dry=ctx.createGain();dry.gain.value=0.85;comp.connect(dry);dry.connect(ctx.destination);
  const echo=ctx.createDelay(1);echo.delayTime.value=0.16;
