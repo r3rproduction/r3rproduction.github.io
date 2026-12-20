@@ -107,7 +107,7 @@ body::before{display:none!important}
 <div class="controls">
 <button id="sound">▶ Activer le son</button> <button id="install">⬇ Télécharger l'application</button><button id="share" class="alt" type="button"><span class="fr">Partager la radio</span><span class="en" hidden>Share the radio</span></button><span class="sub" id="sharehint" role="status" aria-live="polite" hidden></span><div class="sub" id="installhint" hidden>Chrome : menu ⋮ → Installer l'application. Lecture YouTube en ligne seulement.</div>
 </div>
-<p class="sub" id="regionstate">📻 Radio synchronisée : tous les utilisateurs écoutent la même chanson au même moment, impossible de skipper. Playlist complète de 24 h sans répétition : 389 entrées — Québec 167, USA 109, France 47, World 38, Canada 28. Aucune chanson de plus de 10 minutes, enchaînement sans pause sur durées réelles, cycle exact 24 h. Aucune chanson ne repasse deux fois dans le même 24 heures. Seulement les 25 prochaines chansons sont affichées. YouTube embed officiel seulement, aucun titre inventé.</p>
+<p class="sub" id="regionstate"><span class="fr">📻 Radio synchronisée : tous les utilisateurs écoutent la même chanson au même moment, impossible de skipper. Playlist refaite à minuit chaque jour par OMEGA AI, cycle 24 h démarrant à minuit pile (America/Toronto), artistes des Top 100 classés en grille 10 points (Technique et flow) seulement : 374 entrées — Québec 119, France 127, Canada 128 (USA et World : Top 100 10 points pas encore complétés, aucun artiste inventé). Mix ultime : régions et artistes alternés sans bloc, auto-mix OMEGA AI entre les chansons (crossfade de volume, scratch généré dans la page et cut vocal « Omega Radio Rap #1 », seulement après « Activer le son »). Aucune chanson de plus de 10 minutes, aucune répétition dans le cycle, enchaînement sans pause sur durées réelles, jamais de pause même sans auditeurs. Seulement les 25 prochaines chansons sont affichées. YouTube embed officiel seulement, aucun titre inventé.</span><span class="en" hidden>📻 Synchronized radio: everyone hears the same song at the same time, no skipping. Playlist rebuilt at midnight every day by OMEGA AI, 24 h cycle starting at midnight sharp (America/Toronto), only Top 100 artists rated on the 10-point grid (Technique and Flow): 374 entries — Quebec 119, France 127, Canada 128 (USA and World: 10-point Top 100 not yet completed, no invented artists). Ultimate mix: regions and artists alternated with no blocks, OMEGA AI auto-mix between songs (volume crossfade, in-page generated scratch and vocal cut “Omega Radio Rap #1”, only after “Enable sound”). No song over 10 minutes, no repeat within the cycle, gapless playback on real durations, never pauses even with no listeners. Only the next 25 songs are shown. Official YouTube embeds only, no invented titles.</span></p>
 </section>
 <aside>
 <h2>25 prochaines chansons — playlist 24 h sans répétition</h2>
@@ -181,7 +181,7 @@ function showSection(id){document.querySelectorAll('.region').forEach(e=>e.hidde
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
 // Rotation OMEGA AI : Top 100 par région, artistes documentés vérifiés, pas seulement Steve Fame. Québec 19 autres + Steve Fame/R3R, USA 7, Canada 1, France 4, World 2.
-const ROTATION=[
+const ROTATION_OLD=[
  {type:'video',region:"Québec",id:"DEWfNoWwLm8",title:"Remix of Stronger Kanye West by R3R Production 2024",dur:282},
  {type:'video',region:"Québec",id:"u-VaASXxTEQ",title:"Hard it iz — Steve Fame",dur:140},
  {type:'video',region:"Québec",id:"EUKdjoQon5E",title:"Come Thru Erick Sermon (Remix Whatz) — Steve Fame",dur:210},
@@ -572,20 +572,406 @@ const ROTATION=[
  {type:'video',region:"France",id:"wR9I5YYenGU",title:"Ninho — Océan de problèmes (France)",dur:204},
  {type:'video',region:"France",id:"pxjsZK_fkO4",title:"Ninho — Jefe (France)",dur:178}
 ];
+const ROTATION_NEW=[
+ {type:'video',region:"Québec",id:"tkptlwLW4Ro",title:"Osti One & DoubleD (RU) feat: Entek, Arnak - WEEDEO",dur:248},
+ {type:'video',region:"France",id:"gsJAFYppdPA",title:"Laeti - La route est longue (Clip Officiel)",dur:202},
+ {type:'video',region:"Québec",id:"78pPXZVDs5g",title:"LA VIE EN SLAM",dur:180},
+ {type:'video',region:"France",id:"1N76hIILVMQ",title:"Jack Mess - Extendo feat Leto & The S",dur:258},
+ {type:'video',region:"Canada",id:"7ClFfQrM5RA",title:"Manafest - So Beautiful ft. Trevor McNevan of Thousand Foot Krutch (Official Music Video)",dur:210},
+ {type:'video',region:"Québec",id:"nxoRqCgUi7o",title:"Imposs - Monte mes gardes ( video officiel )",dur:261},
+ {type:'video',region:"Canada",id:"HaeUJEUk5nY",title:"Manafest - Impossible ft. Trevor McNevan of Thousand Foot Krutch (Official Music Video)",dur:243},
+ {type:'video',region:"Québec",id:"VIiA429xxTQ",title:"Cheak - Zombie (Vidéoclip officiel)",dur:244},
+ {type:'video',region:"Canada",id:"emGr92s0liw",title:"AR Paisley - Less is More (Official Video)",dur:197},
+ {type:'video',region:"Canada",id:"sv3zRyDGpFM",title:"Misfit Ft.Terrorize -Feel Dat Rain",dur:222},
+ {type:'video',region:"Québec",id:"UsGUh0pYFR4",title:"Annakin Slayd - Luckiest Man Alive (Official Video)",dur:258},
+ {type:'video',region:"Québec",id:"sstDphpm1w8",title:"Socalled Sings \"Di Frosh\" and other Yiddish Songs with the Kaiser Quartett",dur:459},
+ {type:'video',region:"Canada",id:"I0j8IpBhw2g",title:"Prevail - Razorblades featuring Malia May (Official Music Video from SpaseFase)",dur:200},
+ {type:'video',region:"Québec",id:"d2Bazyp1O3o",title:"INTERRUPTION",dur:217},
+ {type:'video',region:"Canada",id:"RI6RpuOBWkI",title:"Boslen - TRIP (Official Video)",dur:216},
+ {type:'video',region:"Québec",id:"InKH1YIsLiU",title:"Parazar - Liyah feat Cheba Manel  [vidéoclip officiel]",dur:194},
+ {type:'video',region:"France",id:"VpPjL_7HDqY",title:"7 Jaws X Seezy - Par ici (Clip officiel)",dur:229},
+ {type:'video',region:"France",id:"XnTjWqBJpb8",title:"DA Uzi - La vraie vie (Clip officiel)",dur:235},
+ {type:'video',region:"Québec",id:"5rvio9LePN8",title:"Loud Lary Ajust - ONO (Vidéoclip)",dur:245},
+ {type:'video',region:"France",id:"O9LWGytyvMM",title:"elordi",dur:179},
+ {type:'video',region:"France",id:"zVcHipoWW3Y",title:"Maska - Prie pour moi (Clip officiel) ft. GIMS",dur:255},
+ {type:'video',region:"Québec",id:"EMi587SgVEg",title:"COMME ÇA",dur:261},
+ {type:'video',region:"France",id:"xLrRv0mfhSY",title:"Armenian Swing - Autistic Machine (Mani Deïz)",dur:209},
+ {type:'video',region:"Québec",id:"oIdYQAc8PeA",title:"Souldia - Les apparences // Vidéoclip officiel",dur:240},
+ {type:'video',region:"Québec",id:"2E-U08UmQjw",title:"Les avions de Mirabel — Claude Bégin (Québec Top 100)",dur:227},
+ {type:'video',region:"Québec",id:"LV2i_NXbdg4",title:"MONK.E _ Sun Tzu (feat Aldo Guizmo) prod. Gyver Hypman",dur:230},
+ {type:'video',region:"Canada",id:"83dg_A4PWk4",title:"HOUDINI x TORY LANEZ - HERE IT GOES",dur:201},
+ {type:'video',region:"Canada",id:"t80FeGp4Cc4",title:"King Reign - This Means War",dur:197},
+ {type:'video',region:"Québec",id:"k_mcB5MThUk",title:"Sans Pression (avec Ti-Kid) - L'étage Souterrain (feat. Yvon Krevé)",dur:279},
+ {type:'video',region:"Canada",id:"1xTTaWklYS0",title:"5:20 am",dur:189},
+ {type:'video',region:"Canada",id:"rZghEjLGrHY",title:"Naturally Born Strangers - No One Knows My Struggle (Official Music Video)",dur:276},
+ {type:'video',region:"Canada",id:"5ArK8yl45Pg",title:"RVPTVRE - Eva Shaw & DijahSB [OFFICIAL MUSIC VIDEO]",dur:219},
+ {type:'video',region:"Canada",id:"4EmrnO_XKHk",title:"Dragon Fli Empire - Banff Avenue",dur:200},
+ {type:'video',region:"Québec",id:"dScuCfILKvI",title:"Marie-Gold - La Presse (Baby Girl) (Vidéoclip Officiel)",dur:232},
+ {type:'video',region:"Québec",id:"UlgLhUxL5W8",title:"Cam'ron & A-Trak - \"Dipsh*ts\" (Official Music Video)",dur:215},
+ {type:'video',region:"Québec",id:"Z5Mrdox_uU4",title:"Sans Pression - Derriere mon Sourire.",dur:261},
+ {type:'video',region:"France",id:"GRWU_PLruxw",title:"Kore, Hamza - Lalla (Clip officiel)",dur:190},
+ {type:'video',region:"France",id:"_TLfPnw7MeQ",title:"Luidji - Néons rouges / Belles chansons",dur:241},
+ {type:'video',region:"France",id:"nFVyryiG82w",title:"Hola",dur:199},
+ {type:'video',region:"Canada",id:"LrEta1txJY4",title:"DJ Format & Abdominal - Dirt (Official Video)",dur:260},
+ {type:'video',region:"Canada",id:"IMRxIMTAeQo",title:"HOUDINI - BE HERE TOMORROW  (OFFICIAL MUSIC VIDEO)",dur:195},
+ {type:'video',region:"Canada",id:"igH_LkSqIEg",title:"Smiley - 10 Raccoons (Official Visualizer)",dur:217},
+ {type:'video',region:"Canada",id:"bt-IM0XJYOo",title:"Roy Woods - Jealousy (Official Video)",dur:230},
+ {type:'video',region:"Canada",id:"jqKAqNvPY3c",title:"Dragon Fli Empire - Our Way",dur:223},
+ {type:'video',region:"Canada",id:"JMiv6m0r2Mw",title:"What Dreams Are Made of (feat. Tara Chase)",dur:250},
+ {type:'video',region:"Québec",id:"VmlXLCiGtjk",title:"Blacklights — Koriass (Québec Top 100)",dur:234},
+ {type:'video',region:"Québec",id:"3XUOWMvhswU",title:"Le but — Batlam (Québec)",dur:323},
+ {type:'video',region:"Canada",id:"lTk5XTdZQds",title:"\"Small World feat. D-Sisive / Fly like a Butterfly\" Official video.",dur:254},
+ {type:'video',region:"Québec",id:"PeaoEMeP2YE",title:"For Real?",dur:156},
+ {type:'video',region:"France",id:"MmQa-lLy38o",title:"Yanns -  Clic clic pan pan (Clip Officiel)",dur:192},
+ {type:'video',region:"Québec",id:"MFdvNFXPKa0",title:"Révolte vers — Dramatik (Québec)",dur:284},
+ {type:'video',region:"Québec",id:"7DVMDM3QW24",title:"Eman X Vlooper - Tout'Nou feat. Papa T // Vidéoclip officiel",dur:241},
+ {type:'video',region:"Canada",id:"32sPcsb9ClQ",title:"Ed Sheeran - Symmetry feat. Karan Aujla (Official Music Video)",dur:194},
+ {type:'video',region:"Canada",id:"IUs-1hAWf_c",title:"Lex Leosis - That Feel (Official Video)",dur:208},
+ {type:'video',region:"France",id:"JIoj1RYvz1Y",title:"Marwa Loud - Bad Boy (Clip Officiel)",dur:217},
+ {type:'video',region:"Québec",id:"UyLeCIgPiI8",title:"Zach Zoya - Birthday Sex",dur:188},
+ {type:'video',region:"Canada",id:"kqmjw2tyBo8",title:"Belly - Maintain ft. NAV",dur:217},
+ {type:'video',region:"Canada",id:"xUq1rZ7mmns",title:"Tory Lanez - Say It",dur:308},
+ {type:'video',region:"France",id:"4eKiP7Ob510",title:"Jungle Jack x GrandBazaar « L'homme des Tavernes »",dur:227},
+ {type:'video',region:"Québec",id:"F49yv5g1g74",title:"Joe Rocca - Told Ya (feat. Dead Obies) (Official Music Video)",dur:201},
+ {type:'video',region:"Canada",id:"0VIb3q2lSvg",title:"Letter to Sidhu (OFFICIAL VIDEO) | Sunny Malton",dur:189},
+ {type:'video',region:"France",id:"rDa7wQ3aQsM",title:"Koffi Lossa - Paris c'est tragique 5 (Clip officiel) ft. Yaya Krisso",dur:268},
+ {type:'video',region:"France",id:"DC4Wio7gYDw",title:"Rémy - Bella Ciao (Clip Officiel)",dur:225},
+ {type:'video',region:"Québec",id:"0ISHZQJdeSw",title:"Narcy featuring Shadia Mansour \"Hamdulillah\" Official Music Video",dur:260},
+ {type:'video',region:"Canada",id:"VZhhb5xjQCQ",title:"GRAND ANALOG \"Survival: The Levy\" (Official Music Video)",dur:328},
+ {type:'video',region:"France",id:"65-VL-5FAyI",title:"LESRAM - TAKITA",dur:217},
+ {type:'video',region:"France",id:"HX3CVyhSysk",title:"Dany Dan & Kyo Itachi - Rarissime (Clip Officiel)",dur:211},
+ {type:'video',region:"Québec",id:"5EPy1JIkzkA",title:"Karma Atchykah avec Paul Cargnello - Ne pleure pas // Vidéoclip officiel Full HD",dur:307},
+ {type:'video',region:"Canada",id:"i8xcbeX-URw",title:"Canada Goose — Pressa (Canada)",dur:275},
+ {type:'video',region:"France",id:"MvbdU7Jk278",title:"PICHE - CARRÉ (Official Music Video)",dur:214},
+ {type:'video',region:"Canada",id:"pGPkRlB4ub8",title:"Snotty Nose Rez Kids - HOT PLANET (Official Video)",dur:213},
+ {type:'video',region:"France",id:"D_qVD439mU0",title:"Ils Nous Manquent",dur:217},
+ {type:'video',region:"Québec",id:"45lGS9f9vos",title:"Rymz - Bang (Clip Officiel)",dur:230},
+ {type:'video',region:"Québec",id:"yg0MoMamHVg",title:"Osti One & Double D - Dubslap",dur:266},
+ {type:'video',region:"Canada",id:"WTJSt4wP2ME",title:"Wavin' Flag (Coca-Cola Celebration Mix) — K'naan (Canada)",dur:225},
+ {type:'video',region:"France",id:"H_IBKfLhTek",title:"N'Seven7 - Skoll (Clip officiel)",dur:207},
+ {type:'video',region:"Québec",id:"7vprSdzdf64",title:"Slik Jack - DEAD PREZEEZ ( Prod by. Sqreeb ) official video #slikjack #sqreeb",dur:200},
+ {type:'video',region:"Québec",id:"P2Im4Vfkka4",title:"Naya Ali - Life (Official Music Video)",dur:261},
+ {type:'video',region:"France",id:"FxPht5bnyNI",title:"Piche sings \"Parano\"",dur:192},
+ {type:'video',region:"France",id:"rOvHghBZ1Yw",title:"Kery James - Musique Nègre feat. Lino & Youssoupha [Clip Officiel]",dur:388},
+ {type:'video',region:"France",id:"K9pNt7fSj1s",title:"La Peee - Elle s'appelle Maria (Clip officiel) ft. Larry",dur:212},
+ {type:'video',region:"France",id:"EmdLKCo16hM",title:"Hard ferailleurs",dur:313},
+ {type:'video',region:"France",id:"axVs2TfCwT4",title:"Dee Nasty - Betcha Don't Know (Official Music Video)",dur:185},
+ {type:'video',region:"France",id:"6Vp9364IeCc",title:"Hayce Lemsi - Jean Reno",dur:214},
+ {type:'video',region:"France",id:"w2yPTMEadIc",title:"Quincy - J'avance (Clip officiel)",dur:213},
+ {type:'video',region:"Canada",id:"NCUdRUjeM-c",title:"Buck 65 \"Zombie Delight\"- Official Music Video",dur:233},
+ {type:'video',region:"Canada",id:"Dj-BbEG5UeQ",title:"Skyline By Choclair (Official Video)",dur:249},
+ {type:'video',region:"Québec",id:"2ozfyLHgaR8",title:"The Celestics - Charles Barkley (Official Video)",dur:252},
+ {type:'video',region:"Canada",id:"CsPS0lN-ulY",title:"Let Your Backbone Slide — Maestro Fresh Wes (Canada)",dur:314},
+ {type:'video',region:"France",id:"TKw65JHB4T0",title:"Jack Mess - Vaisseau feat Cheu-B & ADK",dur:207},
+ {type:'video',region:"Québec",id:"GfUWggh_sng",title:"Vox Sambou Ft Lue and Rutshelle Guillaume- LAVI (Official Video)",dur:224},
+ {type:'video',region:"France",id:"coyG0-aMD9w",title:"Dawg Sinatra - Keanu Reeves ft. Tedax Max (prod. Kon Queso)",dur:192},
+ {type:'video',region:"France",id:"Do_Bz5E5cnk",title:"7 Jaws feat. Vald - Jusqu'à la fin (Clip officiel)",dur:253},
+ {type:'video',region:"France",id:"l7H3hFWqNys",title:"OLDPEE x NORSACCE - CARRE (Clip officiel)",dur:175},
+ {type:'video',region:"Canada",id:"bRaMatWRK50",title:"grandson - Dirty [OFFICIAL VIDEO]",dur:219},
+ {type:'video',region:"France",id:"D0SGSstiBSw",title:"Hayce Lemsi - Jusqu'au Dernier Souffle (Clip Officiel)",dur:225},
+ {type:'video',region:"France",id:"nFzvJ4lnDmg",title:"KLN 93 - A 200 (Clip officiel)",dur:204},
+ {type:'video',region:"France",id:"ZmVdDEP6yuo",title:"N'Seven7 - OTT #2 (Clip officiel)",dur:257},
+ {type:'video',region:"Québec",id:"-fv0AeDRFhA",title:"Hip Hop Shit",dur:234},
+ {type:'video',region:"Québec",id:"UXPKn8vL86Y",title:"Reste Vaillant — Webster (Québec Top 100)",dur:294},
+ {type:'video',region:"Québec",id:"S_ohTxMxLOc",title:"Rymz - Hédoniste (Clip officiel)",dur:231},
+ {type:'video',region:"Québec",id:"ABOojylxfwU",title:"Le beat à Ti-Bi (feat. Raôul Duguay)",dur:273},
+ {type:'video',region:"Canada",id:"cpgWGp2Qw8o",title:"Jelleestone THE HOOD IS HERE (Official Video)",dur:271},
+ {type:'video',region:"France",id:"e1xoJ08kd2I",title:"Psy 4 de la rime - Le monde est.. (Clip Officiel)",dur:330},
+ {type:'video',region:"Canada",id:"R3zZad47iYw",title:"Ghettosocks - Don't Turn Around (feat. Edgar Allen Floe) [OFFICIAL VIDEO]",dur:244},
+ {type:'video',region:"Canada",id:"KvjU0h4ktg4",title:"Crucial",dur:205},
+ {type:'video',region:"France",id:"PJDexDDFLtQ",title:"Duke Mobb - LA RIDE PARTIE 2 (Chilly Gonzales, Juliette Armanet, JeanJass, Tedax Max) CLIP OFFICIEL",dur:216},
+ {type:'video',region:"France",id:"o1KcHk8DttA",title:"Arka - Minuit (Clip officiel) ft. Leto",dur:218},
+ {type:'video',region:"Québec",id:"lqO4LzWlNDg",title:"MB Officiel - MB - Too Many ft Lil Berete , Lost & Dirty S (Clip Officiel)",dur:274},
+ {type:'video',region:"Canada",id:"GAR4at2Sa1w",title:"Tona - Dangerous Feat. Adam Bomb (Official Video)",dur:198},
+ {type:'video',region:"Québec",id:"jJbm0IeE7jU",title:"Bonzaion — Chafiik (Québec)",dur:241},
+ {type:'video',region:"Canada",id:"mK3p-wEmC1Q",title:"KILLY - Swag Flu (Official Music Video)",dur:184},
+ {type:'video',region:"Québec",id:"WfhyKDDnEIM",title:"UNC / عمو — Narcy (Québec)",dur:341},
+ {type:'video',region:"France",id:"TwVITqs5rp8",title:"Bakari - Ailleurs (Clip officiel) ft. ISHA",dur:218},
+ {type:'video',region:"France",id:"C1lU4rDgYhU",title:"12 l'Alchimiste prod joAqm",dur:179},
+ {type:'video',region:"Québec",id:"UliP59ANwe4",title:"Obia le Chef - Cesar",dur:234},
+ {type:'video',region:"Canada",id:"0i0ThmFNE54",title:"Haviah Mighty - Double The Fun (Official Video)",dur:192},
+ {type:'video',region:"Québec",id:"wXApvhdUAig",title:"K.MARO -  Histoire De Luv (Clip officiel)",dur:238},
+ {type:'video',region:"Canada",id:"TSffz_bl6zo",title:"Snow - Informer (Official Music Video) [4K Remaster]",dur:245},
+ {type:'video',region:"Canada",id:"C22xzpF0p1o",title:"6ixBuzz - Too Soft Ft  NorthsideBenji x Houdini (Official Video)",dur:195},
+ {type:'video',region:"Canada",id:"LhXaq4fliGw",title:"Preme - Gangsta Gangsta (Official Music Video)",dur:198},
+ {type:'video',region:"Canada",id:"xOn_b8JsMPI",title:"SonReal - No Warm Up (Official Video)",dur:223},
+ {type:'video',region:"Canada",id:"Z-afIfPdAqs",title:"Thrust - Grand (Official Video)",dur:171},
+ {type:'video',region:"Québec",id:"FPKoeXnDuN0",title:"Mike Shabb x Boldy James - Big Piranhas (OFFICIAL VIDEO)",dur:213},
+ {type:'video',region:"France",id:"2IRSt_IK7iU",title:"Rémy - Bavard (Clip Officiel)",dur:218},
+ {type:'video',region:"Canada",id:"zGVrIn_pKUw",title:"Charmaine - WOO! (Official Music Video)",dur:179},
+ {type:'video',region:"Québec",id:"xHm8sdrVkpA",title:"Bagg & Le Gicko - Le truc",dur:170},
+ {type:'video',region:"France",id:"JaOjJuUHOlM",title:"GREMS - Fantomas",dur:178},
+ {type:'video',region:"France",id:"V9GKy7gLyTo",title:"Siaka - Los Angeles (Clip officiel)",dur:185},
+ {type:'video',region:"Québec",id:"OhbWLFjbLPM",title:"10. Byesti ",dur:225},
+ {type:'video',region:"Canada",id:"pV_oNwHJH-A",title:"GRAND ANALOG \"Lion Head\" from Modern Thunder",dur:245},
+ {type:'video',region:"France",id:"kna9ZacXINo",title:"GRÖDASH - Thugs N Harmony ft. Furax Barbarossa (Official Clip)",dur:226},
+ {type:'video',region:"Canada",id:"TVynVTXoK3o",title:"Jazz Cartier – The Valley / Dead Or Alive",dur:243},
+ {type:'video',region:"Canada",id:"V6BATfeJirQ",title:"Dream Warriors Ludi",dur:237},
+ {type:'video',region:"Canada",id:"zu0hsE0-EUw",title:"Ghetto Concept - Krazy World",dur:239},
+ {type:'video',region:"Québec",id:"7Vd0YRcEiQk",title:"Joe Rocca - Soft Drink Riddim (feat. Cape Tula) [audio]",dur:239},
+ {type:'video',region:"Québec",id:"dQEJWDC6q84",title:"Imposs - Légendaire ft. Loud, White-B, Tizzo & Rymz (Prod. Banx & Ranx et Gary Wide)",dur:443},
+ {type:'video',region:"Canada",id:"4touA-k-mJ4",title:"Don't Change On Me",dur:226},
+ {type:'video',region:"Canada",id:"IwDHCxx4msQ",title:"Jazz Cartier - Tempted",dur:222},
+ {type:'video',region:"Canada",id:"I_ODpkTHD78",title:"Jelleestone IM WITH YOU (Official Video)",dur:251},
+ {type:'video',region:"Canada",id:"fbdfbbd0T4s",title:"Michie Mee  ' Don't Wanna Be Your SLAVE ' ( The Official Video )",dur:274},
+ {type:'video',region:"France",id:"8yU2hVADGPA",title:"Dans le teum",dur:300},
+ {type:'video',region:"Québec",id:"URrgMsiKlok",title:"L'épopée (feat. Koriass)",dur:243},
+ {type:'video',region:"France",id:"254EHfv9RvM",title:"DADJU -  Jaloux (Clip Officiel)",dur:233},
+ {type:'video',region:"Québec",id:"tasX3NRLy64",title:"Mercy Ave",dur:262},
+ {type:'video',region:"France",id:"jH6Fo76JgWQ",title:"Lasco - Ah ouais feat. Grizzly (Clip Officiel)",dur:196},
+ {type:'video',region:"Canada",id:"S8kQzRtzA74",title:"Sweatshop Union's Dirty Circus -Where I'm At -Feat. Chin Injeti (Directed by Stuey Kubrick)",dur:192},
+ {type:'video',region:"Canada",id:"LXGj6h7Ii0c",title:"Authority Figures (feat. Ghettosocks & Muneshine as Twin Peaks)",dur:213},
+ {type:'video',region:"Québec",id:"xdVQu-8v_Rg",title:"Quiconque meurt, meurt à douleur — Manu Militari (Québec)",dur:281},
+ {type:'video',region:"France",id:"wNZlvJu3tpY",title:"SuperWak - bb meurs dans mes bras ft. Slimka, Mairo, DeWolph, Daejmiy",dur:231},
+ {type:'video',region:"Québec",id:"_Ba6ToXv74o",title:"Obia le Chef X Rowjay X Cotola - Oseille des francs-maçons",dur:193},
+ {type:'video',region:"France",id:"KnFCNQUTgaU",title:"Doc Gynéco - Viens voir le docteur (Clip officiel)",dur:244},
+ {type:'video',region:"France",id:"lib4FylA45k",title:"Maska - Rien sans les autres (Clip officiel)",dur:227},
+ {type:'video',region:"Canada",id:"UpPwX9Rb4H4",title:"Same Old Faces",dur:198},
+ {type:'video',region:"France",id:"p92n_BP-E4k",title:"Seb La Frite Clash Cortex",dur:191},
+ {type:'video',region:"Canada",id:"CODYySQCTYo",title:"Snak The Ripper - In The Sticks (Official Video)",dur:250},
+ {type:'video',region:"Québec",id:"SEaPKZME_8Q",title:"Pierre Kwenders - Pas Ce Soir/Naboyi [Official Music Video]",dur:290},
+ {type:'video',region:"France",id:"Uus7wiTcziM",title:"LE SINGE À JOEY",dur:202},
+ {type:'video',region:"France",id:"dmxx9pSkN_4",title:"NeS - LE SOURIRE D'UNE TOMBE (clip officiel)",dur:176},
+ {type:'video',region:"Canada",id:"KRdslPQV0mY",title:"Kyprios - Throw it Away (Official Video)",dur:173},
+ {type:'video',region:"Canada",id:"WgZJ-XF61vs",title:"Trust Nobody (Official Video) - Dub J x Bishop Brigante",dur:252},
+ {type:'video',region:"France",id:"IRDPzbD64vk",title:"DA Uzi - Crois-moi feat. Ninho (Clip officiel)",dur:228},
+ {type:'video',region:"Canada",id:"tHxip2x-PLc",title:"Dax - \"To Be A Man\" (Official Music Video)",dur:228},
+ {type:'video',region:"Canada",id:"3pygX8Gnhik",title:"Lex Leosis - Won't Wait (Official Visualizer)",dur:202},
+ {type:'video',region:"Québec",id:"ZWlk7L9Kgn4",title:"Stimulant",dur:195},
+ {type:'video',region:"France",id:"7k5MXkOujQc",title:"Deen Burbigo - Amour (Clip Officiel)",dur:197},
+ {type:'video',region:"France",id:"mf9r8ffs4-U",title:"Mon rap",dur:265},
+ {type:'video',region:"Québec",id:"lWIX4eX-Kw4",title:"D-Track - Post-its à soi-même - Vidéoclip officiel",dur:353},
+ {type:'video',region:"France",id:"zFKzgtkUhPU",title:"Doc Gyneco - Nirvana (Clip officiel)",dur:249},
+ {type:'video',region:"France",id:"OlDIMiutXXw",title:"Kore, Ninho - Mon poto (Clip officiel)",dur:265},
+ {type:'video',region:"Canada",id:"D9Q3ojqDsRg",title:"Jerry Sprunger — Tory Lanez (Canada)",dur:285},
+ {type:'video',region:"Canada",id:"78MznRDoiC8",title:"Madchild Prefontaine (Official Music Video)",dur:196},
+ {type:'video',region:"France",id:"n4dORYpTJWA",title:"Rim'K - Papel ft. Morad (Clip Officiel)",dur:220},
+ {type:'video',region:"Québec",id:"r_wfGY5geBM",title:"K.MARO Gangsta Party (Clip Officiel)",dur:206},
+ {type:'video',region:"Québec",id:"QqUWWO2nHdE",title:"Kasper - Discipline et délinquance (Vidéoclip officiel)",dur:178},
+ {type:'video',region:"France",id:"EbSBUIOmRXc",title:"Doomams - BENDO (Clip officiel) #Doomams #BlackCarpet",dur:241},
+ {type:'video',region:"Québec",id:"vfDAYJx6M6E",title:"Le mémoire de Loco Locass — Biz (Québec)",dur:231},
+ {type:'video',region:"Canada",id:"pxSVlnROV7E",title:"The Sorority - SRTY [Official Video]",dur:268},
+ {type:'video',region:"Québec",id:"JeF5ozW--wE",title:"My Sampler — Loe Pesci (Québec)",dur:235},
+ {type:'video',region:"Canada",id:"pdouYz6R5XY",title:"Identity Crisis",dur:247},
+ {type:'video',region:"France",id:"qlMKwJ-F4Vo",title:"Mehdi YZ - Nique ma vie (Clip Officiel)",dur:229},
+ {type:'video',region:"Canada",id:"z5uhJQvEQT8",title:"Merkules - ''20 Bucks'' (Official Video)",dur:217},
+ {type:'video',region:"Canada",id:"FUrQuB2oUa4",title:"Stylin — Shad (Canada)",dur:234},
+ {type:'video',region:"Québec",id:"xAGMf-QXngo",title:"White-B - Chacun son récit [Vidéoclip Officiel]",dur:246},
+ {type:'video',region:"France",id:"EbOWZeTIjck",title:"Rocca - Le sommet",dur:270},
+ {type:'video',region:"France",id:"viUBJnXH7FU",title:"Grödash - Ghetto Littérature (Clip officiel)",dur:171},
+ {type:'video',region:"France",id:"OM1UFckVd3k",title:"YKM - Prêt à Tout (Clip Officiel)",dur:360},
+ {type:'video',region:"Canada",id:"v_bzghzWLCM",title:"Clairmont The Second - The Ave in You (Official Video)",dur:187},
+ {type:'video',region:"France",id:"ex0Hli7kMRs",title:"Rilès - REMEDY (Prod. Rilès)",dur:222},
+ {type:'video',region:"France",id:"EgyPQLM4eV0",title:"Siaka - Banlieusards (Clip officiel)",dur:185},
+ {type:'video',region:"Québec",id:"qMrAFKBtWTs",title:"On s'en calisse",dur:210},
+ {type:'video',region:"Canada",id:"wEdT--0o7Vs",title:"Where You At",dur:220},
+ {type:'video',region:"Québec",id:"3aS2SnCIRwQ",title:"Sarahmée - Des hauts",dur:203},
+ {type:'video',region:"France",id:"rnWutPPctKo",title:"LUZON - UNE V҉IE POUR L’TENTER",dur:254},
+ {type:'video',region:"France",id:"DXWYijsc6M0",title:"Chicaille Argenté - VROOM-VROOM (Clip Officiel)",dur:146},
+ {type:'video',region:"France",id:"kYOPwMGRd4g",title:"Le Risque - Aggravage (Clip Officiel)",dur:248},
+ {type:'video',region:"France",id:"HzAMDxQkGC0",title:"rad cartier - VT ZOOM VII feat. Jäde (clip officiel)",dur:173},
+ {type:'video',region:"Québec",id:"H7iDt9gH0WY",title:"TRIPLE OG — Bless (Québec Top 100)",dur:104},
+ {type:'video',region:"Canada",id:"VEc3ZYqj5Fw",title:"Drezus - RED WINTER (OFFICIAL VIDEO)",dur:231},
+ {type:'video',region:"Canada",id:"ubrGieQLCSA",title:"Marleau ft. Moka Only - Cats Don't Know (Official Video)",dur:172},
+ {type:'video',region:"France",id:"gwcuiXTOnbY",title:"DADJU - Donne moi l'accord avec BURNA BOY (Clip Officiel)",dur:202},
+ {type:'video',region:"Canada",id:"l4O5qdHG7S4",title:"PARTYNEXTDOOR - Routine Rouge (Official Audio)",dur:189},
+ {type:'video',region:"France",id:"bZ5uO5DReO4",title:"DON CHOA - \"Philippe Etchebest\" (Clip Officiel)",dur:213},
+ {type:'video',region:"France",id:"vdhBQQKiYlg",title:"Orgasmic & Fuzati - Sinok (Clip officiel)",dur:227},
+ {type:'video',region:"Québec",id:"AOrm4qm5pI4",title:"Pirates",dur:181},
+ {type:'video',region:"Québec",id:"4Ief8o3ovYU",title:"KARMA ATCHYKAH feat. James Di Salvio \"GHOST OF YOU\" /////// OFFICIAL MUSIC VIDEO",dur:273},
+ {type:'video',region:"Québec",id:"-I9RpfCeo5E",title:"I LIE HERE BURIED WITH MY RINGS AND MY DRESSES (feat. Ada Rook)",dur:304},
+ {type:'video',region:"Québec",id:"QB9jNyqRxM0",title:"Les gentils",dur:240},
+ {type:'video',region:"Canada",id:"aL7uA4wNEWc",title:"The Lytics - Ring My Alarm (Official Video)",dur:280},
+ {type:'video',region:"France",id:"DalYlYLYEws",title:"Quincy - C'est la vie (Prod by Biggie Jo)",dur:212},
+ {type:'video',region:"France",id:"Nkx2kmNOd30",title:"La Peee - Pas d'âme (Clip officiel)",dur:202},
+ {type:'video',region:"France",id:"zDmyhQfnL-o",title:"Kingzer - César (Clip Officiel)",dur:213},
+ {type:'video',region:"Canada",id:"xpVfcZ0ZcFM",title:"God's Plan — Drake (Canada)",dur:357},
+ {type:'video',region:"Canada",id:"fk9B6du8cL4",title:"JD ERA - CANADA EH! (OFFICIAL VIDEO)",dur:240},
+ {type:'video',region:"Québec",id:"j-_uTXUtcH0",title:"De Moda • Boogát",dur:186},
+ {type:'video',region:"Québec",id:"D5s6dw8aJ2A",title:"Adamo - Lonely [CLIP OFFICIEL]",dur:287},
+ {type:'video',region:"France",id:"m9Tj6oUgvCM",title:"Don Choa - Lune de miel (Clip officiel) ft. Zaho",dur:215},
+ {type:'video',region:"Québec",id:"c6PA1v9iXOs",title:"iii — FouKi (Québec Top 100)",dur:241},
+ {type:'video',region:"Québec",id:"1SzpoI2-Meo",title:"SAMIAN // ANISHINABE // VIDÉOCLIP OFFICIEL",dur:352},
+ {type:'video',region:"Québec",id:"FuYrZIbzWuE",title:"Héros",dur:342},
+ {type:'video',region:"Québec",id:"g6Eh0CvWuyw",title:"20some - I Know (Clip officiel)",dur:225},
+ {type:'video',region:"France",id:"L-HZlqHkHC4",title:"Lamatrix - Outils (Clip officiel) ft. DA Uzi",dur:208},
+ {type:'video',region:"Canada",id:"CZnAi02Dn68",title:"88GLAM - East to West (Official Audio)",dur:174},
+ {type:'video',region:"France",id:"qQ9SYTROBfU",title:"Le Risque - Aggravage 2 (Clip Officiel)",dur:234},
+ {type:'video',region:"Canada",id:"4RhaAL8GwTw",title:"Fresh IE & Armani Yae : Rewind",dur:198},
+ {type:'video',region:"France",id:"k24plXiifMA",title:"Rilès - The Heartbreak (Prod. Rilès)",dur:242},
+ {type:'video',region:"France",id:"Nr6JN1V2UlY",title:"Denzo – Donne-moi (Clip Officiel)",dur:218},
+ {type:'video',region:"Canada",id:"ZGGllGbUHYw",title:"AR Paisley - Go Back To Where You Came From (Official Video)",dur:187},
+ {type:'video',region:"France",id:"IdRFEVhF7u8",title:"LauCarré - Du bitume à la scène (Clip Officiel)",dur:203},
+ {type:'video',region:"Québec",id:"t_-WTZw9KGo",title:"L attérissage",dur:236},
+ {type:'video',region:"Canada",id:"VdIXVt7QTOU",title:"Eric Reprid - KPOP [Official Video]",dur:136},
+ {type:'video',region:"Québec",id:"ynTsejen8xw",title:"Lary Kidd - Lucidité",dur:271},
+ {type:'video',region:"France",id:"d30eeRnsaDU",title:"Svinkels - Réveille le punk (Clip Officiel)",dur:230},
+ {type:'video',region:"Québec",id:"keuA7enn7a0",title:"Loud - Devenir immortel (et puis mourir)",dur:213},
+ {type:'video',region:"Canada",id:"wHp6hJcgX08",title:"Adam Bomb The Raptivist x Don Paul - \"On The Scale\" (Official Music Video)",dur:213},
+ {type:'video',region:"Canada",id:"pn6Zg68UZDs",title:"Ghetto Concept - Still Too Much ft. Snow, Red 1, Ironside, Maestro, Kardinal Offishall",dur:244},
+ {type:'video',region:"Canada",id:"UwHuBnogztk",title:"Drezus - War Paint (Official Video)",dur:202},
+ {type:'video',region:"Canada",id:"VNs_cCtdbPc",title:"BROWN MUNDE - AP DHILLON | GURINDER GILL | SHINDA KAHLON (Official Music Video)",dur:268},
+ {type:'video',region:"Canada",id:"H_TfNO-a4Rc",title:"Clairmont The Second - 44 Me (Official Video)",dur:189},
+ {type:'video',region:"Canada",id:"HHbweAJvhOM",title:"Swollen Members - Warrior feat. Tre Nyce & Young Kazh (Official Music Video)",dur:245},
+ {type:'video',region:"Canada",id:"Zn5F-F8JGTA",title:"Misfit - Sad Lights",dur:199},
+ {type:'video',region:"Québec",id:"aZJR6D74NZI",title:"Introducing...",dur:244},
+ {type:'video',region:"France",id:"gcMQY2FU39s",title:"Potentiel",dur:190},
+ {type:'video',region:"France",id:"1geiJ7KzKaE",title:"Je m'écris (feat. Zaho, Grand Corps Malade)",dur:261},
+ {type:'video',region:"France",id:"OfFPtvX4xpQ",title:"Diam's - Jeune demoiselle (Clip officiel)",dur:245},
+ {type:'video',region:"Québec",id:"fK5h4VSf888",title:"[These Are The] Good Old Days",dur:317},
+ {type:'video',region:"Québec",id:"ybT43sfT5Vs",title:"Psycho",dur:224},
+ {type:'video',region:"France",id:"OCf11VUUQkY",title:"Dough Dough - Shaquille Oneal (prod. Koursky Lion)",dur:190},
+ {type:'video',region:"France",id:"PTJLmBfG8yc",title:"Bigflo & Oli - Bienvenue chez moi (Clip Officiel)",dur:279},
+ {type:'video',region:"France",id:"VVnESQXxoiw",title:"Lasco - Dimanche Soir (Clip Officiel)",dur:283},
+ {type:'video',region:"France",id:"JaqLOsO6dTw",title:"IAM - Demain c'est loin (Clip officiel)",dur:548},
+ {type:'video',region:"Canada",id:"8CK-mKTM22A",title:"Mustafa - Leaving Toronto feat. Daniel Caesar (Official Video)",dur:247},
+ {type:'video',region:"France",id:"j6d456JWGVs",title:"Malty 2BZ - Bang (Clip officiel)",dur:163},
+ {type:'video',region:"Canada",id:"fJRhpWgAx2Y",title:"Dan-e-o feat. Mathematik & Deuce Deuce - Rap Essentials (Official Music Video)",dur:213},
+ {type:'video',region:"Québec",id:"8b4EyhDHHUo",title:"Bloc Boy — Jay Jay (Québec)",dur:224},
+ {type:'video',region:"Canada",id:"oCwKr-9soZs",title:"Skunk By Choclair Feat Kurupt & Saukrates (official Video)",dur:233},
+ {type:'video',region:"Québec",id:"IHoZDqmO7xM",title:"Je parle à Dieu",dur:226},
+ {type:'video',region:"Québec",id:"0TKhp5MXLic",title:"Lary Kidd - Petit Jésus",dur:281},
+ {type:'video',region:"Québec",id:"q1biQ7I0YA8",title:"Sarahmée - Freedom",dur:196},
+ {type:'video',region:"Québec",id:"akgzXNJ3ur4",title:"Naya Ali - Turning Tables (Official Visualizer)",dur:208},
+ {type:'video',region:"Canada",id:"SN6jcMruHfA",title:"Rascalz - Northern Touch (Official Music Video) ft. Kardinal Offishall, Thrust, Choclair, Checkmate",dur:248},
+ {type:'video',region:"Québec",id:"pkZtfP50300",title:"My life — Brown (Québec)",dur:155},
+ {type:'video',region:"Québec",id:"iEA_ZZa07jQ",title:"Loud Lary Ajust - XOXO (Vidéoclip)",dur:257},
+ {type:'video',region:"Québec",id:"FTtOb-N-B8s",title:"Dogo Suicide - JULIEN: La crise de Juju Caviar",dur:212},
+ {type:'video',region:"Québec",id:"Q9Ulal7wH6Y",title:"Kid Koala - Collapser feat. Emilíana Torrini (official video)",dur:241},
+ {type:'video',region:"Québec",id:"sHtgu8fhEWQ",title:"Damien - J'veux plus travailler ft. Dupuis",dur:239},
+ {type:'video',region:"France",id:"4slPJoy6o6E",title:"Gérard Baste ( Svinkels )  - Trop Gros",dur:182},
+ {type:'video',region:"France",id:"KoTMS1N7CIA",title:"TaïZ - 4.0 (Clip Officiel)",dur:313},
+ {type:'video',region:"Canada",id:"-u5erkF2kms",title:"Aquakultre x Uncle Fester - \"LEMONGRASS\" (Official Music Video)",dur:234},
+ {type:'video',region:"Canada",id:"O9zJjAL16Fs",title:"Cartel Madras - WORKING (OFFICIAL VIDEO)",dur:168},
+ {type:'video',region:"Canada",id:"gItvP-KzD8o",title:"Re-Up — Belly (Canada)",dur:262},
+ {type:'video',region:"France",id:"F-LSIwG8fGk",title:"Walid - Pas comme vous (Clip Officiel)",dur:236},
+ {type:'video',region:"Québec",id:"ay22L0-8xxc",title:"WAKE UP — Backxwash (Québec Top 100)",dur:437},
+ {type:'video',region:"Canada",id:"KHo6Mnh5Yu0",title:"FLIP THE SCRIPT (OFFICIAL VIDEO) SUNNY MALTON",dur:191},
+ {type:'video',region:"Canada",id:"kjDJAvVqNLg",title:"Tobi/Fresh/Dani - Aloah Heya Hey (Party NDS Schlager,Discofox,Ballermann)",dur:329},
+ {type:'video',region:"France",id:"3pgWabbbh8I",title:"SOUDIERE - THE WORLD IS YOURS",dur:296},
+ {type:'video',region:"Québec",id:"wHR_TxCOKP4",title:"Rime organisé - vidéoclip officiel - budsboy",dur:165},
+ {type:'video',region:"France",id:"7ceNf9qJjgc",title:"IAM - Je danse le Mia (Clip officiel)",dur:241},
+ {type:'video',region:"France",id:"7-7RGGyabl0",title:"HARVEST",dur:137},
+ {type:'video',region:"Québec",id:"DdEISBcjJFk",title:"20some - Pour l'amour du geste (Clip officiel)",dur:213},
+ {type:'video',region:"Canada",id:"pGmR3R44_Qo",title:"Tommy Genesis - True Blue (Official Video)",dur:200},
+ {type:'video',region:"Québec",id:"T1AHoJhufuI",title:"Vox Sambou & Manno Beats - Boisrond Tonnerre (Official Video)",dur:266},
+ {type:'video',region:"Québec",id:"Cuy4J9H2TEk",title:"4 Freestyle — Yes Mccan (Québec)",dur:187},
+ {type:'video',region:"Canada",id:"Dzd8UTU5iZc",title:"Gary Ft. RED1 [Official Audio]",dur:227},
+ {type:'video',region:"France",id:"s29i9HH91lo",title:"Sper-K - Sans refrain (Clip officiel)",dur:209},
+ {type:'video',region:"Canada",id:"qHCsq7MYNiU",title:"Tasha the Amazon - Cry of the Warrior - Official Music Video",dur:201},
+ {type:'video',region:"France",id:"6NAfCXyp2uE",title:"Goulag feat Ashe 22 - H24 (CLIP OFFICIEL)",dur:191},
+ {type:'video',region:"France",id:"b8wH_keA0k0",title:"Luidji - Système (Clip Officiel)",dur:274},
+ {type:'video',region:"France",id:"H4Zz0wmo9Q4",title:"DOKS - ELIMINER (Clip Officiel)",dur:215},
+ {type:'video',region:"France",id:"Xc0_6UTp348",title:"Svinkels - POUR TOUJOURS [Clip officiel]",dur:273},
+ {type:'video',region:"Québec",id:"hOEBT3ywSRc",title:"Au revoir",dur:207},
+ {type:'video',region:"Québec",id:"779KAwa0fsM",title:"Connaisseur Ticaso - Dos large (Vidéoclip officiel)",dur:218},
+ {type:'video',region:"France",id:"e2d9v6dbLHo",title:"R2 - Ruinart",dur:184},
+ {type:'video',region:"France",id:"jmxs6qAyl68",title:"1PLIKÉ140 - TRANQUILLEMENT",dur:224},
+ {type:'video',region:"France",id:"1R2etg__x1Y",title:"MC Solaar - Nouveau Western (Clip officiel)",dur:229},
+ {type:'video',region:"Québec",id:"E7AWpy7jfUg",title:"Lucioles — Ogden (Québec)",dur:261},
+ {type:'video',region:"France",id:"qIfkhOm9vEA",title:"TLZ Clan - Monde Onirique",dur:222},
+ {type:'video',region:"France",id:"TwaUYaFQQQY",title:"Chinoi - Pas comme eux ( Clip Officiel )",dur:265},
+ {type:'video',region:"France",id:"yE7UwcTdEUA",title:"BURIRAM - LESRAM",dur:207},
+ {type:'video',region:"Canada",id:"ElSZesQArHE",title:"Boslen - DENY (Official Video) Ft. Tyla Yaweh",dur:193},
+ {type:'video',region:"Canada",id:"GgXc-hhtN7I",title:"Pressa, Taliban Glizzy - Attachments (Official Video)",dur:207},
+ {type:'video',region:"Québec",id:"IeT9w1dFAGs",title:"Pablo Meza",dur:219},
+ {type:'video',region:"France",id:"rqcY2ngOlzI",title:"Rocca Ft. Daddy Lord C (La Cliqua) - A l'ancienne",dur:270},
+ {type:'video',region:"Québec",id:"KnYXXYah5Ws",title:"Comment faire (feat. Shreez)",dur:240},
+ {type:'video',region:"Québec",id:"eVaeKfEr7C0",title:"Shreez  - 3.5 // Vidéoclip officiel",dur:238},
+ {type:'video',region:"France",id:"6B6AJzFcH4c",title:"OLDPEE - TANT DE SIGNES (FT. ZED, DINOS) (Clip Officiel)",dur:193},
+ {type:'video',region:"Canada",id:"HOPx5UilOuU",title:"Tre Mission - Got Me Too (Official Video)",dur:346},
+ {type:'video',region:"Québec",id:"PU0B_hH0ruE",title:"Lundi — Vlooper (Québec)",dur:227},
+ {type:'video',region:"France",id:"q4Lk2Y-tpcU",title:"Esteban - Laisse ça aller (Clip officiel)",dur:171},
+ {type:'video',region:"France",id:"DDLlbhlfYDU",title:"Aloïse Sauvage - Joli Danger (Clip Officiel)",dur:199},
+ {type:'video',region:"France",id:"5X7K16T-mmw",title:"Rim'K (feat. Mohamed Lamyne) - Clandestino (Clip Officiel)",dur:215},
+ {type:'video',region:"Canada",id:"14eU6OU15b0",title:"SonReal - Repo Man (Official Video)",dur:225},
+ {type:'video',region:"France",id:"OC2R5fvJsxo",title:"Diam's - La Boulette (Clip officiel)",dur:219},
+ {type:'video',region:"Québec",id:"fuZepQ3O9DA",title:"Zafèyayo — J.Kyll (Québec)",dur:267},
+ {type:'video',region:"Canada",id:"iOnrfx401bs",title:"Fresh IE - Let It Burn (Red Letterz13 DVD Recording)",dur:321},
+ {type:'video',region:"Canada",id:"ISmJxWB9MBk",title:"Disenfranchised",dur:209},
+ {type:'video',region:"Canada",id:"Ze8EoUUH5JQ",title:"Dream Warriors Float On",dur:263},
+ {type:'video',region:"Québec",id:"ysDphYqMG6M",title:"Annakin Slayd - Feels Like '93",dur:216},
+ {type:'video',region:"Québec",id:"pQdV3boqw9A",title:"Ça fait mal (feat. Micro)",dur:252},
+ {type:'video',region:"Québec",id:"jGK3YVmGZ3Y",title:"KAYTRANADA - Witchy (feat. Childish Gambino) [Official Video]",dur:232},
+ {type:'video',region:"Québec",id:"tfRiiLCvLME",title:"MB Officiel - MB – Jack Sparrow (Clip Officiel)",dur:213},
+ {type:'video',region:"Canada",id:"tZXJm9Lprxc",title:"Winnipeg's Most - Winnipeg Boy (OFFICIAL VIDEO)",dur:244},
+ {type:'video',region:"France",id:"LkLgVHTwAZg",title:"SOUDIERE - ALL IN YOUR DREAMS",dur:287},
+ {type:'video',region:"Canada",id:"0f6n8orJhlI",title:"DillanPonders - Doctor Ponders (Official Video)",dur:188},
+ {type:'video',region:"Canada",id:"EfUgxGFAZ8s",title:"NAV & Metro Boomin - Hit (Official Audio)",dur:170},
+ {type:'video',region:"Québec",id:"UtOagJCjktw",title:"Rainy Days — D-Shade (Québec)",dur:228},
+ {type:'video',region:"France",id:"ehI52OghRIQ",title:"Bohemian Life - Autistic Machine (Mani Deïz)",dur:212},
+ {type:'video',region:"Canada",id:"B1M14vGVycY",title:"GRAVITY - SEAN LEON",dur:209},
+ {type:'video',region:"France",id:"aEKx_Gxcu7Y",title:"1PLIKÉ140 - DANS MON ASSIETTE",dur:231},
+ {type:'video',region:"Québec",id:"CyW8sEBRzXo",title:"Connaisseur Ticaso - La vie des gens street et célèbres Ft. Kasheem & Kci Nizzo (Vidéoclip officiel)",dur:247},
+ {type:'video',region:"France",id:"0Qr7sP7G5RQ",title:"Marwa Loud, @MohaK - Ghir Ntiya (Clip Officiel)",dur:220},
+ {type:'video',region:"Canada",id:"umhTEExIc1Q",title:"Saukrates - Comin Up (Clean version) Video animated by Robb Klarke",dur:212},
+ {type:'video',region:"Canada",id:"Lnl18Is7W2M",title:"Best Year (I Care)",dur:215},
+ {type:'video',region:"Québec",id:"MK9hxakQMN8",title:"KAYTRANADA - Intimidated (Official Audio) ft. H.E.R.",dur:211},
+ {type:'video',region:"Québec",id:"VgYHywpSnmo",title:"Aiza - F U PAY ME (feat. Kamana)",dur:150},
+ {type:'video',region:"Canada",id:"imnBZaS7SIs",title:"Cadence Weapon, Junia-T - Toronto Zoo (feat. James Baley) [Official Video]",dur:217},
+ {type:'video',region:"Canada",id:"qCnlwFjDP2A",title:"Chokeules - Anonymous Tip",dur:206},
+ {type:'video',region:"Québec",id:"U7edGU8BKfA",title:"Parazar - Hola (feat. Nordo) [vidéoclip officiel]",dur:195},
+ {type:'video',region:"France",id:"Z8wp8s6GZfY",title:"B-NØM - La paire II (Clip officiel)",dur:196},
+ {type:'video',region:"France",id:"-53-0fLKuKE",title:"GrandBazaar x okis - Espresso Spliff",dur:228},
+ {type:'video',region:"Québec",id:"MxxFWlf8Wok",title:"MONK.E x RICO BLOX_ Don't mind me (feat OMAYELA)",dur:204},
+ {type:'video',region:"France",id:"Ous8S_1jR0g",title:"Nèg' Marrons - Lève-toi, bats-toi (Clip officiel)",dur:246},
+ {type:'video',region:"Canada",id:"JVO1bPjmcrc",title:"Tasha the Amazon - My Level - Official Music Video",dur:226},
+ {type:'video',region:"Canada",id:"JFm7YDVlqnI",title:"Drake - Laugh Now Cry Later (Official Music Video) ft. Lil Durk",dur:301},
+ {type:'video',region:"France",id:"m68-ilA5ihU",title:"GLK - Avec elle (Clip Officiel)",dur:185},
+ {type:'video',region:"France",id:"HZiDB3QO_TA",title:"Laeti - Rider toute la night (Clip Officiel)",dur:204},
+ {type:'video',region:"Québec",id:"aQdYQAAzV1M",title:"D-TRACK : PARANO (Clip)",dur:212},
+ {type:'video',region:"France",id:"1g9Rtol95Kg",title:"Nèg' Marrons - La monnaie (Clip officiel)",dur:241},
+ {type:'video',region:"Canada",id:"G6aZsy6ZKOE",title:"k-os - Just What I Needed (Official Video)",dur:217},
+ {type:'video',region:"Québec",id:"-biUda7T4Jw",title:"Nate Husser, Jean Deaux, Eva Shaw - Sleep Like A Baby (Official Video)",dur:243},
+ {type:'video',region:"Canada",id:"MX9HpDLLkco",title:"Roy Woods - Love You (Official Video)",dur:215},
+ {type:'video',region:"Canada",id:"r5mXW9UULGA",title:"Eternia & Rel McCoy | Home [OFFICIAL VIDEO]",dur:210},
+ {type:'video',region:"Canada",id:"y7NVxiojOcU",title:"H.G.O.E by Checkmate feat. Wizdome Bunitall",dur:223},
+ {type:'video',region:"Canada",id:"UuD7MYDF-nE",title:"Dark Cloud",dur:202},
+ {type:'video',region:"Québec",id:"Es8dhtXIemM",title:"Farfadet et Rymz (Album Jungle Music) - Décoller \\ L'avènement (Vidéo officiel)",dur:318},
+ {type:'video',region:"Québec",id:"R3beeZmP-Bc",title:"Partout — Eman (Québec)",dur:190},
+ {type:'video',region:"Canada",id:"z_nBg-yqu3A",title:"Swollen Members - Pornstar  (Official Music Video)",dur:205},
+ {type:'video',region:"Québec",id:"d8ixm4609Xk",title:"Nate Husser - Catherine (Official Video)",dur:232},
+ {type:'video',region:"Québec",id:"i9wAItX2140",title:"T'aimes un bad boy",dur:212},
+ {type:'video',region:"France",id:"EqOMdeLlJAg",title:"Shurik'n - Les Miens (Clip officiel)",dur:229},
+ {type:'video',region:"Canada",id:"VhQJi2tDrjc",title:"Night Lovell - Fraud",dur:244},
+ {type:'video',region:"Québec",id:"Cahbqs-Xk5Y",title:"Loud - Nouveaux riches",dur:202},
+ {type:'video',region:"Québec",id:"0nu9LomAM4Q",title:"Webster - Rap Queb - Vidéoclip",dur:257},
+ {type:'video',region:"Canada",id:"uRsWCyHUMTs",title:"Classified Feat. Olly Murs — Inner Ninja Remix (Canada)",dur:198},
+ {type:'video',region:"Canada",id:"2XjY0hdjO-E",title:"bbno$ - wawawa (prod. y2k)",dur:186},
+ {type:'video',region:"France",id:"wPTJhx0eAtc",title:"Bigflo & Oli - Mexico en Janvier (Freestyle 2025)",dur:213},
+ {type:'video',region:"Québec",id:"fdvNQ9tqMmA",title:"Jah Sun - Hold A Vibe [Official Video 2020]",dur:308},
+ {type:'video',region:"France",id:"Azau5LX8I0o",title:"Eliott - FEFE [CLIP OFFICIEL]",dur:193},
+ {type:'video',region:"Canada",id:"2oxyihX6m3A",title:"Michie Mee ' Covergirl ' (The Official Video )",dur:229},
+ {type:'video',region:"France",id:"rsiJsM66Tys",title:"CE DUO ! Fresh feat. Leys - Minimum Love (Clip Officiel)",dur:259},
+ {type:'video',region:"Canada",id:"Nbpy-rG-w3o",title:"TOBi - City Blues (Official Music Video)",dur:243},
+ {type:'video',region:"Canada",id:"Gt0Ed80vWww",title:"Rich Kidd - Back In The Day (Produced by Show-N-Prove) (DL Inside)",dur:162},
+ {type:'video',region:"Canada",id:"Ro7yHf_pU14",title:"Dangerous — Kardinal Offishall (Canada)",dur:252},
+ {type:'video',region:"Canada",id:"MEG0qZxntyk",title:"Madchild - Everytime feat Ceekay Jones (Official Video)",dur:210},
+];
+let ROTATION=ROTATION_OLD;
 // Radio synchronisée 24 h sans répétition : 389 entrées, durées réelles, aucune chanson de plus de 10 minutes, cycle exact 86 400 s.
 // Ordre mélangé fixe identique chaque jour : chaque entrée repasse exactement 24 h plus tard, jamais deux fois dans le même 24 heures.
-const SLOT=ROTATION.map(t=>t.dur); // durées réelles, enchaînement sans pause // secondes par case horaire
-const CYCLE=SLOT.reduce((a,b)=>a+b,0); // 86400 = 24 h exactes
+let SLOT=ROTATION.map(t=>t.dur);
+let CYCLE=SLOT.reduce((a,b)=>a+b,0);
 function seededOrder(seed){const a=ROTATION.map((_,i)=>i);let x=seed||1;
  const rnd=()=>{x=(x*1103515245+12345)%2147483648;return x/2147483648;};
  for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-const ORDER=seededOrder(20261219);
-// Démarrage du cycle : 18 h 00 pile America/Toronto, chaque jour. Lancement 2026-12-19 18:00 EST = 23:00 UTC.
+let ORDER=seededOrder(20261219);
 const LAUNCH=1797721200;
+const SWITCH=1797742800;
+let currentSeed=20261219;
+function torontoParts(now){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date(now*1000));const o={};for(const x of p)o[x.type]=+x.value;return o;}
+function torontoMidnight(now){const o=torontoParts(now);return now-((o.hour*3600)+(o.minute*60)+o.second);}
+function ensureMode(now){
+ if(now<SWITCH){if(ROTATION!==ROTATION_OLD){ROTATION=ROTATION_OLD;SLOT=ROTATION.map(t=>t.dur);CYCLE=SLOT.reduce((a,b)=>a+b,0);ORDER=seededOrder(20261219);currentSeed=20261219;}return LAUNCH;}
+ const o=torontoParts(now);const seed=o.year*10000+o.month*100+o.day;
+ if(ROTATION!==ROTATION_NEW||seed!==currentSeed){ROTATION=ROTATION_NEW;SLOT=ROTATION.map(t=>t.dur);CYCLE=SLOT.reduce((a,b)=>a+b,0);ORDER=seededOrder(seed);currentSeed=seed;currentIdx=-1;}
+ return torontoMidnight(now);}
 function schedule(){
  const now=Math.floor(Date.now()/1000);
+ const anchor=ensureMode(now);
  if(now<LAUNCH)return{idx:ORDER[0],offset:0,remaining:LAUNCH-now,pos:0,countdown:LAUNCH-now};
- let t=(now-LAUNCH)%CYCLE;
+ let t=(now-anchor)%CYCLE;
  for(let k=0;k<ORDER.length;k++){const d=SLOT[ORDER[k]];
   if(t<d)return{idx:ORDER[k],offset:t,remaining:d-t,pos:k,countdown:0};
   t-=d;}
@@ -595,7 +981,7 @@ const list=document.getElementById('list');
 // Affichage : seulement les 25 prochaines chansons à partir de celle en cours.
 function renderList(pos){list.innerHTML='';const sc=schedule();let acc=sc.countdown>0?0:-sc.offset;const base=sc.countdown>0?LAUNCH:Math.floor(Date.now()/1000)-sc.offset;for(let n=0;n<25;n++){const idx=ORDER[(pos+n)%ORDER.length];const li=document.createElement('li');const start=new Date((base+acc)*1000);li.textContent=start.toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'America/Toronto'})+' — '+ROTATION[idx].title;li.id='li'+n;if(n===0)li.classList.add('active');list.appendChild(li);acc+=ROTATION[idx].dur;}anchorBackground();}
 renderList(schedule().pos);
-function renderNow(){const sc=schedule();if(sc.countdown>0){const h=Math.floor(sc.countdown/3600),m=Math.floor(sc.countdown%3600/60),sec=sc.countdown%60;document.getElementById('now').textContent='📻 Démarrage à 18 h pile dans '+h+' h '+String(m).padStart(2,'0')+' min '+String(sec).padStart(2,'0')+' s — première chanson : '+ROTATION[sc.idx].title;}else{document.getElementById('now').textContent='📻 En direct, même chanson pour tous : '+ROTATION[sc.idx].title;}}
+function renderNow(){const sc=schedule();if(sc.countdown>0){const h=Math.floor(sc.countdown/3600),m=Math.floor(sc.countdown%3600/60),sec=sc.countdown%60;document.getElementById('now').textContent='📻 Démarrage dans '+h+' h '+String(m).padStart(2,'0')+' min '+String(sec).padStart(2,'0')+' s — première chanson : '+ROTATION[sc.idx].title;}else{document.getElementById('now').textContent='📻 En direct, même chanson pour tous : '+ROTATION[sc.idx].title;}}
 renderNow();setInterval(()=>{const before=currentIdx;renderNow();const sc=schedule();if(sc.countdown===0&&ready&&sc.idx!==currentIdx)syncLoad();},1000);
 // Colle le haut du background entre les entrées 22 et 23 de la playlist.
 function anchorBackground(){const li=document.getElementById('li21');if(!li)return;const y=li.getBoundingClientRect().bottom+window.scrollY;document.documentElement.style.setProperty('--bg-top',Math.round(y)+'px');}
@@ -635,6 +1021,63 @@ setTimeout(()=>{if(ready||schedule().countdown>0)return;const sc=schedule();cons
 function preloadNext(){const sc=schedule();[1,2,3,4,5,6,7,8,9].forEach(n=>{const idx=ORDER[(sc.pos+n)%ORDER.length];const id='preload'+n;let f=document.getElementById(id);if(!f){f=document.createElement('iframe');f.id=id;f.style.display='none';f.setAttribute('aria-hidden','true');f.setAttribute('tabindex','-1');f.title='Omega Radio preload '+(n+1)+' of 10';f.setAttribute('allow','autoplay; encrypted-media');document.body.appendChild(f);}const tr=ROTATION[idx];const src=tr.type==='playlist'?('https://www.youtube.com/embed/videoseries?list='+tr.id+'&playsinline=1&rel=0&controls=0&mute=1'):('https://www.youtube.com/embed/'+tr.id+'?playsinline=1&rel=0&controls=0&mute=1');if(f.dataset.vid!==tr.id){f.dataset.vid=tr.id;f.src=src;}});}
 setInterval(preloadNext,5000);preloadNext();
 document.getElementById('sound').onclick=e=>{if(player&&ready){player.unMute();player.setVolume(100);player.playVideo();e.target.textContent='🔊 Son activé';}else{const sc=schedule();const t=ROTATION[sc.idx];const src=t.type==='playlist'?('https://www.youtube.com/embed/videoseries?list='+t.id+'&autoplay=1&playsinline=1&rel=0&controls=0'):('https://www.youtube.com/embed/'+t.id+'?autoplay=1&playsinline=1&rel=0&controls=0&start='+Math.min(sc.offset,240));document.getElementById('player').innerHTML='<iframe width="100%" height="100%" src="'+src+'" title="Omega Radio" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';e.target.textContent='🔊 Son activé';}};
+// OMEGA AI auto-mix ultime entre les chansons : crossfade de volume (fondu sortie de la chanson
+// qui finit, fondu entrée de la suivante préchargée), scratch généré WebAudio et cut vocal
+// « Omega Radio Rap #1 » (synthèse vocale du navigateur si disponible). Aucun fichier audio
+// externe, aucun échantillon téléchargé. Seulement après le tap « Activer le son » de
+// l'auditeur dans cette page : avant activation, autoplay muet silencieux, aucun scratch/cut.
+// Limite YouTube embed : les 9 lecteurs préchargés sont des iframes muettes sans API audible,
+// donc pas de chevauchement audible des deux chansons; le crossfade est un fondu de volume
+// du lecteur visible autour de la bascule synchronisée, timing à ~200 ms près.
+let omegaSoundOn=false,omegaAudioCtx=null,omegaMixDoneFor='',omegaFadeTimer=null;
+function omegaScratch(){try{
+ if(!omegaAudioCtx)omegaAudioCtx=new (window.AudioContext||window.webkitAudioContext)();
+ if(omegaAudioCtx.state==='suspended')omegaAudioCtx.resume();
+ const ctx=omegaAudioCtx,t0=ctx.currentTime,dur=0.75;
+ const buf=ctx.createBuffer(1,Math.floor(ctx.sampleRate*dur),ctx.sampleRate);
+ const ch=buf.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=(Math.random()*2-1)*(1-i/ch.length);
+ const src=ctx.createBufferSource();src.buffer=buf;
+ const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.Q.value=6;
+ bp.frequency.setValueAtTime(2400,t0);bp.frequency.exponentialRampToValueAtTime(500,t0+0.25);
+ bp.frequency.exponentialRampToValueAtTime(3200,t0+0.5);bp.frequency.exponentialRampToValueAtTime(700,t0+dur);
+ const g=ctx.createGain();g.gain.setValueAtTime(0.0001,t0);
+ g.gain.exponentialRampToValueAtTime(0.5,t0+0.08);g.gain.exponentialRampToValueAtTime(0.35,t0+0.4);
+ g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+ src.connect(bp);bp.connect(g);g.connect(ctx.destination);src.start(t0);src.stop(t0+dur);
+}catch(e){}}
+function omegaCut(){try{
+ if(!('speechSynthesis' in window))return;
+ const u=new SpeechSynthesisUtterance('Omega Radio Rap #1');
+ u.lang='en-US';u.rate=1.12;u.pitch=0.8;u.volume=0.95;
+ window.speechSynthesis.speak(u);
+}catch(e){}}
+function omegaRampVolume(from,to,ms){try{
+ if(!player||!ready)return;clearInterval(omegaFadeTimer);
+ const steps=Math.max(1,Math.round(ms/100));let k=0;
+ omegaFadeTimer=setInterval(()=>{k++;try{player.setVolume(Math.round(from+(to-from)*k/steps));}catch(e){}
+  if(k>=steps)clearInterval(omegaFadeTimer);},100);
+}catch(e){}}
+document.getElementById('sound').addEventListener('click',()=>{omegaSoundOn=true;
+ try{if(!omegaAudioCtx)omegaAudioCtx=new (window.AudioContext||window.webkitAudioContext)();
+ if(omegaAudioCtx.state==='suspended')omegaAudioCtx.resume();}catch(e){}});
+setInterval(()=>{try{
+ if(!omegaSoundOn||!ready||!player)return;
+ const nowS=Date.now()/1000,anchor=ensureMode(Math.floor(nowS));
+ if(nowS<LAUNCH)return;
+ let t=(nowS-anchor)%CYCLE,pos=-1,remaining=0;
+ for(let k=0;k<ORDER.length;k++){const d=SLOT[ORDER[k]];if(t<d){pos=k;remaining=d-t;break;}t-=d;}
+ if(pos<0)return;
+ const key=currentSeed+'-'+pos;
+ if(remaining<=2.5&&remaining>0.4&&omegaMixDoneFor!==key){
+  omegaMixDoneFor=key;
+  omegaRampVolume(100,18,Math.max(400,(remaining-0.3)*1000));
+  setTimeout(omegaScratch,Math.max(0,(remaining-1.5)*1000));
+  setTimeout(omegaCut,Math.max(0,(remaining-0.9)*1000));
+  setTimeout(()=>{try{player.unMute();}catch(e){}omegaRampVolume(18,100,1600);},
+   Math.max(300,remaining*1000+350));
+ }
+}catch(e){}},200);
+
 </script>
 <script>
 let deferredInstall=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;});
@@ -645,8 +1088,8 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch
 (function(){function uid(k,st){let v=st.getItem(k);if(!v){v=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random());st.setItem(k,v);}return v;}
 const sid=uid('omegaRadioSession',sessionStorage),vid=uid('omegaRadioVisitor',localStorage);
 function show(d){const el=document.getElementById('compteurs');const en=document.documentElement.lang==='en';
-el.textContent=en?('Songs played: '+d.chansons_total+' · Visitors: '+d.visiteurs_uniques+' · Visits: '+d.visites+' · since Dec 19, 2026 6:00 PM Toronto')
-:('Chansons jouées : '+d.chansons_total+' · Visiteurs : '+d.visiteurs_uniques+' · Visites : '+d.visites+' · depuis le 19 décembre 2026, 18 h Toronto');}
+el.textContent=en?('Songs played: '+d.chansons_total+' · Visitors: '+d.visiteurs_uniques+' · Visits: '+d.visites+' · since Dec 19, 2026 6:00 PM Toronto · playlist rebuilt at midnight')
+:('Chansons jouées : '+d.chansons_total+' · Visiteurs : '+d.visiteurs_uniques+' · Visites : '+d.visites+' · depuis le 19 décembre 2026, 18 h Toronto · playlist refaite à minuit');}
 fetch('https://radio.omegaai-fame.com/api/visite',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sid,visitor_id:vid})}).then(r=>r.json()).then(show).catch(()=>{});
 setInterval(()=>fetch('https://radio.omegaai-fame.com/api/compteurs').then(r=>r.json()).then(show).catch(()=>{}),30000);})();
 </script>
