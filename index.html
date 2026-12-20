@@ -108,7 +108,7 @@ body::before{display:none!important}
 <div class="controls">
 <button id="sound">▶ Activer le son</button> <button id="install">⬇ Télécharger l'application</button><button id="share" class="alt" type="button"><span class="fr">Partager la radio</span><span class="en" hidden>Share the radio</span></button><span class="sub" id="sharehint" role="status" aria-live="polite" hidden></span><div class="sub" id="installhint" hidden>Chrome : menu ⋮ → Installer l'application. Lecture YouTube en ligne seulement.</div>
 </div>
-<p class="sub" id="regionstate"><span class="fr">📻 Que les hits Omega Radio — radio synchronisée : tous les utilisateurs écoutent la même chanson au même moment, impossible de skipper. Playlist du jour refaite à minuit par DJ Omega, environ 400 chansons par jour (443 entrées), cycle 24 h démarrant à minuit pile (America/Toronto), seulement les hits des Top 100 classés en grille 10 points (Technique et flow) des cinq régions : Québec 84, France 90, Canada 91, USA 91, World 87, durée égale par région. Mix ultime, ordre hyper analysé par DJ Omega : régions et artistes alternés sans bloc, auto-mix entre les chansons (crossfade de volume, scratch généré dans la page, cuts vocaux alternés « Omega Radio Rap #1 » et « Mix by Dj Omega », seulement après « Activer le son »). Transition spéciale : scratch DJ Omega dès 23 h 59 min 30 s sur la fin de la dernière chanson de 23 h jusqu'à minuit pile, puis cut « Nouvelle Playlist du Jour » à 00:00:00 et première chanson immédiatement. Aucune chanson de plus de 10 minutes, aucune répétition dans le cycle, enchaînement sans pause sur durées réelles, jamais de pause même sans auditeurs. Seulement les 25 prochaines chansons sont affichées. YouTube embed officiel seulement, aucun titre inventé.</span><span class="en" hidden>📻 Only hits, Omega Radio — synchronized radio: everyone hears the same song at the same time, no skipping. Daily playlist rebuilt at midnight by DJ Omega, about 400 songs per day (443 entries), 24 h cycle starting at midnight sharp (America/Toronto), only hits from the Top 100 rated on the 10-point grid (Technique and Flow) across five regions: Quebec 84, France 90, Canada 91, USA 91, World 87, equal duration per region. Ultimate mix, hyper-analyzed order by DJ Omega: regions and artists alternated with no blocks, auto-mix between songs (volume crossfade, in-page generated scratch, alternating vocal cuts “Omega Radio Rap #1” and “Mix by Dj Omega”, only after “Enable sound”). Special transition: DJ Omega scratch from 11:59:30 PM over the end of the last 11 PM song until midnight sharp, then “Nouvelle Playlist du Jour” cut at 00:00:00 and first song immediately. No song over 10 minutes, no repeat within the cycle, gapless playback on real durations, never pauses even with no listeners. Only the next 25 songs are shown. Official YouTube embeds only, no invented titles.</span></p>
+<p class="sub" id="regionstate"><span class="fr">📻 Que les hits Omega Radio — radio synchronisée : tous les utilisateurs écoutent la même chanson au même moment, impossible de skipper. Playlist du jour refaite à minuit par DJ Omega, environ 400 chansons par jour (443 entrées), cycle 24 h démarrant à minuit pile (America/Toronto), seulement les hits des Top 100 classés en grille 10 points (Technique et flow) des cinq régions : Québec 84, France 90, Canada 91, USA 91, World 87, durée égale par région. Mix ultime, ordre hyper analysé par DJ Omega : régions et artistes alternés sans bloc, auto-mix entre les chansons (crossfade de volume, scratch généré dans la page, cuts vocaux alternés « Omega Radio Rap #1 » et « Mix by Dj Omega », seulement après « Activer le son »). Transition spéciale : scratch DJ Omega dès 23 h 59 min 30 s sur la fin de la dernière chanson de 23 h, thème de 2001, l'Odyssée de l'espace (vidéo YouTube officielle Boston Pops, intégrée seulement) de 23 h 59 min 50 s à 00 h 00 min 05 s, puis cut « Nouvelle Playlist du Jour » à 00:00:05 et première chanson immédiatement. Aucune chanson de plus de 10 minutes, aucune répétition dans le cycle, enchaînement sans pause sur durées réelles, jamais de pause même sans auditeurs. Seulement les 25 prochaines chansons sont affichées. YouTube embed officiel seulement, aucun titre inventé.</span><span class="en" hidden>📻 Only hits, Omega Radio — synchronized radio: everyone hears the same song at the same time, no skipping. Daily playlist rebuilt at midnight by DJ Omega, about 400 songs per day (443 entries), 24 h cycle starting at midnight sharp (America/Toronto), only hits from the Top 100 rated on the 10-point grid (Technique and Flow) across five regions: Quebec 84, France 90, Canada 91, USA 91, World 87, equal duration per region. Ultimate mix, hyper-analyzed order by DJ Omega: regions and artists alternated with no blocks, auto-mix between songs (volume crossfade, in-page generated scratch, alternating vocal cuts “Omega Radio Rap #1” and “Mix by Dj Omega”, only after “Enable sound”). Special transition: DJ Omega scratch from 11:59:30 PM over the end of the last 11 PM song, 2001: A Space Odyssey theme (official Boston Pops YouTube video, embed only) from 11:59:50 PM to 12:00:05 AM, then “Nouvelle Playlist du Jour” cut at 00:00:05 and first song immediately. No song over 10 minutes, no repeat within the cycle, gapless playback on real durations, never pauses even with no listeners. Only the next 25 songs are shown. Official YouTube embeds only, no invented titles.</span></p>
 </section>
 <aside>
 <h2>25 prochaines chansons — playlist 24 h sans répétition</h2>
@@ -1063,6 +1063,7 @@ anchorBackground();window.addEventListener('resize',anchorBackground);window.add
 
 function syncLoad(){
  if(!ready||schedule().countdown>0)return;
+ if(window.__omegaThemeUntil&&Date.now()<window.__omegaThemeUntil)return;
  const sc=schedule();currentIdx=sc.idx;
  renderList(sc.pos);
  document.getElementById('now').textContent='📻 En direct, même chanson pour tous : '+ROTATION[sc.idx].title;
@@ -1163,11 +1164,33 @@ setInterval(()=>{try{
   omegaMidnightDoneFor=midKey;
   omegaRampVolume(100,15,Math.max(1000,(secToMid-1)*1000));
   for(let s=0;s<secToMid-1;s+=1.8)setTimeout(omegaScratch,s*1000);
-  setTimeout(()=>{omegaCut('Nouvelle Playlist du Jour');},Math.max(0,secToMid*1000-150));
-  setTimeout(()=>{try{player.unMute();}catch(e){}omegaRampVolume(15,100,1800);},secToMid*1000+400);
+  setTimeout(()=>{omegaCut('Nouvelle Playlist du Jour');},secToMid*1000+5000);
+  setTimeout(()=>{try{player.unMute();}catch(e){}omegaRampVolume(15,100,1800);},secToMid*1000+5400);
  }
 }catch(e){}},200);
-
+// Theme 2001, l'Odyssee de l'espace : 23:59:50 a 00:00:05 America/Toronto chaque jour,
+// video YouTube officielle Boston Pops (3v4gUNS3n5U, R. Strauss: 2001: A Space Odyssey,
+// embed verifie), debut/fin exacts startSeconds 0 / endSeconds 15, aucun telechargement.
+// Meme moment pour tous dans le lecteur visible; son seulement si l'auditeur a active le son.
+// A 00:00:05, cut Nouvelle Playlist du Jour puis premiere chanson a son offset synchronise.
+let omegaThemeDoneFor='';
+setInterval(()=>{try{
+ if(!ready||!player)return;
+ const nowS=Date.now()/1000,tp=torontoParts(Math.floor(nowS));
+ const secDay=tp.hour*3600+tp.minute*60+tp.second+(nowS-Math.floor(nowS));
+ const secToMid=86400-secDay,midKey=tp.year+'-'+tp.month+'-'+tp.day;
+ if(secToMid<=10&&secToMid>0&&omegaThemeDoneFor!==midKey){
+  omegaThemeDoneFor=midKey;
+  window.__omegaThemeUntil=Date.now()+secToMid*1000+5000;
+  const startAt=Math.max(0,10-secToMid);
+  try{player.loadVideoById({videoId:'3v4gUNS3n5U',startSeconds:startAt,endSeconds:15});
+   if(omegaSoundOn){player.unMute();player.setVolume(100);}else{player.mute();}
+   player.playVideo();}catch(e){}
+  setTimeout(()=>{window.__omegaThemeUntil=0;currentIdx=-1;syncLoad();
+   if(omegaSoundOn){try{player.unMute();player.setVolume(100);}catch(e){}}},
+   secToMid*1000+5000);
+ }
+}catch(e){}},200);
 </script>
 <script>
 let deferredInstall=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;});
