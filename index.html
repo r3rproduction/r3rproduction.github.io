@@ -105,7 +105,7 @@ body::before{display:none!important}
 <div class="playerwrap"><div id="player"></div></div>
 <div class="now" id="now">Chargement de la radio…</div><div class="sub" id="compteurs">Chansons jouées : … · Visiteurs : … · Visites : …</div>
 <div class="controls">
-<button id="sound">▶ Activer le son</button> <button id="install">⬇ Télécharger l'application</button><div class="sub" id="installhint" hidden>Chrome : menu ⋮ → Installer l'application. Lecture YouTube en ligne seulement.</div>
+<button id="sound">▶ Activer le son</button> <button id="install">⬇ Télécharger l'application</button><button id="share" class="alt" type="button"><span class="fr">Partager la radio</span><span class="en" hidden>Share the radio</span></button><span class="sub" id="sharehint" role="status" aria-live="polite" hidden></span><div class="sub" id="installhint" hidden>Chrome : menu ⋮ → Installer l'application. Lecture YouTube en ligne seulement.</div>
 </div>
 <p class="sub" id="regionstate">📻 Radio synchronisée : tous les utilisateurs écoutent la même chanson au même moment, impossible de skipper. Playlist complète de 24 h sans répétition : 389 entrées — Québec 167, USA 109, France 47, World 38, Canada 28. Aucune chanson de plus de 10 minutes, enchaînement sans pause sur durées réelles, cycle exact 24 h. Aucune chanson ne repasse deux fois dans le même 24 heures. Seulement les 25 prochaines chansons sont affichées. YouTube embed officiel seulement, aucun titre inventé.</p>
 </section>
@@ -650,6 +650,9 @@ el.textContent=en?('Songs played: '+d.chansons_total+' · Visitors: '+d.visiteur
 :('Chansons jouées : '+d.chansons_total+' · Visiteurs : '+d.visiteurs_uniques+' · Visites : '+d.visites+' · depuis le 19 décembre 2026, 18 h Toronto');}
 fetch('https://radio.omegaai-fame.com/api/visite',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sid,visitor_id:vid})}).then(r=>r.json()).then(show).catch(()=>{});
 setInterval(()=>fetch('https://radio.omegaai-fame.com/api/compteurs').then(r=>r.json()).then(show).catch(()=>{}),30000);})();
+</script>
+<script>
+document.getElementById('share').onclick=async()=>{const en=document.documentElement.lang==='en';const url='https://radio.omegaai-fame.com/';const hint=document.getElementById('sharehint');const show=m=>{hint.textContent=m;hint.hidden=false;setTimeout(()=>{hint.hidden=true;},5000);};if(navigator.share){try{await navigator.share({title:'Omega Radio',text:en?'Listen to Omega Radio: rap around the clock, 24/7.':'Écoute Omega Radio : le rap en continu, 24/24.',url:url});return;}catch(e){}}try{await navigator.clipboard.writeText(url);show(en?'Link copied':'Lien copié');}catch(e){show(url);}};
 </script>
 </body>
 </html>
