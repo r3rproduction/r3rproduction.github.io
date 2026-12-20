@@ -1106,19 +1106,38 @@ document.getElementById('sound').onclick=e=>{if(player&&ready){player.unMute();p
 // du lecteur visible autour de la bascule synchronisée, timing à ~200 ms près.
 let omegaSoundOn=false,omegaAudioCtx=null,omegaMixDoneFor='',omegaFadeTimer=null,omegaMidnightDoneFor='';
 function omegaScratch(vol){try{
+ // DJ Omega scratch ultime, objectif de Tedy : scratcher mieux que tous.
+ // Patterns generes WebAudio, aucun echantillon : baby scratches, chirps, flares
+ // et crab scratches rapides et complexes (patterns nommes par OMEGA AI),
+ // niveaux propres via compresseur, volume controle pour ne pas masquer la chanson.
  if(!omegaAudioCtx)omegaAudioCtx=new (window.AudioContext||window.webkitAudioContext)();
  if(omegaAudioCtx.state==='suspended')omegaAudioCtx.resume();
- const ctx=omegaAudioCtx,t0=ctx.currentTime,dur=0.75;
- const buf=ctx.createBuffer(1,Math.floor(ctx.sampleRate*dur),ctx.sampleRate);
- const ch=buf.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=(Math.random()*2-1)*(1-i/ch.length);
- const src=ctx.createBufferSource();src.buffer=buf;
- const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.Q.value=6;
- bp.frequency.setValueAtTime(2400,t0);bp.frequency.exponentialRampToValueAtTime(500,t0+0.25);
- bp.frequency.exponentialRampToValueAtTime(3200,t0+0.5);bp.frequency.exponentialRampToValueAtTime(700,t0+dur);
- const g=ctx.createGain();g.gain.setValueAtTime(0.0001,t0);
- g.gain.exponentialRampToValueAtTime(vol||0.5,t0+0.08);g.gain.exponentialRampToValueAtTime((vol||0.5)*0.7,t0+0.4);
- g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
- src.connect(bp);bp.connect(g);g.connect(ctx.destination);src.start(t0);src.stop(t0+dur);
+ const ctx=omegaAudioCtx,t0=ctx.currentTime+0.02,peak=vol||0.5;
+ const comp=ctx.createDynamicsCompressor();
+ comp.threshold.value=-12;comp.ratio.value=12;comp.attack.value=0.002;comp.release.value=0.12;
+ comp.connect(ctx.destination);
+ const dur=0.11,buf=ctx.createBuffer(1,Math.floor(ctx.sampleRate*dur),ctx.sampleRate);
+ const ch=buf.getChannelData(0);
+ for(let i=0;i<ch.length;i++){const p=i/ch.length;
+  ch[i]=(Math.random()*2-1)*Math.sin(Math.PI*p)*Math.sin(2*Math.PI*(3*p+p*p*9));}
+ // [decalage s, frequence depart, frequence arrivee, gain relatif, pan]
+ const pat=[[0,900,2600,0.9,-0.5],[0.13,2600,700,0.8,0.5],           // baby aller-retour
+  [0.27,700,3400,1,0],[0.36,3400,900,0.85,0.3],                     // chirp
+  [0.46,1200,3000,0.95,-0.3],[0.54,3000,1100,0.7,0.3],[0.62,1100,3200,0.95,0], // flare
+  [0.74,2400,800,0.8,-0.6],[0.81,800,2600,0.8,0.6],[0.88,2600,900,0.85,-0.4],[0.95,900,3600,1,0.4]]; // crab
+ for(const [off,f1,f2,g,pan] of pat){
+  const src=ctx.createBufferSource();src.buffer=buf;src.playbackRate.value=0.9+Math.random()*0.25;
+  const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.Q.value=7;
+  bp.frequency.setValueAtTime(f1,t0+off);
+  bp.frequency.exponentialRampToValueAtTime(Math.max(120,f2),t0+off+0.1);
+  const gn=ctx.createGain();gn.gain.setValueAtTime(0.0001,t0+off);
+  gn.gain.exponentialRampToValueAtTime(Math.max(0.001,peak*g),t0+off+0.02);
+  gn.gain.exponentialRampToValueAtTime(0.0001,t0+off+0.11);
+  let node=gn;
+  if(ctx.createStereoPanner){const pn=ctx.createStereoPanner();pn.pan.value=pan;gn.connect(pn);node=pn;}
+  src.connect(bp);bp.connect(gn);node.connect(comp);
+  src.start(t0+off);src.stop(t0+off+0.12);
+ }
 }catch(e){}}
 let omegaCutCount=0;
 function omegaCut(text){try{
