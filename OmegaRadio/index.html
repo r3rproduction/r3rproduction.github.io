@@ -1105,6 +1105,41 @@ document.getElementById('sound').onclick=e=>{if(player&&ready){player.unMute();p
 // donc pas de chevauchement audible des deux chansons; le crossfade est un fondu de volume
 // du lecteur visible autour de la bascule synchronisée, timing à ~200 ms près.
 let omegaSoundOn=false,omegaAudioCtx=null,omegaMixDoneFor='',omegaFadeTimer=null,omegaMidnightDoneFor='';
+let omegaFxGain=null,omegaDuckUntil=0,omegaDuckToken=0,omegaDuckTimer=null;
+// Correction de Tedy (2026-12-20) : prononcer « Omé-Ga Radio », deux syllabes
+// claires Omé-Ga (pas lettre par lettre), son clair et net, chaque syllabe
+// distincte, rythme pose. Texte affiche et partage inchanges : seule la
+// prononciation vocale des cuts DJ Omega change, FR et EN clair.
+function omegaFxDest(ctx){try{
+ if(!omegaFxGain){omegaFxGain=ctx.createGain();omegaFxGain.gain.value=1;omegaFxGain.connect(ctx.destination);}
+ return omegaFxGain;}catch(e){return ctx.destination;}}
+// Ducking exact : sous le cut vocal, musique du lecteur visible baissee a 12/100
+// et bus scratch/tadam baisse a 0,22 (gain maitre, agit aussi sur un scratch deja
+// en cours), fondes courts sans clic; remontee musique 12->100 en 900 ms et bus
+// FX 0,22->1 apres la fin reelle de la voix (onend/onerror), filet de securite
+// temporise si le navigateur ne renvoie pas onend. Niveau vocal constant 0,95,
+// aucune saturation ajoutee. Seulement apres activation du son par l'auditeur.
+function omegaDuckStart(estMs){try{
+ const token=++omegaDuckToken;
+ omegaDuckUntil=Date.now()+(estMs||4000);
+ clearTimeout(omegaDuckTimer);
+ omegaDuckTimer=setTimeout(()=>omegaDuckEnd(token),(estMs||4000)+1200);
+ if(omegaAudioCtx&&omegaFxGain){const t=omegaAudioCtx.currentTime;
+  omegaFxGain.gain.cancelScheduledValues(t);
+  omegaFxGain.gain.setTargetAtTime(0.22,t,0.08);}
+ if(typeof player!=='undefined'&&player&&ready){
+  let cur=100;try{cur=player.getVolume();}catch(e){}
+  omegaRampVolume(Math.max(12,cur),12,250);}
+ return token;}catch(e){return omegaDuckToken;}}
+function omegaDuckEnd(token){try{
+ if(token!==undefined&&token!==omegaDuckToken)return;
+ omegaDuckUntil=0;clearTimeout(omegaDuckTimer);
+ if(omegaAudioCtx&&omegaFxGain){const t=omegaAudioCtx.currentTime;
+  omegaFxGain.gain.cancelScheduledValues(t);
+  omegaFxGain.gain.setTargetAtTime(1,t,0.25);}
+ if(omegaSoundOn&&typeof player!=='undefined'&&player&&ready){
+  try{player.unMute();}catch(e){}
+  omegaRampVolume(12,100,900);}}catch(e){}}
 // Ordre permanent de Tedy (2026-12-20) : DJ Omega developpe son art du scratch en
 // continu chaque jour. Niveau du jour calcule par date America/Toronto :
 // 2026-12-20 = jour 1, niveau 1, puis +1 niveau chaque jour, sans plafond de niveau.
@@ -1123,7 +1158,7 @@ function omegaTadam(vol){try{
  if(omegaAudioCtx.state==='suspended')omegaAudioCtx.resume();
  const ctx=omegaAudioCtx,t0=ctx.currentTime+0.02,peak=vol||0.32;
  const comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=10;
- comp.attack.value=0.003;comp.release.value=0.18;comp.connect(ctx.destination);
+ comp.attack.value=0.003;comp.release.value=0.18;comp.connect(omegaFxDest(ctx));
  const notes=[261.63,329.63,392.0,523.25,659.25]; // do mi sol do mi : fanfare tadam
  notes.forEach((f,i)=>{
   const o=ctx.createOscillator();o.type='sawtooth';o.frequency.value=f;
@@ -1154,21 +1189,21 @@ function omegaScratch(vol,level){try{
  // (DJ Rectangle, DJ Premier, DJ Cut Killer) sans imiter ni copier leurs routines :
  // cuts alternes rapides,
  // echo-flanger, reverberation profonde, scratches en arpeggio. Aucune imitation.
- const dry=ctx.createGain();dry.gain.value=0.85;comp.connect(dry);dry.connect(ctx.destination);
+ const dry=ctx.createGain();dry.gain.value=0.85;comp.connect(dry);dry.connect(omegaFxDest(ctx));
  const echo=ctx.createDelay(1);echo.delayTime.value=0.16;
  const fb=ctx.createGain();fb.gain.value=0.38;
  const flfo=ctx.createOscillator();flfo.frequency.value=0.7;
  const flfoG=ctx.createGain();flfoG.gain.value=0.004;
  flfo.connect(flfoG);flfoG.connect(echo.delayTime);flfo.start(t0);flfo.stop(t0+2.2);
  const echoG=ctx.createGain();echoG.gain.value=0.28;
- comp.connect(echo);echo.connect(fb);fb.connect(echo);echo.connect(echoG);echoG.connect(ctx.destination);
+ comp.connect(echo);echo.connect(fb);fb.connect(echo);echo.connect(echoG);echoG.connect(omegaFxDest(ctx));
  const conv=ctx.createConvolver();
  const irLen=Math.floor(ctx.sampleRate*1.4),ir=ctx.createBuffer(2,irLen,ctx.sampleRate);
  for(let c=0;c<2;c++){const d=ir.getChannelData(c);
   for(let i=0;i<irLen;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/irLen,2.6);}
  conv.buffer=ir;
  const wet=ctx.createGain();wet.gain.value=0.22;
- comp.connect(conv);conv.connect(wet);wet.connect(ctx.destination);
+ comp.connect(conv);conv.connect(wet);wet.connect(omegaFxDest(ctx));
  const dur=0.11,buf=ctx.createBuffer(1,Math.floor(ctx.sampleRate*dur),ctx.sampleRate);
  const ch=buf.getChannelData(0);
  for(let i=0;i<ch.length;i++){const p=i/ch.length;
@@ -1205,31 +1240,48 @@ function omegaScratch(vol,level){try{
  }
 }catch(e){}}
 let omegaCutCount=0;
+// Prononciation vocale seulement (texte affiche/partage inchanges) :
+// FR « Omé-Ga Radio », deux syllabes claires et distinctes Omé-Ga, pas lettre
+// par lettre; EN Omega Radio clair et professionnel. #1 dit en toutes lettres.
+function omegaSpokenLabel(text,en){
+ let s=String(text);
+ if(en){s=s.replace(/#\s*1/g,'number one');}
+ else{s=s.replace(/#\s*1/g,'numéro un').replace(/Omega/g,'Omé-Ga');}
+ return s;}
 function omegaCut(text){try{
  if(!omegaSoundOn||!('speechSynthesis' in window))return;
  const en=document.documentElement.lang==='en';
- const label=text||(omegaCutCount++%2===0
-  ?(en?'Omega Radio Rap number one':'Omega Radio Rap numéro un')
-  :(en?'Mix by DJ Omega':'Mix par DJ Omega'));
+ const label=text?omegaSpokenLabel(text,en):(omegaCutCount++%2===0
+  ?(en?'Omega Radio Rap, number one':'Omé-Ga Radio, Rap, numéro un')
+  :(en?'Mix by DJ Omega':'Mix par DJ Omé-Ga'));
  const u=new SpeechSynthesisUtterance(label);
- // Voix masculine claire et grave FR/EN, narrative professionnelle : inspiration
- // du ton de Steve Fame seulement, plus professionnelle, aucune imitation vocale
- // trompeuse de Steve Fame. Parle seulement apres activation du son par l'auditeur.
- u.lang=text?(en?'en-US':'fr-CA'):(en?'en-US':'fr-CA');
- u.rate=0.95;u.pitch=0.55;u.volume=0.95;
+ // Voix masculine claire et grave FR/EN, narrative professionnelle, rythme
+ // pose sans precipitation, niveau constant sans saturation : inspiration du
+ // ton de Steve Fame seulement, plus professionnelle, aucune imitation vocale
+ // trompeuse de Steve Fame. Parle seulement apres activation du son.
+ u.lang=en?'en-US':'fr-CA';
+ u.rate=en?0.84:0.85;u.pitch=0.6;u.volume=0.95;
  try{const vs=window.speechSynthesis.getVoices();
-  const deep=vs.find(v=>v.lang&&v.lang.indexOf(u.lang.slice(0,2))===0&&/male|homme|paul|thomas|daniel|david|george/i.test(v.name))
+  const deep=vs.find(v=>v.lang&&v.lang.indexOf(u.lang.slice(0,2))===0&&/male|homme|paul|thomas|henri|jacques|nicolas|mathieu|antoine|daniel|david|george|james|christopher|eric/i.test(v.name))
    ||vs.find(v=>v.lang&&v.lang.indexOf(u.lang.slice(0,2))===0);
   if(deep)u.voice=deep;}catch(e){}
+ // Fond musical/scratch baisse sous le cut, remonte apres la voix reelle.
+ const estMs=Math.max(2200,Math.min(11000,900+label.length*82));
+ const token=omegaDuckStart(estMs);
+ u.onend=()=>omegaDuckEnd(token);
+ u.onerror=()=>omegaDuckEnd(token);
  window.speechSynthesis.speak(u);
 }catch(e){}}
 function omegaRampVolume(from,to,ms){try{
  if(!player||!ready)return;clearInterval(omegaFadeTimer);
  const steps=Math.max(1,Math.round(ms/100));let k=0;
- omegaFadeTimer=setInterval(()=>{k++;try{player.setVolume(Math.round(from+(to-from)*k/steps));}catch(e){}
+ omegaFadeTimer=setInterval(()=>{k++;try{let v=Math.round(from+(to-from)*k/steps);
+   if(Date.now()<omegaDuckUntil)v=Math.min(v,14); // fond baisse sous le cut vocal
+   player.setVolume(v);}catch(e){}
   if(k>=steps)clearInterval(omegaFadeTimer);},100);
 }catch(e){}}
 document.getElementById('sound').addEventListener('click',()=>{omegaSoundOn=true;
+ try{if('speechSynthesis' in window)window.speechSynthesis.getVoices();}catch(e){}
  try{if(!omegaAudioCtx)omegaAudioCtx=new (window.AudioContext||window.webkitAudioContext)();
  if(omegaAudioCtx.state==='suspended')omegaAudioCtx.resume();}catch(e){}});
 setInterval(()=>{try{
@@ -1243,7 +1295,7 @@ setInterval(()=>{try{
  if(remaining<=2.5&&remaining>0.4&&omegaMixDoneFor!==key){
   omegaMixDoneFor=key;
   omegaRampVolume(100,18,Math.max(400,(remaining-0.3)*1000));
-  setTimeout(()=>omegaScratch(0.38,0.45),Math.max(0,(remaining-2.2)*1000));setTimeout(()=>omegaScratch(0.5,0.85),Math.max(0,(remaining-0.9)*1000));
+  setTimeout(()=>omegaScratch(0.38,0.45),Math.max(0,(remaining-2.2)*1000));setTimeout(()=>omegaScratch(0.5,0.85),Math.max(0,(remaining-1.55)*1000));
   setTimeout(omegaCut,Math.max(0,(remaining-0.9)*1000));
   setTimeout(()=>omegaTadam(0.16),Math.max(0,remaining*1000-60)); // tadam final genere de la transition
   setTimeout(()=>{try{player.unMute();}catch(e){}omegaRampVolume(18,100,1600);},
