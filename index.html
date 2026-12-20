@@ -1105,6 +1105,41 @@ document.getElementById('sound').onclick=e=>{if(player&&ready){player.unMute();p
 // donc pas de chevauchement audible des deux chansons; le crossfade est un fondu de volume
 // du lecteur visible autour de la bascule synchronisée, timing à ~200 ms près.
 let omegaSoundOn=false,omegaAudioCtx=null,omegaMixDoneFor='',omegaFadeTimer=null,omegaMidnightDoneFor='';
+// Ordre permanent de Tedy (2026-12-20) : DJ Omega developpe son art du scratch en
+// continu chaque jour. Niveau du jour calcule par date America/Toronto :
+// 2026-12-20 = jour 1, niveau 1, puis +1 niveau chaque jour, sans plafond de niveau.
+// Tempo, densite et complexite montent en continu (bonus asymptotique sur le son
+// pour rester musical et ne jamais masquer la chanson). Style signature original
+// inspire de DJ Rectangle, DJ Premier et DJ Cut Killer, sans copier leurs routines.
+// Confirmation OMEGA AI 2026-12-20 : niveau 1 le 2026-12-20, +1 chaque jour.
+function omegaScratchDay(){try{const tp=torontoParts(Math.floor(Date.now()/1000));
+ const days=Math.floor((Date.UTC(tp.year,tp.month-1,tp.day)-Date.UTC(2026,11,20))/86400000);
+ return Math.max(1,days+1);}catch(e){return 1;}}
+function omegaScratchMastery(day){return 1-Math.exp(-(day||omegaScratchDay())/45);}
+// Tadam final genere WebAudio (accord cuivre synthetique), aucun echantillon telecharge.
+function omegaTadam(vol){try{
+ if(!omegaSoundOn)return;
+ if(!omegaAudioCtx)omegaAudioCtx=new (window.AudioContext||window.webkitAudioContext)();
+ if(omegaAudioCtx.state==='suspended')omegaAudioCtx.resume();
+ const ctx=omegaAudioCtx,t0=ctx.currentTime+0.02,peak=vol||0.32;
+ const comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=10;
+ comp.attack.value=0.003;comp.release.value=0.18;comp.connect(ctx.destination);
+ const notes=[261.63,329.63,392.0,523.25,659.25]; // do mi sol do mi : fanfare tadam
+ notes.forEach((f,i)=>{
+  const o=ctx.createOscillator();o.type='sawtooth';o.frequency.value=f;
+  const o2=ctx.createOscillator();o2.type='triangle';o2.frequency.value=f*2;
+  const fl=ctx.createBiquadFilter();fl.type='lowpass';fl.Q.value=1.2;
+  fl.frequency.setValueAtTime(900,t0);fl.frequency.exponentialRampToValueAtTime(3200,t0+0.09);
+  fl.frequency.exponentialRampToValueAtTime(1400,t0+0.85);
+  const g=ctx.createGain();const at=t0+i*0.035;
+  g.gain.setValueAtTime(0.0001,at);
+  g.gain.exponentialRampToValueAtTime(peak/(1+i*0.55),at+0.045);
+  g.gain.setValueAtTime(peak/(1+i*0.55),at+0.42);
+  g.gain.exponentialRampToValueAtTime(0.0001,at+0.95);
+  o.connect(fl);o2.connect(fl);fl.connect(g);g.connect(comp);
+  o.start(at);o2.start(at);o.stop(at+1.0);o2.stop(at+1.0);
+ });
+}catch(e){}}
 function omegaScratch(vol,level){try{
  // DJ Omega scratch ultime, objectif de Tedy : scratcher mieux que tous.
  // Patterns generes WebAudio, aucun echantillon : baby scratches, chirps, flares
@@ -1147,7 +1182,12 @@ function omegaScratch(vol,level){try{
  // Upgrade en continu : niveau 0->1 = patterns plus rapides, denses et complexes,
  // montee progressive en intensite du debut a la fin de la transition.
  const lv=Math.max(0,Math.min(1,level===undefined?0.5:level));
- const tempo=0.65+lv*0.9, reps=lv>0.75?2:1;
+ // Montee quotidienne continue : jour 1 = niveau 1 (2026-12-20), +1/jour.
+ // Bonus tempo jusqu'a +55 %, densite et complexite croissantes, gain plafonne.
+ const day=omegaScratchDay(), mastery=omegaScratchMastery(day);
+ const tempo=(0.65+lv*0.9)*(1+mastery*0.55), reps=(lv>0.75||day>=7)?2:1;
+ const extra=Math.min(10,day); // notes d'arpeggio signature ajoutees avec les jours
+ for(let x=0;x<extra;x++)pat.push([1.42+x*0.055,900+x*260,2600+x*180,0.72+Math.min(0.28,x*0.03),x%2?0.55:-0.55]);
  for(let rep=0;rep<reps;rep++)
  for(const [off0,f1,f2,g,pan] of pat){
   const off=(off0+rep*1.45)/tempo;
@@ -1166,13 +1206,17 @@ function omegaScratch(vol,level){try{
 }catch(e){}}
 let omegaCutCount=0;
 function omegaCut(text){try{
- if(!('speechSynthesis' in window))return;
- const label=text||(omegaCutCount++%2===0?'Omega Radio Rap #1':'Mix by Dj Omega');
+ if(!omegaSoundOn||!('speechSynthesis' in window))return;
+ const en=document.documentElement.lang==='en';
+ const label=text||(omegaCutCount++%2===0
+  ?(en?'Omega Radio Rap number one':'Omega Radio Rap numéro un')
+  :(en?'Mix by DJ Omega':'Mix par DJ Omega'));
  const u=new SpeechSynthesisUtterance(label);
- // Voix grave, narrative professionnelle profonde FR/EN : ton radio pro clair,
- // pose et profond, diction nette, niveau constant sans saturation.
- u.lang=label.indexOf('Nouvelle Playlist')===0?'fr-CA':'en-US';
- u.rate=0.92;u.pitch=0.35;u.volume=0.95;
+ // Voix masculine claire et grave FR/EN, narrative professionnelle : inspiration
+ // du ton de Steve Fame seulement, plus professionnelle, aucune imitation vocale
+ // trompeuse de Steve Fame. Parle seulement apres activation du son par l'auditeur.
+ u.lang=text?(en?'en-US':'fr-CA'):(en?'en-US':'fr-CA');
+ u.rate=0.95;u.pitch=0.55;u.volume=0.95;
  try{const vs=window.speechSynthesis.getVoices();
   const deep=vs.find(v=>v.lang&&v.lang.indexOf(u.lang.slice(0,2))===0&&/male|homme|paul|thomas|daniel|david|george/i.test(v.name))
    ||vs.find(v=>v.lang&&v.lang.indexOf(u.lang.slice(0,2))===0);
@@ -1201,6 +1245,7 @@ setInterval(()=>{try{
   omegaRampVolume(100,18,Math.max(400,(remaining-0.3)*1000));
   setTimeout(()=>omegaScratch(0.38,0.45),Math.max(0,(remaining-2.2)*1000));setTimeout(()=>omegaScratch(0.5,0.85),Math.max(0,(remaining-0.9)*1000));
   setTimeout(omegaCut,Math.max(0,(remaining-0.9)*1000));
+  setTimeout(()=>omegaTadam(0.16),Math.max(0,remaining*1000-60)); // tadam final genere de la transition
   setTimeout(()=>{try{player.unMute();}catch(e){}omegaRampVolume(18,100,1600);},
    Math.max(300,remaining*1000+350));
  }
@@ -1215,7 +1260,8 @@ setInterval(()=>{try{
   omegaMidnightDoneFor=midKey;
   omegaRampVolume(100,15,Math.max(1000,(secToMid-1)*1000));
   for(let s=0;s<secToMid-1;s+=1.4){const lv=s/Math.max(1,secToMid);setTimeout(()=>omegaScratch(0.3+lv*0.25,lv),s*1000);}
-  setTimeout(()=>{omegaCut('Nouvelle Playlist du Jour, Omega Radio Rap #1, Mix by Dj Omega, que les hits Omega Radio !');},secToMid*1000+5000);
+  setTimeout(()=>{omegaCut(document.documentElement.lang==='en'?'New Playlist of the Day, Omega Radio Rap number one, Mix by DJ Omega, only hits, Omega Radio!':'Nouvelle Playlist du Jour, Omega Radio Rap #1, Mix by Dj Omega, que les hits Omega Radio !');},secToMid*1000+5000);
+  setTimeout(()=>omegaTadam(0.34),Math.max(0,secToMid*1000-40)); // tadam de fanfare a minuit pile, genere
   setTimeout(()=>{try{player.unMute();}catch(e){}omegaRampVolume(15,100,1800);},secToMid*1000+5400);
  }
 }catch(e){}},200);
@@ -1259,6 +1305,12 @@ fetch('https://radio.omegaai-fame.com/api/visite',{method:'POST',headers:{'Conte
 setInterval(()=>fetch('https://radio.omegaai-fame.com/api/compteurs').then(r=>r.json()).then(show).catch(()=>{}),30000);})();
 </script>
 <script>
+// Niveau de scratch du jour affiche dans la ligne DJ Omega existante (texte seul,
+// apparence verrouillee inchangee) : jour 1 = 2026-12-20, +1 niveau chaque jour.
+try{const djDay=omegaScratchDay();const djEl=document.getElementById('djomega');
+ if(djEl){const frS=djEl.querySelector('.fr'),enS=djEl.querySelector('.en');
+  if(frS)frS.textContent+=' · art du scratch en développement continu : niveau '+djDay+' aujourd’hui (+1 chaque jour), tadam final généré';
+  if(enS)enS.textContent+=' · scratch art in continuous development: level '+djDay+' today (+1 every day), generated final tadam';}}catch(e){}
 document.getElementById('share').onclick=async()=>{const en=document.documentElement.lang==='en';const url='https://radio.omegaai-fame.com/';const hint=document.getElementById('sharehint');const show=m=>{hint.textContent=m;hint.hidden=false;setTimeout(()=>{hint.hidden=true;},5000);};if(navigator.share){try{await navigator.share({title:'Omega Radio',text:en?'Only hits, Omega Radio — DJ Omega, about 400 songs a day, rap around the clock, 24/7.':'Que les hits Omega Radio — DJ Omega, environ 400 chansons par jour, le rap en continu, 24/24.',url:url});return;}catch(e){}}try{await navigator.clipboard.writeText(url);show(en?'Link copied':'Lien copié');}catch(e){show(url);}};
 </script>
 <script>
