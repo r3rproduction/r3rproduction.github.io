@@ -653,5 +653,21 @@ setInterval(()=>fetch('https://radio.omegaai-fame.com/api/compteurs').then(r=>r.
 <script>
 document.getElementById('share').onclick=async()=>{const en=document.documentElement.lang==='en';const url='https://radio.omegaai-fame.com/';const hint=document.getElementById('sharehint');const show=m=>{hint.textContent=m;hint.hidden=false;setTimeout(()=>{hint.hidden=true;},5000);};if(navigator.share){try{await navigator.share({title:'Omega Radio',text:en?'Listen to Omega Radio: rap around the clock, 24/7.':'Écoute Omega Radio : le rap en continu, 24/24.',url:url});return;}catch(e){}}try{await navigator.clipboard.writeText(url);show(en?'Link copied':'Lien copié');}catch(e){show(url);}};
 </script>
+<script>
+// Son en arrière-plan au maximum permis : session média système + reprise synchronisée au retour. Aucun contournement YouTube/Chrome.
+(function(){let soundOn=false;try{soundOn=sessionStorage.getItem('omegaRadioSoundOn')==='1';}catch(e){}
+const soundBtn=document.getElementById('sound');if(soundBtn)soundBtn.addEventListener('click',()=>{soundOn=true;try{sessionStorage.setItem('omegaRadioSoundOn','1');}catch(e){}updateMedia();});
+function currentTitle(){try{const sc=schedule();return ROTATION[sc.idx].title||'Omega Radio';}catch(e){return 'Omega Radio';}}
+function updateMedia(){if(!('mediaSession' in navigator))return;const full=currentTitle();const parts=full.split(' — ');const title=parts[0]||'Omega Radio';const artist=parts.length>1?parts.slice(1).join(' — '):'Omega Radio';
+try{navigator.mediaSession.metadata=new MediaMetadata({title:title,artist:artist,album:'Omega Radio',artwork:[{src:'https://radio.omegaai-fame.com/icon-512.png',sizes:'512x512',type:'image/png'},{src:'https://radio.omegaai-fame.com/icon-192.png',sizes:'192x192',type:'image/png'}]});}catch(e){}
+try{const st=(typeof player!=='undefined'&&player&&ready)?player.getPlayerState():-1;navigator.mediaSession.playbackState=(st===1||st===3)?'playing':'paused';}catch(e){}}
+function resumeSync(){try{if(typeof player==='undefined'||!player||!ready)return;const sc=schedule();if(sc.countdown>0)return;if(sc.idx!==currentIdx){syncLoad();}else{player.playVideo();}if(soundOn){setTimeout(()=>{try{player.unMute();player.setVolume(100);player.playVideo();}catch(e){}},900);}}catch(e){}updateMedia();}
+if('mediaSession' in navigator){try{navigator.mediaSession.setActionHandler('play',()=>{resumeSync();});}catch(e){}
+try{navigator.mediaSession.setActionHandler('pause',()=>{try{if(player&&ready)player.pauseVideo();}catch(e){}updateMedia();});}catch(e){}
+['nexttrack','previoustrack','seekbackward','seekforward','seekto'].forEach(a=>{try{navigator.mediaSession.setActionHandler(a,null);}catch(e){}});}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)resumeSync();});
+window.addEventListener('pageshow',resumeSync);window.addEventListener('focus',resumeSync);
+setInterval(updateMedia,5000);updateMedia();})();
+</script>
 </body>
 </html>
