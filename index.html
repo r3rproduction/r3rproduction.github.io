@@ -102,6 +102,15 @@ body::before{display:none!important}
 .region{scroll-margin-top:136px}
 .card{content-visibility:auto;contain-intrinsic-size:auto 340px}
 @media(max-width:900px){.region{scroll-margin-top:88px}.cards .menu button{white-space:nowrap}}
+
+/* Cartes 13600 : recherche + affichage progressif, palette verrouillée */
+.cards-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.cards-tools input{flex:1 1 260px;min-width:0;background:#0a0a0a;color:#fff;border:1px solid #c9a227;border-radius:999px;padding:12px 18px;font-size:1rem}
+.cards-tools input::placeholder{color:#d9d9d9}
+.cards-tools button{flex:0 0 auto}
+.cards-status{flex:1 1 100%;margin:0;color:#ffd166;font-weight:700}
+.cards-sentinel{height:2px}
+@media(max-width:900px){.cards-tools input{flex-basis:100%}.cards-tools button{flex:1 1 140px;padding:12px 10px}}
 </style>
 </head>
 <body>
@@ -129,47 +138,52 @@ body::before{display:none!important}
 <h2 class="fr">Cartes des rappeurs — OMEGA AI</h2>
 <h2 class="en" hidden>Rapper cards — OMEGA AI</h2>
 <nav class="menu" aria-label="Cartes">
-<button class="alt" type="button" data-region="quebec" aria-pressed="true" onclick="showSection('quebec')"><span class="fr">Québec</span><span class="en" hidden>Quebec</span> · Top 500</button>
-<button class="alt" type="button" data-region="canada" aria-pressed="false" onclick="showSection('canada')">Canada · Top 1000</button>
-<button class="alt" type="button" data-region="usa" aria-pressed="false" onclick="showSection('usa')"><span class="fr">États-Unis</span><span class="en" hidden>United States</span> · Top 20000</button>
-<button class="alt" type="button" data-region="france" aria-pressed="false" onclick="showSection('france')">France · Top 7500</button>
-<button class="alt" type="button" data-region="world" aria-pressed="false" onclick="showSection('world')">World · Top 7000</button>
+<button class="alt" type="button" data-region="quebec" aria-pressed="true" onclick="showSection('quebec')"><span class="fr">Québec · 501 cartes</span><span class="en" hidden>Quebec · 501 cards</span></button>
+<button class="alt" type="button" data-region="canada" aria-pressed="false" onclick="showSection('canada')"><span class="fr">Canada · 1000 cartes</span><span class="en" hidden>Canada · 1000 cards</span></button>
+<button class="alt" type="button" data-region="usa" aria-pressed="false" onclick="showSection('usa')"><span class="fr">États-Unis · 5000 cartes</span><span class="en" hidden>United States · 5000 cards</span></button>
+<button class="alt" type="button" data-region="france" aria-pressed="false" onclick="showSection('france')"><span class="fr">France · 4599 cartes</span><span class="en" hidden>France · 4599 cards</span></button>
+<button class="alt" type="button" data-region="world" aria-pressed="false" onclick="showSection('world')"><span class="fr">World · 2500 cartes</span><span class="en" hidden>World · 2500 cards</span></button>
 <button class="alt" onclick="setLang('fr')">Français</button>
 <button class="alt" onclick="setLang('en')">English</button>
 </nav>
-<p class="fr cards-note">Notes subjectives OMEGA AI, faits documentés seulement, mêmes notes en français et en anglais. Cartes produites : 13 600/13 600 cartes (Québec 501, Canada 1000, États-Unis 5000, France 4599, World 2500), dont 13 600 en grille 10 points. Total final : 13 600 cartes, arrêt. Cartes bâties par lots, aucun nom inventé.</p>
-<p class="en cards-note" hidden>Subjective OMEGA AI ratings, documented facts only, same ratings in French and English. Cards produced: 13,600/13,600 cards (Quebec 501, Canada 1000, United States 5000, France 4599, World 2500), including 13,600 in the 10-point grid. Final total: 13,600 cards, stop. Cards built in batches, no invented names.</p>
+<p class="fr cards-note">Notes subjectives OMEGA AI, faits documentés seulement, mêmes notes en français et en anglais. Total final : 13 600 cartes = Québec 501 + Canada 1000 + États-Unis 5000 + France 4599 + World 2500. 13 600/13 600 en grille 10 points, arrêt. Cartes bâties par lots, aucun nom inventé.</p>
+<p class="en cards-note" hidden>Subjective OMEGA AI ratings, documented facts only, same ratings in French and English. Final total: 13,600 cards = Quebec 501 + Canada 1000 + United States 5000 + France 4599 + World 2500. 13,600/13,600 in the 10-point grid, stop. Cards built in batches, no invented names.</p>
 
 <div class="region" id="sec-quebec">
-<h3 class="fr">Québec — Top 500 · 501 cartes</h3>
-<h3 class="en" hidden>Quebec — Top 500 · 501 cards</h3>
+<h3 class="fr">Québec — 501 cartes</h3>
+<h3 class="en" hidden>Quebec — 501 cards</h3>
 <div class="grid" data-cartes="quebec"></div>
+</div>
 
 <div class="region" id="sec-canada" hidden>
-<h3>Canada — Top 1000</h3>
+<h3 class="fr">Canada — 1000 cartes</h3><h3 class="en" hidden>Canada — 1000 cards</h3>
 <p class="fr">Registre Canada bâti par lots. Estimation OMEGA : 5 000 rappeurs actifs au Canada. Aucun nom inventé, humains seulement.</p>
 <p class="en" hidden>Canada registry built in batches. OMEGA estimate: 5,000 active rappers in Canada. No invented names, humans only.</p>
-<h3 class="fr">Canada — positions 1 à 50 sur 1000</h3><h3 class="en" hidden>Canada — positions 1 to 50 of 1000</h3><div class="grid" data-cartes="canada"></div>
+<h3 class="fr">Canada — positions 1 à 1000 sur 1000</h3><h3 class="en" hidden>Canada — positions 1 to 1000 of 1000</h3><div class="grid" data-cartes="canada"></div>
+</div>
 
 <div class="region" id="sec-usa" hidden>
-<h3 class="fr">États-Unis — Top 20000 · 5000 cartes</h3>
-<h3 class="en" hidden>United States — Top 20000 · 5000 cards</h3>
-<h3 class="fr">États-Unis — Top 100 classé 10 points Technique et flow</h3><h3 class="en" hidden>United States — Top 100 ranked 10 points Technique and Flow</h3>
+<h3 class="fr">États-Unis — 5000 cartes</h3>
+<h3 class="en" hidden>United States — 5000 cards</h3>
+<h3 class="fr">États-Unis — positions 1 à 5000 sur 5000</h3><h3 class="en" hidden>United States — positions 1 to 5000 of 5000</h3>
 <p class="fr">Registre documenté 12004/20000, cartes par lots. Estimation OMEGA : 20 000 rappeurs actifs aux États-Unis.</p>
 <p class="en" hidden>Documented registry 12004/20000, cards in batches. OMEGA estimate: 20,000 active rappers in the United States.</p>
 <div class="grid" data-cartes="usa"></div>
+</div>
 
 <div class="region" id="sec-france" hidden>
-<h3 class="fr">France — Top 7500 · 4599 cartes</h3><h3 class="en" hidden>France — Top 7500 · 4599 cards</h3>
-<h3 class="fr">France — positions 1 à 2100 sur 7500</h3><h3 class="en" hidden>France — positions 1 to 2100 of 7500</h3><div class="grid" data-cartes="france"></div>
+<h3 class="fr">France — 4599 cartes</h3><h3 class="en" hidden>France — 4599 cards</h3>
+<h3 class="fr">France — positions 1 à 4599 sur 4599</h3><h3 class="en" hidden>France — positions 1 to 4599 of 4599</h3><div class="grid" data-cartes="france"></div>
+</div>
 
 <div class="region" id="sec-world" hidden>
-<h3 class="fr">World — Top 7000 · 2500 cartes</h3>
-<h3 class="en" hidden>World — Top 7000 · 2500 cards</h3>
-<h3 class="fr">World — Top 100 classé 10 points Technique et flow</h3><h3 class="en" hidden>World — Top 100 ranked 10 points Technique and Flow</h3>
+<h3 class="fr">World — 2500 cartes</h3>
+<h3 class="en" hidden>World — 2500 cards</h3>
+<h3 class="fr">World — positions 1 à 2500 sur 2500</h3><h3 class="en" hidden>World — positions 1 to 2500 of 2500</h3>
 <p class="fr">Rappeurs hors Québec, Canada, États-Unis et France seulement, noms documentés/sourcés, aucun nom inventé.</p>
 <p class="en" hidden>Rappers outside Quebec, Canada, the United States and France only, documented/sourced names, no invented names.</p>
 <div class="grid" data-cartes="world"></div>
+</div>
 </section>
 <script>
 // Corrections 2026-12-20 : regions 5/5 rang 1 premier, vue par defaut Quebec ou
@@ -1638,13 +1652,207 @@ window.addEventListener('pageshow',resumeSync);window.addEventListener('focus',r
 setInterval(updateMedia,5000);updateMedia();})();
 </script>
 <script>
-document.querySelectorAll('[data-cartes]').forEach(function(g){
-  fetch('/cartes-'+g.dataset.cartes+'.html').then(function(r){return r.text()}).then(function(h){
-    g.innerHTML=h;
-    var lang=document.documentElement.lang||'fr';
-    if(typeof setLang==='function') setLang(lang);
-  }).catch(function(){});
-});
+// Cartes Omega Radio 2026-12-21 : les 13 600 cartes sont toutes accessibles.
+// Chargement d'une region seulement au clic, depuis l'adresse canonique des
+// fragments (le miroir radio.omegaai-fame.com ne les sert pas en local),
+// affichage par lots de 100 au defilement ou au bouton, recherche sur toutes
+// les cartes de la region, bouton pour tout afficher sans figer le mobile.
+(function(){
+  var BASE='https://r3rproduction.github.io/cartes-';
+  var EXPECTED={quebec:501,canada:1000,usa:5000,france:4599,world:2500};
+  var BATCH=100;
+  var states={};
+
+  function isEn(){return document.documentElement.lang==='en';}
+  function fmt(n){return n.toLocaleString(isEn()?'en-US':'fr-CA');}
+  function norm(t){
+    return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  }
+  function applyLang(scope){
+    var en=isEn();
+    scope.querySelectorAll('.fr').forEach(function(e){e.hidden=en;});
+    scope.querySelectorAll('.en').forEach(function(e){e.hidden=!en;});
+  }
+
+  function makeTools(region,grid){
+    var tools=document.createElement('div');
+    tools.className='cards-tools';
+    tools.setAttribute('data-cartes-tools',region);
+    var input=document.createElement('input');
+    input.type='search';
+    input.autocomplete='off';
+    input.setAttribute('data-cartes-search',region);
+    var more=document.createElement('button');
+    more.type='button'; more.className='alt';
+    more.setAttribute('data-cartes-more',region);
+    var all=document.createElement('button');
+    all.type='button';
+    all.setAttribute('data-cartes-all',region);
+    var status=document.createElement('p');
+    status.className='cards-status';
+    status.setAttribute('role','status');
+    status.setAttribute('aria-live','polite');
+    status.setAttribute('data-cartes-status',region);
+    tools.appendChild(input); tools.appendChild(more); tools.appendChild(all); tools.appendChild(status);
+    grid.parentNode.insertBefore(tools,grid);
+    var sentinel=document.createElement('div');
+    sentinel.className='cards-sentinel';
+    sentinel.setAttribute('data-cartes-sentinel',region);
+    grid.parentNode.insertBefore(sentinel,grid.nextSibling);
+    return {tools:tools,input:input,more:more,all:all,status:status,sentinel:sentinel};
+  }
+
+  function labels(st){
+    var en=isEn();
+    st.ui.input.placeholder=en?'Search all cards in this region…':'Rechercher dans toutes les cartes de cette région…';
+    st.ui.input.setAttribute('aria-label',st.ui.input.placeholder);
+    st.ui.more.textContent=en?'Show 100 more':'Afficher 100 de plus';
+    st.ui.all.textContent=en?'Show all cards':'Tout afficher';
+    updateStatus(st);
+  }
+
+  function updateStatus(st){
+    if(!st.ui)return;
+    var en=isEn();
+    if(st.error){
+      st.ui.status.textContent=en?'Cards could not load. Tap the region button again to retry.':'Les cartes n’ont pas pu charger. Touchez encore le bouton de la région pour réessayer.';
+    }else if(!st.loaded){
+      st.ui.status.textContent=en?'Loading cards…':'Chargement des cartes…';
+    }else if(st.query){
+      st.ui.status.textContent=en
+        ? fmt(st.shown)+' / '+fmt(st.filtered.length)+' matching cards shown · '+fmt(st.cards.length)+' cards in this region'
+        : fmt(st.shown)+' / '+fmt(st.filtered.length)+' cartes trouvées affichées · '+fmt(st.cards.length)+' cartes dans cette région';
+    }else{
+      st.ui.status.textContent=en
+        ? fmt(st.shown)+' / '+fmt(st.cards.length)+' cards shown'
+        : fmt(st.shown)+' / '+fmt(st.cards.length)+' cartes affichées';
+    }
+    var done=st.loaded&&st.shown>=st.filtered.length;
+    st.ui.more.disabled=!st.loaded||done||!!st.renderingAll;
+    st.ui.all.disabled=!st.loaded||done||!!st.renderingAll;
+    st.ui.more.hidden=done;
+    st.ui.all.hidden=done;
+  }
+
+  function renderBatch(st,count){
+    if(!st.loaded)return 0;
+    var next=Math.min(st.filtered.length,st.shown+(count||BATCH));
+    if(next<=st.shown){updateStatus(st);return 0;}
+    var html=st.filtered.slice(st.shown,next).map(function(c){return c.html;}).join('');
+    var before=st.grid.children.length;
+    st.grid.insertAdjacentHTML('beforeend',html);
+    var added=next-st.shown;
+    st.shown=next;
+    Array.prototype.slice.call(st.grid.children,before).forEach(applyLang);
+    updateStatus(st);
+    return added;
+  }
+
+  function resetRender(st){
+    st.renderingAll=false;
+    st.shown=0;
+    st.grid.innerHTML='';
+    renderBatch(st,BATCH);
+  }
+
+  function showAll(st){
+    if(!st.loaded||st.renderingAll)return;
+    st.renderingAll=true;
+    updateStatus(st);
+    function step(){
+      if(!st.renderingAll)return;
+      renderBatch(st,250);
+      if(st.shown<st.filtered.length){
+        setTimeout(step,16);
+      }else{
+        st.renderingAll=false;
+        updateStatus(st);
+      }
+    }
+    step();
+  }
+
+  function setup(region){
+    if(states[region])return states[region];
+    var grid=document.querySelector('[data-cartes="'+region+'"]');
+    if(!grid)return null;
+    var st={region:region,grid:grid,cards:[],filtered:[],shown:0,query:'',loaded:false,loading:false,error:false,renderingAll:false};
+    st.ui=makeTools(region,grid);
+    states[region]=st;
+    labels(st);
+    var timer=null;
+    st.ui.input.addEventListener('input',function(){
+      clearTimeout(timer);
+      timer=setTimeout(function(){
+        st.query=norm(st.ui.input.value.trim());
+        st.filtered=st.query?st.cards.filter(function(c){return c.text.indexOf(st.query)>=0;}):st.cards;
+        if(st.loaded)resetRender(st);else updateStatus(st);
+      },150);
+    });
+    st.ui.more.addEventListener('click',function(){renderBatch(st,BATCH);});
+    st.ui.all.addEventListener('click',function(){showAll(st);});
+    if('IntersectionObserver' in window){
+      st.observer=new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting&&st.loaded&&!st.renderingAll&&st.shown<st.filtered.length){
+            renderBatch(st,BATCH);
+          }
+        });
+      },{rootMargin:'900px 0px'});
+      st.observer.observe(st.ui.sentinel);
+    }
+    return st;
+  }
+
+  function attempt(url){
+    return fetch(url,{cache:'no-cache'}).then(function(r){
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      return r.text();
+    });
+  }
+
+  window.loadCartes=function(region){
+    var st=setup(region);
+    if(!st||st.loaded||st.loading)return;
+    st.loading=true; st.error=false; updateStatus(st);
+    var version='?v=13600-20261221';
+    attempt('cartes-'+region+'.html'+version).catch(function(){
+      return attempt(BASE+region+'.html'+version);
+    }).catch(function(){
+      return attempt('/cartes-'+region+'.html'+version);
+    }).then(function(h){
+      var doc=new DOMParser().parseFromString(h,'text/html');
+      var nodes=Array.prototype.slice.call(doc.querySelectorAll('article.card'));
+      st.cards=nodes.map(function(node){
+        return {html:node.outerHTML,text:norm(node.textContent)};
+      });
+      st.filtered=st.query?st.cards.filter(function(c){return c.text.indexOf(st.query)>=0;}):st.cards;
+      st.loaded=true; st.loading=false;
+      st.grid.dataset.loaded='1';
+      st.grid.dataset.count=String(st.cards.length);
+      st.grid.dataset.expected=String(EXPECTED[region]||st.cards.length);
+      resetRender(st);
+    }).catch(function(){
+      st.loading=false; st.error=true; updateStatus(st);
+    });
+  };
+
+  var originalShow=window.showSection;
+  window.showSection=function(id,opts){
+    if(typeof originalShow==='function')originalShow(id,opts);
+    window.loadCartes(id);
+  };
+  window.addEventListener('omega-lang',function(){
+    Object.keys(states).forEach(function(region){
+      var st=states[region];
+      labels(st);
+      if(st.loaded)applyLang(st.grid);
+    });
+  });
+  // Prepare controls for every region without downloading every fragment.
+  ['quebec','canada','usa','france','world'].forEach(setup);
+  window.loadCartes(window.__omegaRegion||'quebec');
+})();
 </script>
 </body>
 </html>
