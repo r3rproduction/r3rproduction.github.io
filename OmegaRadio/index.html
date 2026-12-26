@@ -1457,6 +1457,66 @@ function omegaScratch(vol,level){try{
   src2.start(at);src2.stop(at+0.36);
  }
 }catch(e){}}
+
+// Nouvelles parties scratch du mix DJ OMEGA 3 min (Steve, 2026-12-26) :
+// 36 parties scratch seulement (18 ouvertures + 18 fills du nouveau mix,
+// sans beat), 2,4 s chacune, plus les 6 nouveaux cuts vocaux du mix
+// (chacun suivi de 4 pow), dans un seul sprite MP3.
+// Rotation deterministe entre les chansons : la transition apres la chanson
+// en position pos joue la partie (pos mod 36)+1, donc meme partie au meme
+// moment pour tous, aucun skip. Charge seulement apres « Activer le son »
+// (donnees mobiles protegees); repli scratch genere si pas encore charge.
+// Transition speciale de minuit et intro 4 min horaire inchangees.
+const OMEGA_NEW_SCRATCH_SRC='https://videos.omegaai-fame.com/omega-radio-new-scratches.mp3?v=20261226a';
+const OMEGA_NEW_SCRATCH_PARTS=36,OMEGA_NEW_SCRATCH_SLOT=2.5,OMEGA_NEW_SCRATCH_DUR=2.4;
+let omegaNewScratchBuffer=null,omegaNewScratchLoading=false,omegaNewScratchFailed=false;
+window.__omegaNewScratches={parts:OMEGA_NEW_SCRATCH_PARTS,vocalCuts:6,src:OMEGA_NEW_SCRATCH_SRC,ready:false,last:0,lastVocal:0};
+const OMEGA_NEW_VOCAL_OFFSET=90,OMEGA_NEW_VOCAL_SLOT=8;
+const OMEGA_NEW_VOCAL_DURS=[7.557,5.771,5.866,6.088,5.759,5.430];
+function omegaLoadNewScratches(){try{
+ if(omegaNewScratchBuffer||omegaNewScratchLoading||omegaNewScratchFailed)return;
+ if(!omegaAudioCtx)omegaAudioCtx=new (window.AudioContext||window.webkitAudioContext)();
+ if(omegaAudioCtx.state==='suspended')omegaAudioCtx.resume();
+ omegaNewScratchLoading=true;
+ fetch(OMEGA_NEW_SCRATCH_SRC,{credentials:'omit'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer();})
+ .then(ab=>omegaAudioCtx.decodeAudioData(ab.slice(0)))
+ .then(buf=>{omegaNewScratchBuffer=buf;omegaNewScratchLoading=false;window.__omegaNewScratches.ready=true;})
+ .catch(()=>{omegaNewScratchLoading=false;omegaNewScratchFailed=true;});
+}catch(e){omegaNewScratchFailed=true;}}
+function omegaNewScratch(pos){try{
+ if(!omegaSoundOn)return false;
+ omegaLoadNewScratches();
+ if(!omegaNewScratchBuffer||!omegaAudioCtx)return false;
+ if(omegaAudioCtx.state==='suspended')omegaAudioCtx.resume();
+ const part=((pos%OMEGA_NEW_SCRATCH_PARTS)+OMEGA_NEW_SCRATCH_PARTS)%OMEGA_NEW_SCRATCH_PARTS;
+ const ctx=omegaAudioCtx,src=ctx.createBufferSource();src.buffer=omegaNewScratchBuffer;
+ const comp=ctx.createDynamicsCompressor();comp.threshold.value=-12;comp.ratio.value=12;
+ comp.attack.value=0.002;comp.release.value=0.12;
+ const g=ctx.createGain();g.gain.value=0.9;
+ src.connect(comp);comp.connect(g);g.connect(omegaFxDest(ctx));
+ src.start(ctx.currentTime+0.02,part*OMEGA_NEW_SCRATCH_SLOT,OMEGA_NEW_SCRATCH_DUR);
+ window.__omegaNewScratches.last=part+1;
+ return true;
+}catch(e){return false;}}
+
+function omegaNewVocalCut(pos){try{
+ if(!omegaSoundOn)return false;
+ omegaLoadNewScratches();
+ if(!omegaNewScratchBuffer||!omegaAudioCtx)return false;
+ if(omegaAudioCtx.state==='suspended')omegaAudioCtx.resume();
+ const part=((pos%6)+6)%6,dur=OMEGA_NEW_VOCAL_DURS[part];
+ const ctx=omegaAudioCtx,src=ctx.createBufferSource();src.buffer=omegaNewScratchBuffer;
+ const comp=ctx.createDynamicsCompressor();comp.threshold.value=-12;comp.ratio.value=12;
+ comp.attack.value=0.002;comp.release.value=0.12;
+ const g=ctx.createGain();g.gain.value=0.95;
+ src.connect(comp);comp.connect(g);g.connect(omegaFxDest(ctx));
+ const token=omegaDuckStart(Math.round(dur*1000)+300);
+ src.start(ctx.currentTime+0.02,OMEGA_NEW_VOCAL_OFFSET+part*OMEGA_NEW_VOCAL_SLOT,dur);
+ setTimeout(()=>omegaDuckEnd(token),Math.round(dur*1000)+350);
+ window.__omegaNewScratches.lastVocal=part+1;
+ return true;
+}catch(e){return false;}}
+document.getElementById('sound').addEventListener('click',omegaLoadNewScratches);
 let omegaCutCount=0;
 // Decision Tedy 2026-12-20 : cut diffusee en anglais seulement, en francais comme
 // en anglais. Texte affiche, slogan, partage et interface restent FR/EN selon le
@@ -1546,11 +1606,11 @@ setInterval(()=>{try{
  const key=currentSeed+'-'+pos;
  const tpNear=torontoParts(Math.floor(nowS));
  const secToMidNear=86400-(tpNear.hour*3600+tpNear.minute*60+tpNear.second);
- if(remaining<=2.5&&remaining>0.4&&omegaMixDoneFor!==key&&secToMidNear>35){ // transition minuit dediee, pas d'auto-mix a 23:59:57
+ if(remaining<=3.0&&remaining>0.4&&omegaMixDoneFor!==key&&secToMidNear>35){ // transition minuit dediee, pas d'auto-mix a 23:59:57
   omegaMixDoneFor=key;
   omegaRampVolume(100,18,Math.max(400,(remaining-0.3)*1000));
-  setTimeout(()=>omegaScratch(0.38,0.45),Math.max(0,(remaining-2.2)*1000));setTimeout(()=>omegaScratch(0.5,0.85),Math.max(0,(remaining-1.55)*1000));
-  setTimeout(omegaCut,Math.max(0,(remaining-0.9)*1000));
+  setTimeout(()=>{if(!omegaNewScratch(pos)){omegaScratch(0.38,0.45);setTimeout(()=>omegaScratch(0.5,0.85),650);}},Math.max(0,(remaining-2.45)*1000));
+  setTimeout(()=>{if(!omegaNewVocalCut(pos))omegaCut();},Math.max(0,remaining*1000+50));
   setTimeout(()=>omegaTadam(0.16),Math.max(0,remaining*1000-60)); // tadam final genere de la transition
   setTimeout(()=>{try{player.unMute();}catch(e){}omegaRampVolume(18,100,1600);},
    Math.max(300,remaining*1000+350));
