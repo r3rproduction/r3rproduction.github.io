@@ -122,7 +122,7 @@ body::before{display:none!important}
 </header>
 <main>
 <section>
-<div class="playerwrap"><div id="player"></div><video id="omega-pub" playsinline muted preload="none" disablepictureinpicture aria-label="OMEGA RADIO — #1 Rap Radio — DJ OMEGA, One Minute Scratch of the Night"></video></div>
+<div class="playerwrap"><div id="player"></div><video id="omega-pub" playsinline muted preload="none" disablepictureinpicture aria-label="OMEGA RADIO — #1 Rap Radio — DJ OMEGA, 4 Min Introduction, Cuts Separated Perfectly"></video></div>
 <div class="sub" id="djomega" style="color:#d4af37;font-size:.9rem;margin-top:8px"><span class="fr">🎧 DJ Omega — Que les hits Omega Radio · mix ultime par OMEGA AI : ordre des chansons hyper analysé, auto-mix, scratch et cuts « Omega Radio Rap #1 » / « Mix by Dj Omega »</span><span class="en" hidden>🎧 DJ Omega — Only hits, Omega Radio · ultimate mix by OMEGA AI: hyper-analyzed song order, auto-mix, scratch and “Omega Radio Rap #1” / “Mix by Dj Omega” cuts</span></div>
 <div class="now" id="now">Chargement de la radio…</div><div class="sub" id="compteurs">Chansons jouées : … · Visiteurs : … · Visites : …</div>
 <div class="controls">
@@ -1165,7 +1165,7 @@ const list=document.getElementById('list');
 // Affichage : seulement les 25 prochaines chansons à partir de celle en cours.
 function renderList(pos){list.innerHTML='';const sc=schedule();let acc=sc.countdown>0?0:-sc.offset;const base=sc.countdown>0?LAUNCH:Math.floor(Date.now()/1000)-sc.offset;for(let n=0;n<25;n++){const idx=ORDER[(pos+n)%ORDER.length];const li=document.createElement('li');const start=new Date((base+acc)*1000);li.textContent=start.toLocaleTimeString(document.documentElement.lang==='en'?'en-CA':'fr-CA',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'America/Toronto'})+' — '+ROTATION[idx].title;li.id='li'+n;if(n===0)li.classList.add('active');list.appendChild(li);acc+=ROTATION[idx].dur;}anchorBackground();}
 renderList(schedule().pos);
-function renderNow(){const sc=schedule();const en=document.documentElement.lang==='en';if(window.__omegaPubActive){document.getElementById('now').textContent=(en?'📻 DJ OMEGA pub — #1 Rap Radio: ':'📻 Pub DJ OMEGA — #1 Rap Radio : ')+'daddy proud son zikazikazik scratch talent continue DJ OMEGA yo';return;}if(sc.countdown>0){const h=Math.floor(sc.countdown/3600),m=Math.floor(sc.countdown%3600/60),sec=sc.countdown%60;document.getElementById('now').textContent=en?('📻 Starting in '+h+' h '+String(m).padStart(2,'0')+' min '+String(sec).padStart(2,'0')+' s — first song: '+ROTATION[sc.idx].title):('📻 Démarrage dans '+h+' h '+String(m).padStart(2,'0')+' min '+String(sec).padStart(2,'0')+' s — première chanson : '+ROTATION[sc.idx].title);}else{document.getElementById('now').textContent=(en?'📻 Live, same song for everyone: ':'📻 En direct, même chanson pour tous : ')+ROTATION[sc.idx].title;}}
+function renderNow(){const sc=schedule();const en=document.documentElement.lang==='en';if(window.__omegaPubActive){document.getElementById('now').textContent=(en?'📻 DJ OMEGA intro 4 min — #1 Rap Radio: ':'📻 Intro DJ OMEGA 4 min — #1 Rap Radio : ')+'daddy proud son zikazikazik scratch talent continue DJ OMEGA yo';return;}if(sc.countdown>0){const h=Math.floor(sc.countdown/3600),m=Math.floor(sc.countdown%3600/60),sec=sc.countdown%60;document.getElementById('now').textContent=en?('📻 Starting in '+h+' h '+String(m).padStart(2,'0')+' min '+String(sec).padStart(2,'0')+' s — first song: '+ROTATION[sc.idx].title):('📻 Démarrage dans '+h+' h '+String(m).padStart(2,'0')+' min '+String(sec).padStart(2,'0')+' s — première chanson : '+ROTATION[sc.idx].title);}else{document.getElementById('now').textContent=(en?'📻 Live, same song for everyone: ':'📻 En direct, même chanson pour tous : ')+ROTATION[sc.idx].title;}}
 window.addEventListener('omega-lang',function(){renderNow();renderList(schedule().pos);});
 renderNow();setInterval(()=>{const before=currentIdx;renderNow();const sc=schedule();if(sc.countdown===0&&ready&&sc.idx!==currentIdx)syncLoad();},1000);
 // Colle le haut du background entre les entrées 22 et 23 de la playlist.
@@ -1858,8 +1858,8 @@ setInterval(updateMedia,5000);updateMedia();})();
 </script>
 
 <script>
-// Pub DJ OMEGA en rotation (Steve, 2026-12-26) : « One Minute Scratch of the Night »
-// 60 s, 23 fois par jour, départ sur la fin de chanson la plus proche de chaque
+// Intro DJ OMEGA en rotation (Steve, 2026-12-26) : « 4 Min Introduction — Cuts Separated Perfectly »
+// 240 s, 24 cuts séparés sans chevauchement, 23 fois par jour, départ sur la fin de chanson la plus proche de chaque
 // heure pile (01 h à 23 h America/Toronto, jamais à minuit : transition spéciale
 // intacte). Même pub au même moment pour tous, aucun skip, aucun contrôle.
 // Playlist intacte : 443 chansons Top 100 grille 10 points, ordre du jour,
@@ -1867,9 +1867,9 @@ setInterval(updateMedia,5000);updateMedia();})();
 // ne bouge pas; après la pub, la radio rejoint la chanson en cours à son offset
 // synchronisé. Phrase exacte de Steve affichée dans la pub et la ligne en direct.
 (function(){
-  var PUB_SRC='https://videos.omegaai-fame.com/omega-radio-pub-scratch-night.mp4?v=20261226';
-  var PUB_POSTER='https://videos.omegaai-fame.com/omega-radio-pub-scratch-night-poster.jpg?v=20261226';
-  var PUB_DUR=60;
+  var PUB_SRC='https://videos.omegaai-fame.com/omega-radio-intro-4min.mp4?v=20261226b';
+  var PUB_POSTER='https://videos.omegaai-fame.com/omega-radio-intro-4min-poster.jpg?v=20261226b';
+  var PUB_DUR=240;
   var video=document.getElementById('omega-pub');
   if(!video)return;
   var cacheKey='',windows=[],activeStart=0,failedStart=0;
