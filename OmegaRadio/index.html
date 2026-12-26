@@ -23,6 +23,7 @@ main{display:grid;grid-template-columns:1fr 340px;gap:16px;padding:16px;max-widt
 @media(max-width:900px){main{grid-template-columns:1fr}}
 .playerwrap{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;border:1px solid #3a3a3a}
 #player{position:absolute;inset:0;width:100%;height:100%}
+#omega-pub{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;display:none;z-index:5}
 .controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 button{background:#c9a227;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-size:1rem;font-weight:700;cursor:pointer}
 button.alt{background:#141414;color:#ffffff;border:1px solid #8a7326}
@@ -121,7 +122,7 @@ body::before{display:none!important}
 </header>
 <main>
 <section>
-<div class="playerwrap"><div id="player"></div></div>
+<div class="playerwrap"><div id="player"></div><video id="omega-pub" playsinline muted preload="none" disablepictureinpicture aria-label="OMEGA RADIO — #1 Rap Radio — DJ OMEGA, One Minute Scratch of the Night"></video></div>
 <div class="sub" id="djomega" style="color:#d4af37;font-size:.9rem;margin-top:8px"><span class="fr">🎧 DJ Omega — Que les hits Omega Radio · mix ultime par OMEGA AI : ordre des chansons hyper analysé, auto-mix, scratch et cuts « Omega Radio Rap #1 » / « Mix by Dj Omega »</span><span class="en" hidden>🎧 DJ Omega — Only hits, Omega Radio · ultimate mix by OMEGA AI: hyper-analyzed song order, auto-mix, scratch and “Omega Radio Rap #1” / “Mix by Dj Omega” cuts</span></div>
 <div class="now" id="now">Chargement de la radio…</div><div class="sub" id="compteurs">Chansons jouées : … · Visiteurs : … · Visites : …</div>
 <div class="controls">
@@ -1164,7 +1165,7 @@ const list=document.getElementById('list');
 // Affichage : seulement les 25 prochaines chansons à partir de celle en cours.
 function renderList(pos){list.innerHTML='';const sc=schedule();let acc=sc.countdown>0?0:-sc.offset;const base=sc.countdown>0?LAUNCH:Math.floor(Date.now()/1000)-sc.offset;for(let n=0;n<25;n++){const idx=ORDER[(pos+n)%ORDER.length];const li=document.createElement('li');const start=new Date((base+acc)*1000);li.textContent=start.toLocaleTimeString(document.documentElement.lang==='en'?'en-CA':'fr-CA',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'America/Toronto'})+' — '+ROTATION[idx].title;li.id='li'+n;if(n===0)li.classList.add('active');list.appendChild(li);acc+=ROTATION[idx].dur;}anchorBackground();}
 renderList(schedule().pos);
-function renderNow(){const sc=schedule();const en=document.documentElement.lang==='en';if(sc.countdown>0){const h=Math.floor(sc.countdown/3600),m=Math.floor(sc.countdown%3600/60),sec=sc.countdown%60;document.getElementById('now').textContent=en?('📻 Starting in '+h+' h '+String(m).padStart(2,'0')+' min '+String(sec).padStart(2,'0')+' s — first song: '+ROTATION[sc.idx].title):('📻 Démarrage dans '+h+' h '+String(m).padStart(2,'0')+' min '+String(sec).padStart(2,'0')+' s — première chanson : '+ROTATION[sc.idx].title);}else{document.getElementById('now').textContent=(en?'📻 Live, same song for everyone: ':'📻 En direct, même chanson pour tous : ')+ROTATION[sc.idx].title;}}
+function renderNow(){const sc=schedule();const en=document.documentElement.lang==='en';if(window.__omegaPubActive){document.getElementById('now').textContent=(en?'📻 DJ OMEGA pub — #1 Rap Radio: ':'📻 Pub DJ OMEGA — #1 Rap Radio : ')+'daddy proud son zikazikazik scratch talent continue DJ OMEGA yo';return;}if(sc.countdown>0){const h=Math.floor(sc.countdown/3600),m=Math.floor(sc.countdown%3600/60),sec=sc.countdown%60;document.getElementById('now').textContent=en?('📻 Starting in '+h+' h '+String(m).padStart(2,'0')+' min '+String(sec).padStart(2,'0')+' s — first song: '+ROTATION[sc.idx].title):('📻 Démarrage dans '+h+' h '+String(m).padStart(2,'0')+' min '+String(sec).padStart(2,'0')+' s — première chanson : '+ROTATION[sc.idx].title);}else{document.getElementById('now').textContent=(en?'📻 Live, same song for everyone: ':'📻 En direct, même chanson pour tous : ')+ROTATION[sc.idx].title;}}
 window.addEventListener('omega-lang',function(){renderNow();renderList(schedule().pos);});
 renderNow();setInterval(()=>{const before=currentIdx;renderNow();const sc=schedule();if(sc.countdown===0&&ready&&sc.idx!==currentIdx)syncLoad();},1000);
 // Colle le haut du background entre les entrées 22 et 23 de la playlist.
@@ -1172,6 +1173,7 @@ function anchorBackground(){const li=document.getElementById('li21');if(!li)retu
 anchorBackground();window.addEventListener('resize',anchorBackground);window.addEventListener('load',anchorBackground);
 
 function syncLoad(){
+ if(window.__omegaPubActive)return;
  if(!ready||schedule().countdown>0)return;
  if(window.__omegaThemeUntil&&Date.now()<window.__omegaThemeUntil)return;
  const sc=schedule();currentIdx=sc.idx;
@@ -1205,7 +1207,7 @@ setTimeout(()=>{if(ready||schedule().countdown>0)return;const sc=schedule();cons
 // 10 lecteurs en alternance : 1 visible, 9 cachés préchargés muets sur les 9 chansons suivantes, bascule à l'horaire synchronisé sans pause. Aucun contournement des pubs YouTube.
 function preloadNext(){const sc=schedule();[1,2,3,4,5,6,7,8,9].forEach(n=>{const idx=ORDER[(sc.pos+n)%ORDER.length];const id='preload'+n;let f=document.getElementById(id);if(!f){f=document.createElement('iframe');f.id=id;f.style.display='none';f.setAttribute('aria-hidden','true');f.setAttribute('tabindex','-1');f.title='Omega Radio preload '+(n+1)+' of 10';f.setAttribute('allow','autoplay; encrypted-media');document.body.appendChild(f);}const tr=ROTATION[idx];const src=tr.type==='playlist'?('https://www.youtube.com/embed/videoseries?list='+tr.id+'&playsinline=1&rel=0&controls=0&mute=1'):('https://www.youtube.com/embed/'+tr.id+'?playsinline=1&rel=0&controls=0&mute=1');if(f.dataset.vid!==tr.id){f.dataset.vid=tr.id;f.src=src;}});}
 setInterval(preloadNext,5000);preloadNext();
-document.getElementById('sound').onclick=e=>{if(player&&ready){player.unMute();player.setVolume(100);player.playVideo();e.currentTarget.dataset.on='1';if(window.omegaRenderControls)window.omegaRenderControls();}else{const sc=schedule();const t=ROTATION[sc.idx];const src=t.type==='playlist'?('https://www.youtube.com/embed/videoseries?list='+t.id+'&autoplay=1&playsinline=1&rel=0&controls=0'):('https://www.youtube.com/embed/'+t.id+'?autoplay=1&playsinline=1&rel=0&controls=0&start='+Math.min(sc.offset,240));document.getElementById('player').innerHTML='<iframe width="100%" height="100%" src="'+src+'" title="Omega Radio" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';e.currentTarget.dataset.on='1';if(window.omegaRenderControls)window.omegaRenderControls();}};
+document.getElementById('sound').onclick=e=>{if(window.__omegaPubActive){var pv=document.getElementById('omega-pub');if(pv){pv.muted=false;pv.volume=1;var pp=pv.play();if(pp&&pp.catch)pp.catch(()=>{});}if(player&&ready){try{player.mute();}catch(err){}}e.currentTarget.dataset.on='1';if(window.omegaRenderControls)window.omegaRenderControls();}else if(player&&ready){player.unMute();player.setVolume(100);player.playVideo();e.currentTarget.dataset.on='1';if(window.omegaRenderControls)window.omegaRenderControls();}else{const sc=schedule();const t=ROTATION[sc.idx];const src=t.type==='playlist'?('https://www.youtube.com/embed/videoseries?list='+t.id+'&autoplay=1&playsinline=1&rel=0&controls=0'):('https://www.youtube.com/embed/'+t.id+'?autoplay=1&playsinline=1&rel=0&controls=0&start='+Math.min(sc.offset,240));document.getElementById('player').innerHTML='<iframe width="100%" height="100%" src="'+src+'" title="Omega Radio" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';e.currentTarget.dataset.on='1';if(window.omegaRenderControls)window.omegaRenderControls();}};
 // OMEGA AI auto-mix ultime entre les chansons : crossfade de volume (fondu sortie de la chanson
 // qui finit, fondu entrée de la suivante préchargée), scratch généré WebAudio et cut vocal
 // « Omega Radio Rap #1 » (synthèse vocale du navigateur si disponible). Aucun fichier audio
@@ -1535,7 +1537,7 @@ document.getElementById('sound').addEventListener('click',()=>{omegaSoundOn=true
  try{if(!omegaAudioCtx)omegaAudioCtx=new (window.AudioContext||window.webkitAudioContext)();
  if(omegaAudioCtx.state==='suspended')omegaAudioCtx.resume();}catch(e){}});
 setInterval(()=>{try{
- if(!omegaSoundOn||!ready||!player)return;
+ if(window.__omegaPubActive)return;if(typeof window.__omegaPubNextIn==='number'&&window.__omegaPubNextIn<3)return;if(!omegaSoundOn||!ready||!player)return;
  const nowS=Date.now()/1000,anchor=ensureMode(Math.floor(nowS));
  if(nowS<LAUNCH)return;
  let t=(nowS-anchor)%CYCLE,pos=-1,remaining=0;
@@ -1852,6 +1854,97 @@ setInterval(updateMedia,5000);updateMedia();})();
   // Prepare controls for every region without downloading every fragment.
   ['quebec','canada','usa','france','world'].forEach(setup);
   window.loadCartes(window.__omegaRegion||'quebec');
+})();
+</script>
+
+<script>
+// Pub DJ OMEGA en rotation (Steve, 2026-12-26) : « One Minute Scratch of the Night »
+// 60 s, 23 fois par jour, départ sur la fin de chanson la plus proche de chaque
+// heure pile (01 h à 23 h America/Toronto, jamais à minuit : transition spéciale
+// intacte). Même pub au même moment pour tous, aucun skip, aucun contrôle.
+// Playlist intacte : 443 chansons Top 100 grille 10 points, ordre du jour,
+// cycle 86 400 s à minuit pile, 25 prochaines affichées — l'horaire des chansons
+// ne bouge pas; après la pub, la radio rejoint la chanson en cours à son offset
+// synchronisé. Phrase exacte de Steve affichée dans la pub et la ligne en direct.
+(function(){
+  var PUB_SRC='https://videos.omegaai-fame.com/omega-radio-pub-scratch-night.mp4?v=20261226';
+  var PUB_POSTER='https://videos.omegaai-fame.com/omega-radio-pub-scratch-night-poster.jpg?v=20261226';
+  var PUB_DUR=60;
+  var video=document.getElementById('omega-pub');
+  if(!video)return;
+  var cacheKey='',windows=[],activeStart=0,failedStart=0;
+  window.__omegaPubActive=false;window.__omegaPubNextIn=99999;window.__omegaPubWindows=[];
+  function soundOn(){
+    var b=document.getElementById('sound');
+    return !!((b&&b.dataset&&b.dataset.on==='1')||(typeof omegaSoundOn!=='undefined'&&omegaSoundOn));
+  }
+  function computeWindows(nowSec){
+    var anchor=ensureMode(Math.floor(nowSec));
+    var key=anchor+'-'+currentSeed+'-'+ORDER.length;
+    if(key===cacheKey)return windows;
+    var bounds=[],acc=0;
+    for(var k=0;k<ORDER.length;k++){bounds.push(acc);acc+=SLOT[ORDER[k]];}
+    windows=[];
+    for(var h=1;h<24;h++){
+      var target=h*3600,best=bounds[1],bestDiff=1e18;
+      for(var i=1;i<bounds.length;i++){
+        var d=Math.abs(bounds[i]-target);
+        if(d<bestDiff){bestDiff=d;best=bounds[i];}
+      }
+      windows.push(anchor+best);
+    }
+    cacheKey=key;
+    window.__omegaPubWindows=windows.map(function(s){return new Date(s*1000).toISOString();});
+    return windows;
+  }
+  function endPub(){
+    window.__omegaPubActive=false;activeStart=0;
+    try{video.pause();}catch(e){}
+    video.style.display='none';
+    if(soundOn()&&typeof player!=='undefined'&&player&&typeof ready!=='undefined'&&ready){
+      try{player.unMute();player.setVolume(100);}catch(e){}
+    }
+    if(typeof syncLoad==='function')syncLoad();
+    if(typeof renderNow==='function')renderNow();
+  }
+  video.addEventListener('error',function(){
+    if(window.__omegaPubActive){failedStart=activeStart;endPub();}
+  });
+  function check(){
+    var now=Date.now()/1000;
+    var ws=computeWindows(now);
+    var active=0,next=0;
+    for(var i=0;i<ws.length;i++){
+      if(now>=ws[i]&&now<ws[i]+PUB_DUR&&ws[i]!==failedStart)active=ws[i];
+      if(ws[i]>now&&(!next||ws[i]<next))next=ws[i];
+    }
+    // Prochaine pub aussi tôt demain 01 h si toutes celles du jour sont passées.
+    window.__omegaPubNextIn=next?Math.max(0,next-now):99999;
+    if(active){
+      if(!window.__omegaPubActive||activeStart!==active){
+        window.__omegaPubActive=true;activeStart=active;
+        if(video.dataset.src!==PUB_SRC){video.dataset.src=PUB_SRC;video.poster=PUB_POSTER;video.src=PUB_SRC;video.load();}
+        video.style.display='block';
+        if(typeof player!=='undefined'&&player&&typeof ready!=='undefined'&&ready){
+          try{player.mute();}catch(e){}
+        }
+        if(typeof renderNow==='function')renderNow();
+      }
+      var offset=now-active;
+      video.muted=!soundOn();
+      if(video.readyState>=1&&Math.abs(video.currentTime-offset)>2){
+        try{video.currentTime=Math.min(offset,PUB_DUR-0.2);}catch(e){}
+      }
+      if(video.paused){var p=video.play();if(p&&p.catch)p.catch(function(){});}
+    }else{
+      if(window.__omegaPubActive)endPub();
+      // Préchargement 5 min avant, pas avant : données mobiles protégées.
+      if(next&&next-now<300&&video.dataset.src!==PUB_SRC){
+        video.dataset.src=PUB_SRC;video.poster=PUB_POSTER;video.preload='auto';video.src=PUB_SRC;video.load();
+      }
+    }
+  }
+  check();setInterval(check,500);
 })();
 </script>
 </body>
