@@ -1877,7 +1877,7 @@ setInterval(updateMedia,5000);updateMedia();})();
     var st=setup(region);
     if(!st||st.loaded||st.loading)return;
     st.loading=true; st.error=false; updateStatus(st);
-    var version='?v=13600-20261221';
+    var version='?v=13600-20261228';
     attempt('cartes-'+region+'.html'+version).catch(function(){
       return attempt(BASE+region+'.html'+version);
     }).catch(function(){
